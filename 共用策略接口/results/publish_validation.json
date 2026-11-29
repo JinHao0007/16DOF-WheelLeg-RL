@@ -1,0 +1,494 @@
+{
+  "metadata": {
+    "OBS_SPEC_ID": "U-346-v1",
+    "ACTION_SPEC_ID": "A-16-v1",
+    "actor_dim": 346,
+    "critic_dim": 349,
+    "action_dim": 16,
+    "obs_contract_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+    "action_contract_hash": "e2f482afd8f1f9774270d2b691eb418b35d1ca3302fe894ac82ced215ce7f47b",
+    "robot_config_hash": "e32953b31dd9eaafd80d38a2e8f2665bcbb530e0df6a5d57ecf22daf7ef45676"
+  },
+  "parity": "CPU NumPy / cuda:0 Torch parity passed",
+  "examples": [
+    {
+      "actor_dim": 346,
+      "critic_dim": 349,
+      "action_dim": 16,
+      "control_hz": 50,
+      "obs_contract_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+      "physics": {
+        "actuators": [
+          {
+            "joint": "FR_hip_joint",
+            "actuator": 0,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FR_thigh_joint",
+            "actuator": 1,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FR_calf_joint",
+            "actuator": 8,
+            "effort_nm": 60
+          },
+          {
+            "joint": "FL_hip_joint",
+            "actuator": 2,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FL_thigh_joint",
+            "actuator": 3,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FL_calf_joint",
+            "actuator": 9,
+            "effort_nm": 60
+          },
+          {
+            "joint": "RL_hip_joint",
+            "actuator": 4,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RL_thigh_joint",
+            "actuator": 5,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RL_calf_joint",
+            "actuator": 10,
+            "effort_nm": 60
+          },
+          {
+            "joint": "RR_hip_joint",
+            "actuator": 6,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RR_thigh_joint",
+            "actuator": 7,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RR_calf_joint",
+            "actuator": 11,
+            "effort_nm": 60
+          },
+          {
+            "joint": "FR_wheel_joint",
+            "actuator": 12,
+            "effort_nm": 15
+          },
+          {
+            "joint": "FL_wheel_joint",
+            "actuator": 13,
+            "effort_nm": 15
+          },
+          {
+            "joint": "RL_wheel_joint",
+            "actuator": 14,
+            "effort_nm": 15
+          },
+          {
+            "joint": "RR_wheel_joint",
+            "actuator": 15,
+            "effort_nm": 15
+          }
+        ],
+        "mass_kg": 25.1
+      },
+      "kind": "flat",
+      "num_envs": 4,
+      "control_steps": 100,
+      "wall_seconds": 2.618677199992817,
+      "env_steps_per_second": 152.7488764178713,
+      "peak_torch_allocated_mib": 8.64892578125,
+      "peak_torch_reserved_mib": 24.0,
+      "device_total_mib": 8150.5625,
+      "device_used_mib": 1554.5625,
+      "device_free_delta_mib": 332.0,
+      "note": "Device-wide usage includes Warp/render allocations and unrelated desktop GPU use; Torch peaks cover only its allocator",
+      "max_actual_limit_penetration_rad": 0.0,
+      "terminations": 0,
+      "ray_acquisition_launches": 22,
+      "samples_per_env": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "contact_mean": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "upward_force_mean_n": [
+        [
+          -0.28633272647857666,
+          14.243191719055176,
+          61.556636810302734
+        ],
+        [
+          -0.7282068729400635,
+          -14.606433868408203,
+          61.50925064086914
+        ],
+        [
+          0.36682432889938354,
+          -14.751365661621094,
+          61.643035888671875
+        ],
+        [
+          0.8373949527740479,
+          14.759835243225098,
+          61.540611267089844
+        ]
+      ],
+      "overhead_range": [
+        1.0,
+        1.0
+      ],
+      "sampling_10hz_verified": true,
+      "repeated_read_snapshot_verified": true,
+      "actuator_routing": "16 named joint pulses matched compiled actuator controls",
+      "partial_reset_isolation": true,
+      "ray_geometry_probe": {
+        "cpu_gpu_ray_max_error_m": [
+          0.0,
+          0.0
+        ],
+        "self_geometry_excluded": true,
+        "overhead_min": 1.0,
+        "height_min": 0.3361999988555908
+      }
+    },
+    {
+      "actor_dim": 346,
+      "critic_dim": 349,
+      "action_dim": 16,
+      "control_hz": 50,
+      "obs_contract_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+      "physics": {
+        "actuators": [
+          {
+            "joint": "FR_hip_joint",
+            "actuator": 0,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FR_thigh_joint",
+            "actuator": 1,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FR_calf_joint",
+            "actuator": 8,
+            "effort_nm": 60
+          },
+          {
+            "joint": "FL_hip_joint",
+            "actuator": 2,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FL_thigh_joint",
+            "actuator": 3,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FL_calf_joint",
+            "actuator": 9,
+            "effort_nm": 60
+          },
+          {
+            "joint": "RL_hip_joint",
+            "actuator": 4,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RL_thigh_joint",
+            "actuator": 5,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RL_calf_joint",
+            "actuator": 10,
+            "effort_nm": 60
+          },
+          {
+            "joint": "RR_hip_joint",
+            "actuator": 6,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RR_thigh_joint",
+            "actuator": 7,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RR_calf_joint",
+            "actuator": 11,
+            "effort_nm": 60
+          },
+          {
+            "joint": "FR_wheel_joint",
+            "actuator": 12,
+            "effort_nm": 15
+          },
+          {
+            "joint": "FL_wheel_joint",
+            "actuator": 13,
+            "effort_nm": 15
+          },
+          {
+            "joint": "RL_wheel_joint",
+            "actuator": 14,
+            "effort_nm": 15
+          },
+          {
+            "joint": "RR_wheel_joint",
+            "actuator": 15,
+            "effort_nm": 15
+          }
+        ],
+        "mass_kg": 25.1
+      },
+      "kind": "wall",
+      "num_envs": 4,
+      "control_steps": 100,
+      "wall_seconds": 2.668452999991132,
+      "env_steps_per_second": 149.8995860153165,
+      "peak_torch_allocated_mib": 9.0537109375,
+      "peak_torch_reserved_mib": 24.0,
+      "device_total_mib": 8150.5625,
+      "device_used_mib": 1750.5625,
+      "device_free_delta_mib": 196.0,
+      "note": "Device-wide usage includes Warp/render allocations and unrelated desktop GPU use; Torch peaks cover only its allocator",
+      "max_actual_limit_penetration_rad": 0.0,
+      "terminations": 0,
+      "ray_acquisition_launches": 22,
+      "samples_per_env": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "contact_mean": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "upward_force_mean_n": [
+        [
+          -0.29722973704338074,
+          10.363785743713379,
+          61.537593841552734
+        ],
+        [
+          -0.4845806658267975,
+          -10.438886642456055,
+          61.57309341430664
+        ],
+        [
+          0.3271196484565735,
+          -10.50532054901123,
+          61.68977355957031
+        ],
+        [
+          0.45587533712387085,
+          11.153258323669434,
+          61.44746398925781
+        ]
+      ],
+      "overhead_range": [
+        1.0,
+        1.0
+      ],
+      "sampling_10hz_verified": true,
+      "repeated_read_snapshot_verified": true,
+      "actuator_routing": "16 named joint pulses matched compiled actuator controls",
+      "partial_reset_isolation": true,
+      "ray_geometry_probe": {
+        "cpu_gpu_ray_max_error_m": [
+          1.1920928966180355e-08,
+          0.0
+        ],
+        "self_geometry_excluded": true,
+        "overhead_min": 1.0,
+        "height_min": 0.036199986934661865
+      }
+    },
+    {
+      "actor_dim": 346,
+      "critic_dim": 349,
+      "action_dim": 16,
+      "control_hz": 50,
+      "obs_contract_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+      "physics": {
+        "actuators": [
+          {
+            "joint": "FR_hip_joint",
+            "actuator": 0,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FR_thigh_joint",
+            "actuator": 1,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FR_calf_joint",
+            "actuator": 8,
+            "effort_nm": 60
+          },
+          {
+            "joint": "FL_hip_joint",
+            "actuator": 2,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FL_thigh_joint",
+            "actuator": 3,
+            "effort_nm": 40
+          },
+          {
+            "joint": "FL_calf_joint",
+            "actuator": 9,
+            "effort_nm": 60
+          },
+          {
+            "joint": "RL_hip_joint",
+            "actuator": 4,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RL_thigh_joint",
+            "actuator": 5,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RL_calf_joint",
+            "actuator": 10,
+            "effort_nm": 60
+          },
+          {
+            "joint": "RR_hip_joint",
+            "actuator": 6,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RR_thigh_joint",
+            "actuator": 7,
+            "effort_nm": 40
+          },
+          {
+            "joint": "RR_calf_joint",
+            "actuator": 11,
+            "effort_nm": 60
+          },
+          {
+            "joint": "FR_wheel_joint",
+            "actuator": 12,
+            "effort_nm": 15
+          },
+          {
+            "joint": "FL_wheel_joint",
+            "actuator": 13,
+            "effort_nm": 15
+          },
+          {
+            "joint": "RL_wheel_joint",
+            "actuator": 14,
+            "effort_nm": 15
+          },
+          {
+            "joint": "RR_wheel_joint",
+            "actuator": 15,
+            "effort_nm": 15
+          }
+        ],
+        "mass_kg": 25.1
+      },
+      "kind": "lowbar",
+      "num_envs": 4,
+      "control_steps": 100,
+      "wall_seconds": 2.7224002000002656,
+      "env_steps_per_second": 146.92916934106933,
+      "peak_torch_allocated_mib": 9.45849609375,
+      "peak_torch_reserved_mib": 24.0,
+      "device_total_mib": 8150.5625,
+      "device_used_mib": 1946.5625,
+      "device_free_delta_mib": 196.0,
+      "note": "Device-wide usage includes Warp/render allocations and unrelated desktop GPU use; Torch peaks cover only its allocator",
+      "max_actual_limit_penetration_rad": 0.0,
+      "terminations": 0,
+      "ray_acquisition_launches": 22,
+      "samples_per_env": [
+        22,
+        22,
+        22,
+        22
+      ],
+      "contact_mean": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "upward_force_mean_n": [
+        [
+          -0.3951055705547333,
+          11.842729568481445,
+          61.817047119140625
+        ],
+        [
+          -0.5172110795974731,
+          -10.465503692626953,
+          61.17316436767578
+        ],
+        [
+          0.3066387474536896,
+          -10.629551887512207,
+          62.19380187988281
+        ],
+        [
+          0.3687790632247925,
+          10.065465927124023,
+          62.657405853271484
+        ]
+      ],
+      "overhead_range": [
+        1.0,
+        1.0
+      ],
+      "sampling_10hz_verified": true,
+      "repeated_read_snapshot_verified": true,
+      "actuator_routing": "16 named joint pulses matched compiled actuator controls",
+      "partial_reset_isolation": true,
+      "ray_geometry_probe": {
+        "cpu_gpu_ray_max_error_m": [
+          1.9371509570043077e-09,
+          6.556510931399195e-09
+        ],
+        "self_geometry_excluded": true,
+        "overhead_min": 0.09300306439399719,
+        "height_min": 0.00619998574256897
+      }
+    }
+  ],
+  "checkpoint": {
+    "roundtrip": true,
+    "wrong_metadata_rejected": true,
+    "legacy53_rejected": true,
+    "global_wrapper_action_clip_rejected": true,
+    "checkpoint": "F:\\RC2027\\16DOF-WheelLeg-RL\\.cache\\mh-publish\\共用策略接口\\logs\\unified\\validation_random_network.pt",
+    "note": "Random untrained network, not a trained locomotion model"
+  }
+}

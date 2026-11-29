@@ -1,0 +1,1734 @@
+{
+  "delivery": "共用策略接口",
+  "date": "2026-11-29",
+  "repository": "https://github.com/JinHao0007/16DOF-WheelLeg-RL.git",
+  "branch": "beifen",
+  "base_commit": "596b1d40dd08eaa17af97f7f8ae0629f95c8ff8f",
+  "obs_spec_id": "U-346-v1",
+  "action_spec_id": "A-16-v1",
+  "obs_contract_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+  "action_contract_hash": "e2f482afd8f1f9774270d2b691eb418b35d1ca3302fe894ac82ced215ce7f47b",
+  "robot_config_hash": "e32953b31dd9eaafd80d38a2e8f2665bcbb530e0df6a5d57ecf22daf7ef45676",
+  "trained_unified_policy_included": false,
+  "legacy_checkpoint": "checkpoints/mxz_robust/final_500_500_plane_eval/turn.pt",
+  "legacy_checkpoint_purpose": "Actual old53 MH model used only to verify incompatible checkpoint rejection",
+  "random_roundtrip_sample": "results/validation_random_network.pt",
+  "manifest_scope": "Every delivery file except this manifest itself and ignored runtime caches/logs/venv",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 126,
+      "sha256": "1fbbac38f2663a31abf16b7f1a8633316c0732ff06deb5040d60203da06f14ac"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 148,
+      "sha256": "d2c6ef157ca7675cff64fbc67578575b3fdf0bfa75543974f3eb03b9ac80b856"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 3473,
+      "sha256": "d559bfb87b69d20938acb21d76851ea7347f9de622bc42c5d2b7777683cac3f6"
+    },
+    {
+      "path": "assets/16dof/training_zero.json",
+      "size_bytes": 1403,
+      "sha256": "0c536bf110a5f1fb9ae00bb1be54356686fc27c2f1f7a4ba03c98e2d32adf064"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FL_calf_Link.STL",
+      "size_bytes": 467084,
+      "sha256": "ad397cf6242871f2da4618dc891256a1dcbaf29826f24f2642c52c82319e572f"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FL_hip_Link.STL",
+      "size_bytes": 4776584,
+      "sha256": "b60792b17749ee58b058274ad434cef2d8ef80f0316a5dc893900332d72089ba"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FL_thigh_Link.STL",
+      "size_bytes": 4801984,
+      "sha256": "503472ce3f19386e57cd5c7e3505b59dd27dcfa7475521488f4d390303207fa2"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FL_wheel_Link.STL",
+      "size_bytes": 518484,
+      "sha256": "759de45ba43384dc84a1b58b43b2fece634726930a9cb0f2bb6c7f5b633d5c36"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FR_calf_Link.STL",
+      "size_bytes": 467084,
+      "sha256": "a1a96ee14922f261905e5be9f536647757cd93c4f0a390dc0a406bef914ccbf7"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FR_hip_Link.STL",
+      "size_bytes": 4776584,
+      "sha256": "e941da04fd7ee920946320b71259f77adc24335027ad526016d68a1e511d2e87"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FR_thigh_Link.STL",
+      "size_bytes": 4802784,
+      "sha256": "edcb813fc74baac089bba686658ae3fe8b534db116696cac4a26b68462f15b16"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/FR_wheel_Link.STL",
+      "size_bytes": 518484,
+      "sha256": "933bf579419e834738f8ac973f79f90e72ff82c36ceec999ec014f6a8240aaa2"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RL_calf_Link.STL",
+      "size_bytes": 467084,
+      "sha256": "777ac9c778b30a9da9ef615b3bf45136ffcf084cb2a1a69c1f6457ff1d7051e5"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RL_hip_Link.STL",
+      "size_bytes": 4776584,
+      "sha256": "172e768622760e26af9326ef91628f3c1274715b6bad41d53a41c271bebd92f2"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RL_thigh_Link.STL",
+      "size_bytes": 4802784,
+      "sha256": "f90d5af735b32eab579b36b6e95ad75ed3d28349ebff642d18053a2fb4faa175"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RL_wheel_Link.STL",
+      "size_bytes": 518484,
+      "sha256": "8776049c4bf29a862e16db12457ff67f78738a57f6b99db17683ca91ec388ec0"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RR_calf_Link.STL",
+      "size_bytes": 467084,
+      "sha256": "e35be7cd6f0bf99fe9307dab45e9c3bb62f8190a712e554b485c82002b3938f9"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RR_hip_Link.STL",
+      "size_bytes": 4776584,
+      "sha256": "141226e1e9b0b63c340350d085d0ddbc63aae80936df6cbbf899d9af1d0bd5ff"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RR_thigh_Link.STL",
+      "size_bytes": 4801984,
+      "sha256": "16d38acabaa51754081d42a61da3c8df74ae29f9382c020d5bf060dec7314510"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/meshes/RR_wheel_Link.STL",
+      "size_bytes": 518484,
+      "sha256": "18653b9bbcdb73b30c187656c2e2bc7283d06297ca371ecb28b4746f3b3428a4"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/mujoco/16DOF-URDF-training.xml",
+      "size_bytes": 15954,
+      "sha256": "ce7eaf4b41067348e3f2f852297ea7f6bae31fce6b78b947fe2002d9ba89510c"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/mujoco/split/base_link_0.STL",
+      "size_bytes": 9878284,
+      "sha256": "bd942e52eaf9bfdb714ba5300c3ed12f35d39a967ad78fba364f19cb94f2b92e"
+    },
+    {
+      "path": "assets/unified_mxz/16DOF-URDF/mujoco/split/base_link_1.STL",
+      "size_bytes": 9878284,
+      "sha256": "9563037c67ef8f92c0e7cbc9939678dfccec83cd57efbd123140218bba12da01"
+    },
+    {
+      "path": "assets/unified_mxz/SOURCE.json",
+      "size_bytes": 3188,
+      "sha256": "f3c53dcaa1647791a886bb7ad7a5f4b20477d92f698861ff7168bd227876314b"
+    },
+    {
+      "path": "checkpoints/mxz_robust/final_500_500_plane_eval/turn.pt",
+      "size_bytes": 4692035,
+      "sha256": "09814cad9b0f5adb1b66234f29c3d0f5997b5cf8afb88680158c6289d48cedfe"
+    },
+    {
+      "path": "docs/contracts/A-16-v1.json",
+      "size_bytes": 2306,
+      "sha256": "bb76c3373ba6059e2a90278efc9e44bc7661d9c762c4aadbfac05784fc55ed3f"
+    },
+    {
+      "path": "docs/contracts/MXZ-robot-v1.json",
+      "size_bytes": 1861,
+      "sha256": "2b7e59b42f3d672093ae2c2f7226fd646cffd5adf66eb2a9945a90523d5b0e89"
+    },
+    {
+      "path": "docs/contracts/U-346-v1.json",
+      "size_bytes": 4778,
+      "sha256": "37aa431d90d2a6b4dce5744097ee49c4aaddd49b36319d199fd39bc6d85b80b6"
+    },
+    {
+      "path": "docs/DEPENDENCIES_SOURCE.md",
+      "size_bytes": 2664,
+      "sha256": "29787627baa67b72fcaf2bea86d5f2fe35f173ae3e5fc91706b716e7550be1d5"
+    },
+    {
+      "path": "docs/specs/2027-16DOF-统一训练维度方案-1129.md",
+      "size_bytes": 7124,
+      "sha256": "195e32046f493f22d157fcf7c12218b65f8eeda730d6058ac9f2090b3bde7aef"
+    },
+    {
+      "path": "docs/TRAINING_ZERO_REFERENCE.md",
+      "size_bytes": 5664,
+      "sha256": "163dcf03c1245c3c5f295273a56709fa48c5dc3e83179ade062c6e0241fb11a2"
+    },
+    {
+      "path": "docs/UNIFIED_INTERFACE_VALIDATION.md",
+      "size_bytes": 4029,
+      "sha256": "f562779bb9daa903809f9eee4629a9cdf032bf0522f1e4fafa3a58c1be2d4a64"
+    },
+    {
+      "path": "docs/UNIFIED_OBS_ADOPTION.md",
+      "size_bytes": 6464,
+      "sha256": "e53d9c334f86a8f3c24d1b1ce4b099215ebf34d0342a1578b21b23783d00ddca"
+    },
+    {
+      "path": "docs/UNIFIED_POLICY_INTERFACES.md",
+      "size_bytes": 10227,
+      "sha256": "e498aeb526d181e257072d204bd0f89930d7bb5d58e65d339d0c4d02d1fd1123"
+    },
+    {
+      "path": "environment.ps1",
+      "size_bytes": 2110,
+      "sha256": "f4978d65c87ba9170c2cad5cfcfd883c5e9673ff7db26c2f3cc9d6d5788b2d5a"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 1064,
+      "sha256": "43da6a157d720ec3c5223761cc2cc22a316874bca0b64ca9302d585c3ea3b332"
+    },
+    {
+      "path": "perception/__init__.py",
+      "size_bytes": 1260,
+      "sha256": "32d2323144450d18855bb2877331e24c3882c9cd247cbf4b863b40fa2e1370e5"
+    },
+    {
+      "path": "perception/augment.py",
+      "size_bytes": 4946,
+      "sha256": "3f26a67ad8b5f8e6cdee8f624fc2a721d950dd2c538b394d110c3be7c41b0dba"
+    },
+    {
+      "path": "perception/encode.py",
+      "size_bytes": 2439,
+      "sha256": "02fd23db5aff0974692bbe51a3fea7614ac092aa83abc9d9875f8ae308dffcc6"
+    },
+    {
+      "path": "perception/frame.py",
+      "size_bytes": 8179,
+      "sha256": "80d82c7af99d74674fa0c4b761929a5e0d398bc9f518c182ab8ebc381e1e3133"
+    },
+    {
+      "path": "perception/sources/__init__.py",
+      "size_bytes": 306,
+      "sha256": "dc527721bede285fac57f9e660f57ad6e070ab539979c563a463a690dc3ae44d"
+    },
+    {
+      "path": "perception/sources/replay.py",
+      "size_bytes": 3366,
+      "sha256": "a32a1e51f8fb7c8730932129a2b54dd15b91c8c34fe20891e4c8998266e8471f"
+    },
+    {
+      "path": "perception/sources/sim.py",
+      "size_bytes": 3372,
+      "sha256": "3f56522db8c1d67cfa0b8d574d7088fd131bd04d01b7777fe3eaad01d2c606bb"
+    },
+    {
+      "path": "perception/stones.py",
+      "size_bytes": 3985,
+      "sha256": "d84432decf3f73889c55452c2ce0fe2fba9c25a782224078630859385066aea0"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 6364,
+      "sha256": "efe85d2f4b1526db5e92a926ddcecf7d2762ab226d953b362bae5169a1fb61df"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 548,
+      "sha256": "19dacdf4f565ca9950a66c47e4301484451f1305681cd662248d8fcc2b5969d5"
+    },
+    {
+      "path": "results/checkpoint_validation.json",
+      "size_bytes": 4923,
+      "sha256": "7bb590aa9813c916ae947266bf8fd344748a090e9eb818d025a6952a99f775ac"
+    },
+    {
+      "path": "results/legacy_compatibility.txt",
+      "size_bytes": 12759,
+      "sha256": "50e0d01a66f4e5752ce2af4709b442b40bab3785fb955a78049a033d566fabe9"
+    },
+    {
+      "path": "results/lowbar_validation.json",
+      "size_bytes": 4729,
+      "sha256": "00c4cbfb63bc53b9da330557881433845c249b423ff29d12bcfedaf21cdfff94"
+    },
+    {
+      "path": "results/performance_256.json",
+      "size_bytes": 8159,
+      "sha256": "f39366879cdb9612d1291a27e270da442cd242e93a453922a7ddee3aea9609f4"
+    },
+    {
+      "path": "results/publish_unit_tests.txt",
+      "size_bytes": 126,
+      "sha256": "e6c91e95cc25d4e0fa92fc2fc0e937dc6dbba3af241773b1b7035d74ecf92946"
+    },
+    {
+      "path": "results/publish_validation.json",
+      "size_bytes": 13266,
+      "sha256": "acafb6172a2a6b33458fe4ae9dc24b450429c24dae73cd266fbe7fc86870e2f6"
+    },
+    {
+      "path": "results/PUBLISH_VALIDATION.md",
+      "size_bytes": 2622,
+      "sha256": "c48a598a651a58409ffa176737cde868af2807341908e3a5666bba30b427b454"
+    },
+    {
+      "path": "results/training_mode.json",
+      "size_bytes": 4386,
+      "sha256": "7d24774e0c518cf41b57bb38de943826c601d8aee842f40e1fb2f99eb85878f5"
+    },
+    {
+      "path": "results/unit_tests.txt",
+      "size_bytes": 126,
+      "sha256": "87c51127847a5f7c7fbc8cd76d343de1bb98f8a91dc59de81c7d2af277b454e9"
+    },
+    {
+      "path": "results/validation.json",
+      "size_bytes": 12715,
+      "sha256": "a0afbad0ea938477195a5d89596ac185b7fcd79713ae9d860c3a96c5d69e13d2"
+    },
+    {
+      "path": "results/validation_random_network.pt",
+      "size_bytes": 2757966,
+      "sha256": "9c9c2ffc9a5342ed7e9642ec6b354c8baecd8fad3f32f323ab352e3ea5e1d253"
+    },
+    {
+      "path": "run_project_python.ps1",
+      "size_bytes": 620,
+      "sha256": "f6ef9a8b7894d3ed159ab4fc7f4620bdd32f3f8beed01ad2496faa96129dce80"
+    },
+    {
+      "path": "run_unified.ps1",
+      "size_bytes": 547,
+      "sha256": "fcdded20e79e78d2a31354430b60188c369c5c6367839e41deb88e55dc1ee29e"
+    },
+    {
+      "path": "setup_env.ps1",
+      "size_bytes": 1188,
+      "sha256": "07f5608e52e7292efcc5b246c33b0aa349a09d30d04799f4fd3d0786175b5671"
+    },
+    {
+      "path": "src/wheelleg_unified/__init__.py",
+      "size_bytes": 782,
+      "sha256": "a77a00ff1db04530725a004969e45f1d83680564a3fd038b236a6ec6270dcbdc"
+    },
+    {
+      "path": "src/wheelleg_unified/actions.py",
+      "size_bytes": 7681,
+      "sha256": "d06e5e144efb140fcdd28a3aa8c8c2466a13115660e3026193cef34124b52644"
+    },
+    {
+      "path": "src/wheelleg_unified/checkpoints.py",
+      "size_bytes": 2247,
+      "sha256": "1463bb8b2cec2d7e65710eff99123cde341e7ace930fca7690753b5caeb1e702"
+    },
+    {
+      "path": "src/wheelleg_unified/competition_terrains.py",
+      "size_bytes": 8671,
+      "sha256": "0fe43552587dc65bdefd2aa105a746cb775caa3d8f7aac87556a3b5f47b01604"
+    },
+    {
+      "path": "src/wheelleg_unified/encoding.py",
+      "size_bytes": 8484,
+      "sha256": "9e260603102af19200d1dad297709e785867c4cfa125c13b6a2d107de1ce89d7"
+    },
+    {
+      "path": "src/wheelleg_unified/examples.py",
+      "size_bytes": 2595,
+      "sha256": "96cb2d23ab37d0953611b9ba7ba802466d0a2ab2106b804ec27356deab07aefd"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/__init__.py",
+      "size_bytes": 76,
+      "sha256": "726696abd7eedccbeb8a3313dd3ccffb1ffe87383252fc6da2ab9113f7597b02"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/config/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/config/env_cfgs.py",
+      "size_bytes": 27057,
+      "sha256": "d23abc1028a2c8981c163454b5173145b829ca4349236d5af9c9f6176d62ef86"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/config/rl_cfg.py",
+      "size_bytes": 1581,
+      "sha256": "0416adcdf90a4cbfed725cbaf8924e8c3f931d9f3ef839b8e5ba3bb018243161"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/mdp/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/mdp/commands.py",
+      "size_bytes": 6519,
+      "sha256": "4ae95a99f41985fc9a3def9144d1ad50ba5b3dfb57232d2550d32a199a53531b"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/mdp/lowpass_actions.py",
+      "size_bytes": 9234,
+      "sha256": "010718cb4caa2d82751488adc066e7ee0b09eb420df18a129ac0a05f4c72f441"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/mdp/rewards.py",
+      "size_bytes": 47582,
+      "sha256": "a7d45e748a6690f994df62ff1bc57be0ed75c638bb4bf74bbd7695ddbfcf85d4"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/naming.py",
+      "size_bytes": 5635,
+      "sha256": "2940b3915fbd3bb490d60649adcf58a85312db657961dd073a42b1bcd7389495"
+    },
+    {
+      "path": "src/wheelleg_unified/mxz/robot_cfg.py",
+      "size_bytes": 7757,
+      "sha256": "a09745a988fe7ae351f9b25e12983297126533a6868efee1401eb9c0947da6b0"
+    },
+    {
+      "path": "src/wheelleg_unified/observations.py",
+      "size_bytes": 7627,
+      "sha256": "eb874f86667ef3bd7b4a8a19d2314c9b4bf5e999062337fcab329b381cd98267"
+    },
+    {
+      "path": "src/wheelleg_unified/sensors.py",
+      "size_bytes": 5801,
+      "sha256": "803be6eb406a4c25181f28b2563525e2fd3aca093227c3846098d1e6ca27e447"
+    },
+    {
+      "path": "src/wheelleg_unified/spec.py",
+      "size_bytes": 6504,
+      "sha256": "5071cd86bc2c02d39969f4b9a46a9c96b3c70cbfbfd4cbfb8cfded532652c630"
+    },
+    {
+      "path": "src/wheelleg_unified/tasks.py",
+      "size_bytes": 299,
+      "sha256": "f236194bb43865acc2879b0b4b25bf8c799a369dd87b0d57faf93b7abff8d59a"
+    },
+    {
+      "path": "tests/test_unified_contract.py",
+      "size_bytes": 11202,
+      "sha256": "e298ac0f4c088bc1305cbdf5dcc939f873792be825f2cec695601904dc1df527"
+    },
+    {
+      "path": "tools/validate_unified.py",
+      "size_bytes": 16164,
+      "sha256": "79f568dfef7a42daf10f98c2c359c5deb6aa75add9597f4184eda08b1259aa7b"
+    },
+    {
+      "path": "tools/verify_delivery.py",
+      "size_bytes": 832,
+      "sha256": "3f1894b8043356369835b53fa0993cbbafba677ee818ac8810cbd6262e9fefe7"
+    },
+    {
+      "path": "vendor/mjlab/LICENSE",
+      "size_bytes": 11352,
+      "sha256": "8ca04d9dbbccd20f0f1842fb33e13949f9e57064b150dad36af8e7a751ca3321"
+    },
+    {
+      "path": "vendor/mjlab/pyproject.toml",
+      "size_bytes": 4547,
+      "sha256": "4a05ff60c43327c5355016c456cb751e82f9fc083b101ee13f0fe2d6986796ef"
+    },
+    {
+      "path": "vendor/mjlab/README.md",
+      "size_bytes": 5205,
+      "sha256": "96b6946185962a250aa1d7575a95da447a5776a721388e231590fb6e420c94f2"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/__init__.py",
+      "size_bytes": 2510,
+      "sha256": "90e5703f949d94447fae9c93a140a4e769b124bff4294480b662730768be2b3e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/__init__.py",
+      "size_bytes": 2506,
+      "sha256": "02a924b2234c91bdca20acd7bbd8a480ab5d15e5ee1232939f20435c1c1741db"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/actuator.py",
+      "size_bytes": 13098,
+      "sha256": "55d217aa4688c71719be3d125d1ea94c80041157ad868cb16ba4c00dea49ee0e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/builtin_actuator.py",
+      "size_bytes": 21301,
+      "sha256": "312d45a87a997ab66a711946c034c28ba9680f36083a022cbdac74b4a72761e2"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/builtin_group.py",
+      "size_bytes": 6682,
+      "sha256": "f4429b846fc645c443734e45435618958d9f24502b2c627156e7d5a69cbbd9e3"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/dc_actuator.py",
+      "size_bytes": 5590,
+      "sha256": "01e32892c92e018faafba9f698d71985588a93373d784a0f303e13a063f2d199"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/learned_actuator.py",
+      "size_bytes": 6921,
+      "sha256": "aefb27cc12881e67c87171cb94e38a5aee0171299ffd952e07053fbbd7fac487"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/pd_actuator.py",
+      "size_bytes": 4621,
+      "sha256": "d3617eb9b4707280c57dfea048513954547d368dbc1ef061e01184d43d36ab57"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/actuator/xml_actuator.py",
+      "size_bytes": 4876,
+      "sha256": "a8df6bbf07dda9e182d5ef248b0022816d1aa211ba321fa00ab676286b9c9548"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/README.md",
+      "size_bytes": 435,
+      "sha256": "e6bed2af0c36ad4768c4cdba7710ff07354a76f5e0573ec60070baa69212b9db"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/__init__.py",
+      "size_bytes": 622,
+      "sha256": "7b64b50e70acf42fca4be9fe23b4793c725876847a81bd0fa540a7e55e60e449"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/d405.stl",
+      "size_bytes": 50084,
+      "sha256": "6617f3fb22b604a66c27e16d2397f305fcdca8a781248abdbabbf69c9fe6a3c5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2.stl",
+      "size_bytes": 524284,
+      "sha256": "5ac61c0313ed00c38655e41681af1b8b307cf8d5ef57209a75f215cea02df754"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__10.stl",
+      "size_bytes": 524284,
+      "sha256": "b879cc07f547b7a2ac52e428dd206e80a0d4b0e805cb56b9a8230df04a690923"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__11.stl",
+      "size_bytes": 248584,
+      "sha256": "af220d2a51e8444392aef36e2fe4a6f69aed22bc292a7f38e54da3b4f5253434"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__12.stl",
+      "size_bytes": 68084,
+      "sha256": "e79614869bd2283f70fafa150ce748d5b6c03377a651448c6fe9893a22f6d1de"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__13.stl",
+      "size_bytes": 524284,
+      "sha256": "32b62f14f00ea82bfc79b935f7dac32c7cb276a3abc0aae8362cbba3fb1326de"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__14.stl",
+      "size_bytes": 524284,
+      "sha256": "72d2178789dd5e0358c2caf9dad90b8881e505f4c52a8d6d18c71b5e93e8c84b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__15.stl",
+      "size_bytes": 183684,
+      "sha256": "ca8788184d54f30c18482cb9b48dffb010a93dbc029054b6cc515083a740d324"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__16.stl",
+      "size_bytes": 183684,
+      "sha256": "18bb99691eed524393e8f3a0ff29e79d97ab75689bc92144bbdfafa2cc79d37b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__17.stl",
+      "size_bytes": 524284,
+      "sha256": "6513dbd192d2bf3a4f7016231f1ba5eca93916c9ebfdc334e9b435ca1d302ff6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__2.stl",
+      "size_bytes": 524284,
+      "sha256": "30dab41f14bae95d737abca3c934eb5d570ab107dff0b40952fbdfb9d07eab79"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__3.stl",
+      "size_bytes": 80684,
+      "sha256": "9fd96f5ad387fe7dd96eaa65e386637800e2f5637b6167fbad4ecb37d8598f47"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__4.stl",
+      "size_bytes": 80684,
+      "sha256": "33c0e7ef538e2c4473efa9c4ef2a8441b6094b65090b4dec71abe82001d974df"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__5.stl",
+      "size_bytes": 524284,
+      "sha256": "09f08e7dead2d6363618471adadb1b94af39e8056676670f3fd21ec06c197b20"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__6.stl",
+      "size_bytes": 86284,
+      "sha256": "888b5919d10dbfb59b964c3cafc2ddbdac3b5426e20dd13bcaf4baedd5ee15c9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__7.stl",
+      "size_bytes": 52084,
+      "sha256": "2d64b18f1e70b0460eb53335d340b7c879976a3093ec67b07bcb7245e371a91d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__8.stl",
+      "size_bytes": 524284,
+      "sha256": "db3708da6b14daf3fc9a1909a8325b68f65ff69146cdd20b69a9ddc4ce51f50d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/assets/model2__9.stl",
+      "size_bytes": 52084,
+      "sha256": "74969d09b8b7f75cc984c5c7e5526d2941c6724f48b3efa1fa8730cc7820f4f5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/xmls/yam.xml",
+      "size_bytes": 12795,
+      "sha256": "79078fe009fd31c90343d5240b6f7df475ea30848aa994108b90d342e5b37d06"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/i2rt_yam/yam_constants.py",
+      "size_bytes": 6015,
+      "sha256": "988f1ed8b639610fb876f1b098299e9f99bfdf4e24c9519e80e6f74d87953aa9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/__init__.py",
+      "size_bytes": 27,
+      "sha256": "c11e649d6d5209becaf6dbca2d09dee83c17844b5d941c2e1cc6f16ba618bf14"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/g1_constants.py",
+      "size_bytes": 7470,
+      "sha256": "856492f9cd74b32e76fedafc583e284d14542eacd20261adcebe5c5c2345a258"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/head_link.STL",
+      "size_bytes": 932784,
+      "sha256": "005fb67fbd3eff94aa8bf4a6e83238174e9f91b6721f7111594322f223724411"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_ankle_pitch_link.STL",
+      "size_bytes": 71184,
+      "sha256": "d49e3abc6f5b12e532062cd575b87b5ef40cd2a3fc18f54a1ca5bba4f773d51d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_ankle_roll_link.STL",
+      "size_bytes": 653384,
+      "sha256": "c4092af943141d4d9f74232f3cfa345afc6565f46a077793b8ae0e68b39dc33f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_elbow_link.STL",
+      "size_bytes": 88784,
+      "sha256": "fa752198accd104d5c4c3a01382e45165b944fbbc5acce085059223324e5bed3"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_hip_pitch_link.STL",
+      "size_bytes": 181684,
+      "sha256": "4725168105ee768ee31638ef22b53f6be2d7641bfd7cfefe803488d884776fa4"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_hip_roll_link.STL",
+      "size_bytes": 192184,
+      "sha256": "91f25922ee8a7c3152790051bebad17b4d9cd243569c38fe340285ff93a97acf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_hip_yaw_link.STL",
+      "size_bytes": 296284,
+      "sha256": "a16d88aa6ddac8083aa7ad55ed317bea44b1fa003d314fba88965b7ed0f3b55b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_knee_link.STL",
+      "size_bytes": 854884,
+      "sha256": "8d92b9e3d3a636761150bb8025e32514c4602b91c7028d523ee42b3e632de477"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_rubber_hand.STL",
+      "size_bytes": 2287484,
+      "sha256": "cff2221a690fa69303f61fce68f2d155c1517b52efb6ca9262dd56e0bc6e70fe"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_shoulder_pitch_link.STL",
+      "size_bytes": 176784,
+      "sha256": "f0d1cfd02fcf0d42f95e678eeca33da3afbcc366ffba5c052847773ec4f31d52"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_shoulder_roll_link.STL",
+      "size_bytes": 400284,
+      "sha256": "fb9df21687773522598dc384f1a2945c7519f11cbc8bd372a49170316d6eee88"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_shoulder_yaw_link.STL",
+      "size_bytes": 249184,
+      "sha256": "1aa97e9748e924336567992181f78c7cd0652fd52a4afcca3df6b2ef6f9e712e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_wrist_pitch_link.STL",
+      "size_bytes": 85984,
+      "sha256": "b251d8e05047f695d0f536cd78c11973cfa4e78d08cfe82759336cc3471de3a9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_wrist_roll_link.STL",
+      "size_bytes": 356184,
+      "sha256": "edc387c9a0ba8c2237e9b296d32531426fabeb6f53e58df45c76106bca74148c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/left_wrist_yaw_link.STL",
+      "size_bytes": 318684,
+      "sha256": "83f8fb3a726bf9613d65dd14f0f447cb918c3c95b3938042a0c9c09749267d3b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/logo_link.STL",
+      "size_bytes": 243384,
+      "sha256": "8571a0a19bc4916fa55f91449f51d5fdefd751000054865a842449429d5f155b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/pelvis.STL",
+      "size_bytes": 1060884,
+      "sha256": "5ba6bbc888e630550140d3c26763f10206da8c8bd30ed886b8ede41c61f57a31"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/pelvis_contour_link.STL",
+      "size_bytes": 1805184,
+      "sha256": "5cc5c2c7a312329e3feeb2b03d3fc09fc29705bd01864f6767e51be959662420"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_ankle_pitch_link.STL",
+      "size_bytes": 71184,
+      "sha256": "15be426539ec1be70246d4d82a168806db64a41301af8b35c197a33348c787a9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_ankle_roll_link.STL",
+      "size_bytes": 653784,
+      "sha256": "4b66222ea56653e627711b56d0a8949b4920da5df091da0ceb343f54e884e3a5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_elbow_link.STL",
+      "size_bytes": 88784,
+      "sha256": "1be925d7aa268bb8fddf5362b9173066890c7d32092c05638608126e59d1e2ab"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_hip_pitch_link.STL",
+      "size_bytes": 181284,
+      "sha256": "e4f3c99d7f4a7d34eadbef9461fc66e3486cb5442db1ec50c86317d459f1a9c6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_hip_roll_link.STL",
+      "size_bytes": 192684,
+      "sha256": "4c254ef66a356f492947f360dd931965477b631e3fcc841f91ccc46d945d54f6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_hip_yaw_link.STL",
+      "size_bytes": 296284,
+      "sha256": "e479c2936ca2057e9eb2f7dff6c189b7419d7b8484dea0b298cbb36a2a6aa668"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_knee_link.STL",
+      "size_bytes": 852284,
+      "sha256": "63c4008449c9bbe701a6e2b557b7a252e90cf3a5abcf54cee46862b9a69f8ec8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_rubber_hand.STL",
+      "size_bytes": 2192684,
+      "sha256": "99533b778bca6246144fa511bb9d4e555e075c641f2a0251e04372869cd99d67"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_shoulder_pitch_link.STL",
+      "size_bytes": 176784,
+      "sha256": "24cdb387e0128dfe602770a81c56cdce3a0181d34d039a11d1aaf8819b7b8c02"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_shoulder_roll_link.STL",
+      "size_bytes": 401884,
+      "sha256": "962b97c48f9ce9e8399f45dd9522e0865d19aa9fd299406b2d475a8fc4a53e81"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_shoulder_yaw_link.STL",
+      "size_bytes": 249984,
+      "sha256": "a0b76489271da0c72461a344c9ffb0f0c6e64f019ea5014c1624886c442a2fe5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_wrist_pitch_link.STL",
+      "size_bytes": 79584,
+      "sha256": "d22f8f3b3127f15a63e5be1ee273cd5075786c3142f1c3d9f76cbf43d2a26477"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_wrist_roll_link.STL",
+      "size_bytes": 356084,
+      "sha256": "a7ee9212ff5b94d6cb7f52bb1bbf3f352194d5b598acff74f4c77d340c5b344f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/right_wrist_yaw_link.STL",
+      "size_bytes": 341484,
+      "sha256": "bc9dece2d12509707e0057ba2e48df8f3d56db0c79410212963a25e8a50f61a6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/torso_link_rev_1_0.STL",
+      "size_bytes": 2570584,
+      "sha256": "11ddb46f2098efbbd8816b1d65893632d8e78be936376c7cdcd6771899ccc723"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/waist_roll_link_rev_1_0.STL",
+      "size_bytes": 85884,
+      "sha256": "b67c347a05abc3e8ddae600d98a082bee273bb39f8e651647708b0a7140a8a97"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/assets/waist_yaw_link_rev_1_0.STL",
+      "size_bytes": 619984,
+      "sha256": "ec6db442b11f25eed898b5add07940c85d804f300de24dcbd264ccd8be7d554c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml",
+      "size_bytes": 22290,
+      "sha256": "febdcbeffbbf84051556ae41a5ac1b43fb479a5d76bdb3f54824dbc2721c20aa"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/__init__.py",
+      "size_bytes": 29,
+      "sha256": "976aec5cf5633d29630ae1ef74d1139504a22cdffc2ef18ba1617ae679144f2f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/go1_constants.py",
+      "size_bytes": 3992,
+      "sha256": "553efdb07460a667b4b87bef8a0022f86b99073c8ef88d9c79fbb209e155ce36"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/xmls/assets/calf.stl",
+      "size_bytes": 1447984,
+      "sha256": "ad3685e132454fd64e4ca3e5089f0d812fb53958e95c14913a22e3193e9e9ed8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/xmls/assets/hip.stl",
+      "size_bytes": 1505284,
+      "sha256": "b6599b9dd2751ebd87449203223f5683a6c235268b76fcc443e00e0d974a06c0"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/xmls/assets/thigh.stl",
+      "size_bytes": 793584,
+      "sha256": "bbf7c0a441323088c59276dbec8a32e708a1c61f42d30a6f6775176366ea23f8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/xmls/assets/thigh_mirror.stl",
+      "size_bytes": 950834,
+      "sha256": "1a90b89de47a57cb12a2d703f6b008a6ace8a1890a381c27723296fd0d00b9d8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/xmls/assets/trunk.stl",
+      "size_bytes": 5619284,
+      "sha256": "051a57995dc6f892fc9bc53cd94e9a894f3dc209fd646e94d55d764150013970"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/asset_zoo/robots/unitree_go1/xmls/go1.xml",
+      "size_bytes": 9423,
+      "sha256": "2f1856b0c83994c009cafbad1f5eac38d09efa1a64db73681ff72c9237822db3"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/entity/__init__.py",
+      "size_bytes": 451,
+      "sha256": "2718cbce89ff2c6549d855d096329a72a87d5d77e92daa18b257ee946489cba6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/entity/data.py",
+      "size_bytes": 22836,
+      "sha256": "fd1116692f82278bda721d44c015d27e253d2e866608c8e12824df039dfb4657"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/entity/entity.py",
+      "size_bytes": 45404,
+      "sha256": "f1a65cf24ee24e85ea579d07e0d65178a3eb2d5b22b518084ef0f6abaea88a03"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/entity/variants.py",
+      "size_bytes": 53421,
+      "sha256": "0147307f53ee0273b008568cb31882cf9dbb23c49395beaf1664a8a4ed4d46a8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/__init__.py",
+      "size_bytes": 290,
+      "sha256": "5c41a9f8cfb59196dbd322e81a54df719d74fd30ff4e1e1958b5778ebc9831a1"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/manager_based_rl_env.py",
+      "size_bytes": 22327,
+      "sha256": "df814fc0ad36b9a4099884f06dea04b43187eb80f3784b6306e2884bc62bfe92"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/__init__.py",
+      "size_bytes": 295,
+      "sha256": "69d5a26435e69f8636093ef71a977bcb4f45ded4a4277c80c60defda41be1da9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/actions/__init__.py",
+      "size_bytes": 1693,
+      "sha256": "af023e77e5e624d86121742acab67a3eae2d67a7d2f1c595c9a59ba168386859"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/actions/actions.py",
+      "size_bytes": 11816,
+      "sha256": "9cae83a2b0006320a8e15e040a0edbf5b4ae76d023832563f1ac36630f3b28d1"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/actions/differential_ik.py",
+      "size_bytes": 10896,
+      "sha256": "b8b9654921afb7a46abb57719e2429c2274653296ea345469df7b92bc101124d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/curriculums.py",
+      "size_bytes": 5680,
+      "sha256": "844336b87cf71dfc6d6e60ba8001fdae42736deb9c8cd3e2cb81c1af0f7cb652"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/__init__.py",
+      "size_bytes": 2584,
+      "sha256": "8f5ca9eee81b81d4dc8d94e7a5643dd451527f3e5adc2c8d242b26eb2dcf156f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/_core.py",
+      "size_bytes": 11811,
+      "sha256": "780d9f8ec397e9efe18b4135463b2add5ad0e1b530ce0c0205eb587b9a91bf71"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/_types.py",
+      "size_bytes": 4956,
+      "sha256": "31f775ac89c7fefb05ff3eb13d99b02cea5a27b38b546ce03d564f9e241b52a1"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/actuator.py",
+      "size_bytes": 13538,
+      "sha256": "33aabf23991c5f04cf9f4395975595345688906a79aedcbf5ef4d05fea5162db"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/body.py",
+      "size_bytes": 18122,
+      "sha256": "7bcd4565f68ead70186c82d392befc2597b5a21ec9afbb832f13a4cf7eb774d5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/camera.py",
+      "size_bytes": 3300,
+      "sha256": "ee102f4a08fe984765cd6744c44b9a9a50f99229abc498002338b992835b38db"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/geom.py",
+      "size_bytes": 9187,
+      "sha256": "269867ec70262ef785db43b85dbdbb5c4ede3c0973c4a7aa151988480cc5a1c5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/joint.py",
+      "size_bytes": 5972,
+      "sha256": "8ca0f9626b5c8b5fedb57013d3ed229ca00fa397378cfde329ebbfe1b2617e19"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/light.py",
+      "size_bytes": 1751,
+      "sha256": "9f1cbbda891bc0255bc90bda112cc277af8fcfb3cedddc5a0f05a81d401feda8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/material.py",
+      "size_bytes": 2129,
+      "sha256": "ca69c803f5c22a59f760147b47fbf2d90f26a95f76492789202a21bbc157ffa0"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/pair.py",
+      "size_bytes": 3261,
+      "sha256": "28ff3598286786919ba5e4636a86301e8d81e711e0dcf41f8647c35e41a413ce"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/site.py",
+      "size_bytes": 1983,
+      "sha256": "a3ed4a1d072a7417653d37f5ddcd8474278901b57f5309d0955d335985bec694"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/dr/tendon.py",
+      "size_bytes": 3166,
+      "sha256": "eaf357196128be8c06af0e79715981509bd08ae427c367cdb0c6564c8f5ce42e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/events.py",
+      "size_bytes": 23287,
+      "sha256": "31051f65785d7d7818443796c5b477266fc139ad94e7d7b6df445d81ff65dd53"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/metrics.py",
+      "size_bytes": 616,
+      "sha256": "5a0d5582aa7fe8c2d530dc5afdf151eace17d529429176a2fbff003d7d60e1ba"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/observations.py",
+      "size_bytes": 4577,
+      "sha256": "610b2682fada5fbd7784416e53ba3375cd9e480542737ee4bd5b1f5af79b4b72"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/rewards.py",
+      "size_bytes": 5473,
+      "sha256": "02e42a1e15dc1a27a0cce4e3d2863a165094914118789a1ec4cfbf6ed97a9c60"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/mdp/terminations.py",
+      "size_bytes": 1449,
+      "sha256": "9078759b36a6dd39ba6fece317bbe8068b209f85bdccf4be20e068c05353a65d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/envs/types.py",
+      "size_bytes": 185,
+      "sha256": "9508db1d92998c2465bd24ff24b6966f5634a7b0ad7ecb0fcdb9df6e6fdf93d0"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/__init__.py",
+      "size_bytes": 2474,
+      "sha256": "6fd6c581b1f283290e1e03d8a9feb5516a4e505763885e870ea47af38ddf20ae"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/action_manager.py",
+      "size_bytes": 6733,
+      "sha256": "fec79f933fd9437dc9fcb784e4f214b9bae4aad2252c2d2d1387b11b605a5332"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/command_manager.py",
+      "size_bytes": 10092,
+      "sha256": "2d4c81aa5f62172cb0dacf6b534341f4b09b017180ddd7c1987cb0730dd21fd0"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/curriculum_manager.py",
+      "size_bytes": 5042,
+      "sha256": "cc34f5b0897ac148d1a51503a63d987e8b549549fcb1713cd35c12e20147cf0a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/event_manager.py",
+      "size_bytes": 15361,
+      "sha256": "3c628b19f44652dc713016ea52604be1750062d8537f2cb04346eb36399c6774"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/manager_base.py",
+      "size_bytes": 4056,
+      "sha256": "90dedd602785e8a439a2eca5789137bb128674d181709a1be6ec42901a0326cd"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/metrics_manager.py",
+      "size_bytes": 7003,
+      "sha256": "f7b95b4f501c9ce5bda4b872975310a051d7195a45992084973ac88e7ba407e4"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/observation_manager.py",
+      "size_bytes": 19843,
+      "sha256": "db69b3bba637b49e3cd45b093e79e13e11b6aa86cf7e4b7025ae8b6c11218619"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/recorder_manager.py",
+      "size_bytes": 8478,
+      "sha256": "29ed529ffa77d8a70108d44ae9235ba8f2fd20ea309e0c522e52f76a8523d2b6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/reward_manager.py",
+      "size_bytes": 5965,
+      "sha256": "a1e12ecdcacc8f90c5fe9e7bd014a6ddbc5afead45b822465257005865d9f401"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/scene_entity_config.py",
+      "size_bytes": 8559,
+      "sha256": "694c0ec06365e12d42f44159b53fbef7d555cf7d97c4ad58a59b3b0547c54f42"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/managers/termination_manager.py",
+      "size_bytes": 4434,
+      "sha256": "87cc51aa9738e6d137ee936317d76d0b7472c24c58776b4f99dd1bde81d29a6a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/py.typed",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/rl/__init__.py",
+      "size_bytes": 426,
+      "sha256": "d67a01c3df70b1d481498bf8f258c3c7f589e9d163605a7dc70fee83e9189597"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/rl/config.py",
+      "size_bytes": 5430,
+      "sha256": "7d391cc0d7a37a4f86c3c4f4a0adc6d75c546273085feed0ddf597aedba6134a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/rl/exporter_utils.py",
+      "size_bytes": 2817,
+      "sha256": "0f10f954a60058b28ee850faac93b7f170e22bb7ffee8cd6c2330b0216a606d5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/rl/runner.py",
+      "size_bytes": 5156,
+      "sha256": "61e9200bf304e3df71096cd69f28f4d5973157e61cdc549fc21b6f156326f77e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/rl/spatial_softmax.py",
+      "size_bytes": 6669,
+      "sha256": "413922be88fe797c528f59409f9975979cd1886d8ed51b17e28b9377ceadec7e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/rl/vecenv_wrapper.py",
+      "size_bytes": 3053,
+      "sha256": "d458aa421d72c979d0269a24e51a4b49a02e4ec8cb5a9d10e47290aa5d86a3e2"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scene/__init__.py",
+      "size_bytes": 96,
+      "sha256": "ff411f5da07d192bd797040453398eb68f5577c35e41b1e8f41aef58a02b9610"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scene/scene.py",
+      "size_bytes": 9595,
+      "sha256": "04ceb43c803e16eb6c1b610c8ec78d91ef27a254d3f2631f37958809a5d25a38"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scene/scene.xml",
+      "size_bytes": 560,
+      "sha256": "0fa9355112e117328986cda47e4fbf4f5d47904b7fccb805d70dccaccdd038a4"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/_cli.py",
+      "size_bytes": 650,
+      "sha256": "bcb1f4394126ee112578c905fb4ba89d8f8e67c9e7df55205e0c425ab3759219"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/csv_to_npz.py",
+      "size_bytes": 12922,
+      "sha256": "09095a5c70d4cdb85a64cdfa3a2f2eb0da573a44028d7c4e9a6d03a201529710"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/demo.py",
+      "size_bytes": 1108,
+      "sha256": "b20dec8c1e9c71fec5929294d242ea34a9e2fc7f81fb384346b13a5dcfa6917a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/export_scene.py",
+      "size_bytes": 2162,
+      "sha256": "da4519902a6e31a7883105d596521fd4db0bb1a14f55764c603e944a2ee2469b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/gcs.py",
+      "size_bytes": 3108,
+      "sha256": "521bfdbd95156026ec568a11e3da24caab3826d9ece8852d3a8d015fc6d82143"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/list_envs.py",
+      "size_bytes": 1035,
+      "sha256": "0fd1214a8be3e0e757a620f4d547b6b733dee1203aac053c3e4bcf31bdc32e91"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/nan_viz.py",
+      "size_bytes": 5451,
+      "sha256": "2766d372e6ae5f2250b2b781e1307a3ec26f87d7884a1a28a56b016a10aa0826"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/play.py",
+      "size_bytes": 11598,
+      "sha256": "606f537c568247c5e9ba2e94ac1a197675411b360fb1db3231f1b46710539456"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/train.py",
+      "size_bytes": 8732,
+      "sha256": "25da18c990b2267dfa14db97b10397caa089fe9fafa071a614e166cbb75af0f7"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/scripts/visualize_terrain.py",
+      "size_bytes": 16543,
+      "sha256": "8e260e01a2abf5acb1ca73f26e9e9aef668132a4bb2b934730ea44b95317c588"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/__init__.py",
+      "size_bytes": 1627,
+      "sha256": "7961da9847ef0fe23e107bccf0b795cda90008e456e7dc85dfed000f86bfb332"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/builtin_sensor.py",
+      "size_bytes": 10467,
+      "sha256": "401e495124fa96a89c87cd510da8f43c693db3f9110b93000dcb515171e57adf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/camera_sensor.py",
+      "size_bytes": 6834,
+      "sha256": "52e9761f838a224ea71c276aeddc11af47bee7050664fe0a88ede724471f1597"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/contact_sensor.py",
+      "size_bytes": 24648,
+      "sha256": "21de956afdb6f8097f3360d815876a6ac455bad83ec63e56a29905558c251a12"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/raycast_sensor.py",
+      "size_bytes": 30055,
+      "sha256": "34e3762016988e955135e0c58c485609ea74bdf74005e7dc565883e48da05ba3"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/sensor.py",
+      "size_bytes": 4597,
+      "sha256": "c700983150dbd74fbceec7486b842af4dc8917a251af0277436aee09a69dd077"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/sensor_context.py",
+      "size_bytes": 12539,
+      "sha256": "8c5b19ee9cb227cf88bf69ef74d9b57b383657246d43444ad8c8c7584939c47d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sensor/terrain_height_sensor.py",
+      "size_bytes": 3204,
+      "sha256": "18a7b190a01fe57cf1e2dcf597dedc3da410eef1d571f4ae000edb6a68e5d692"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sim/__init__.py",
+      "size_bytes": 269,
+      "sha256": "6c7e8c6d5bd848c06b243d54522ca446a94e023235c0c8cb8dd53e13551cf3e2"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sim/randomization.py",
+      "size_bytes": 1674,
+      "sha256": "96762d28662fea35c410245df8281fd45794ace4b69a2765f873d4c285dece94"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sim/sim.py",
+      "size_bytes": 19463,
+      "sha256": "e9e7eb9bb404322d5e2296094981ce25d8efd69dd7f65d4aa72c3e95dd5c2c12"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/sim/sim_data.py",
+      "size_bytes": 7633,
+      "sha256": "bc73da4811fc44336f9016d826ef1b2044b8cb0830f2ad01a06b9b84ffa8b4c6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/__init__.py",
+      "size_bytes": 144,
+      "sha256": "310ff3bbeed45f4792394e36ff98eb4b5b70e0657c2e5ef67dd363d510133d9b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/cartpole/__init__.py",
+      "size_bytes": 562,
+      "sha256": "161dd6cccab68333cd14fa206aba646b78ea2fb0ed191e59bdc943f9e761bd5a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/cartpole/cartpole.xml",
+      "size_bytes": 1610,
+      "sha256": "1940c019d76bff82cc9cd117ca4da1685c5d076993c1550ba07389abbe53deef"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/cartpole/cartpole_env_cfg.py",
+      "size_bytes": 8341,
+      "sha256": "f37800dc7d21a22d2d8a6091958b07566000b0cbc9d6073b34531f94e52f4c35"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/config/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/config/yam/__init__.py",
+      "size_bytes": 1418,
+      "sha256": "9f5978bf241f6890a2b64459c8b365818ab22068c1100b0f97d1de67a64af36c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/config/yam/env_cfgs.py",
+      "size_bytes": 8633,
+      "sha256": "d6358310e5a97e3d0254b249b6e19be9a1e30e42ed8ef348f3a0d6c11fdd7b5b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/config/yam/rl_cfg.py",
+      "size_bytes": 3744,
+      "sha256": "c013e8f318d51c3cacf6198986dcd5c3781d10a618165d9681b54e9975d25cbe"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/lift_cube_env_cfg.py",
+      "size_bytes": 7296,
+      "sha256": "093b235694fb99d8c2bea79f9bf1ad0bc3078f0c97b981b46b8c10488206b390"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/mdp/__init__.py",
+      "size_bytes": 209,
+      "sha256": "02b2ea12a27078ba3ab5c444da0cdb461a765b0fec17f06d9120c4f767568802"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/mdp/commands.py",
+      "size_bytes": 11136,
+      "sha256": "18680f033ef8ef3305ef3cd5510cee9028e94bc3bfcbfb04962d9909c50f187d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/mdp/observations.py",
+      "size_bytes": 5442,
+      "sha256": "ef3a2dae26b4a626990474881d2daef485c9c7c26b78b0e873430767a2f04065"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/mdp/rewards.py",
+      "size_bytes": 3921,
+      "sha256": "716b20339ffbdfdd839b28f855da257ff3cada2db587bfed995fe483f3674345"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/mdp/terminations.py",
+      "size_bytes": 658,
+      "sha256": "8da09eb99b1365c7e6bd5f7cf68e6b77a57da2c93975b265d6f211c757186186"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/rl/__init__.py",
+      "size_bytes": 111,
+      "sha256": "52e7cb371a86b6f62d3d0df8ad4fe6ac08875858b2e0ae11d33ac401935628f6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/manipulation/rl/runner.py",
+      "size_bytes": 1014,
+      "sha256": "c12eb9c4604897e7cb612a37669ea393c9ed0c57985ce991ec68e93a873852d3"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/registry.py",
+      "size_bytes": 2015,
+      "sha256": "f1c82c8f1ff5d24263787f4cfc2805b7b4103253fe59c054bf649d24c7cc9476"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/__init__.py",
+      "size_bytes": 55,
+      "sha256": "269e19fac2c24adc6064d7c868741fa265f12d78ca07dd12ef7333febde21adf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/config/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/config/g1/__init__.py",
+      "size_bytes": 831,
+      "sha256": "fe1f3b8b0fb27d8a353f7d5875b1624c3bdbe04802e2f65c56231b3ccb72e590"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/config/g1/env_cfgs.py",
+      "size_bytes": 2961,
+      "sha256": "ce67f0a0e4f8246aa13e7a1e855b30cbd5f5c40fec7ee8ee1c92ddf72ac44d50"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/config/g1/rl_cfg.py",
+      "size_bytes": 1156,
+      "sha256": "88a8a0acc8052a4bb64957a93ab2a88fa345ee84f63e405ffc6fa70148c6e104"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/mdp/__init__.py",
+      "size_bytes": 246,
+      "sha256": "1c2637ed117786d35fc7a8b72fa36e11134268d8a2aaefa7109ed826c7eb75bf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/mdp/commands.py",
+      "size_bytes": 21443,
+      "sha256": "b078cd301233ffdf49084b63d2414d5050c5755750a690aaff4c627a881202bd"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/mdp/metrics.py",
+      "size_bytes": 3913,
+      "sha256": "d13a3af779454b911eea976e01115d11f35da64f14c8cf3a83c8a9b934f4c23a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/mdp/observations.py",
+      "size_bytes": 2053,
+      "sha256": "af2cf6613d657529455eb254c7b13892ab67a0cf8ea5aec2d4df5fad6b4a5330"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/mdp/rewards.py",
+      "size_bytes": 3972,
+      "sha256": "fd7ef49a8015ca19c12586c6b87afca8c8ee7c03c3bb4b3f0a4b58c1dde6c7d4"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/mdp/terminations.py",
+      "size_bytes": 2480,
+      "sha256": "5f88576b5995408a744cde451c7e43982d2f03284cfeebb8856969ca3dc76019"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/rl/__init__.py",
+      "size_bytes": 111,
+      "sha256": "95fe9fdc0cf223f6415d67607fbd4b2c6653df184cbb15f36403d0cb5ff7052b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/rl/runner.py",
+      "size_bytes": 4098,
+      "sha256": "e164fea87e81810a691a82a2afbcb0f8f9212d79df971662d2329fe7045e278b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/scripts/evaluate.py",
+      "size_bytes": 8105,
+      "sha256": "5342462b39610bafb7c5cc78150ad0fc7c524c174ea2e55c43a94ea8dd4feb4b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/tracking/tracking_env_cfg.py",
+      "size_bytes": 8929,
+      "sha256": "631b446ffc478c170ce5ef2a1a74b766e963f13a660f78b168060cd425cac243"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/__init__.py",
+      "size_bytes": 56,
+      "sha256": "479a0ae48d56e95521d9cfd6ccb3bbcebc2bf985355d96879ce3a50d20a142ea"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/g1/__init__.py",
+      "size_bytes": 705,
+      "sha256": "f4482cf1f1bb27989b0de3f1f45c0c1568185a632c9eb36cc18595cf95ac79cf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/g1/env_cfgs.py",
+      "size_bytes": 7335,
+      "sha256": "5d891ef40987118d1bb2d4bb8791922387d8fdae22752f1e1420dc31f4ddeabf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/g1/rl_cfg.py",
+      "size_bytes": 1145,
+      "sha256": "dcf4a23e031064085e081798c4d3b5bd1cda6ec58ad0081907f2e72c9142a131"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/go1/__init__.py",
+      "size_bytes": 716,
+      "sha256": "9688ac3d4f925a59fcdfe5870753fb52ffc62c6944bb259bae6a3b7143f908cf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/go1/env_cfgs.py",
+      "size_bytes": 9942,
+      "sha256": "3fe9a3f2882d0bb627c791fd009447911bf02dcb977d739ee87c26355909a7af"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/config/go1/rl_cfg.py",
+      "size_bytes": 1151,
+      "sha256": "60cc2bbc6135acfa72481e0376fb056f7ab8eeceb5d15e9f9daf542efa671be0"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/__init__.py",
+      "size_bytes": 258,
+      "sha256": "231f35d88929e89ae17dbf403b6d049dd9f1f8bba21bfaf74a087bb9435e7dfe"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/curriculums.py",
+      "size_bytes": 3468,
+      "sha256": "a4f652b450def3a24cdea48117d598afc439d1c05e1e518128d006bfefa52c2c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/observations.py",
+      "size_bytes": 1504,
+      "sha256": "4e56cefa6481c42e641902cc124cfdd02c3c92b45d8b294253aad0fc87ec9134"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/rewards.py",
+      "size_bytes": 17110,
+      "sha256": "5149776c24c8499c05c1f4941a295647779867efd645f78be02408fd85c96dfb"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/terminations.py",
+      "size_bytes": 3325,
+      "sha256": "afebaf4170ed51e44e45626ed32e295d29dc43e96f93ca82ccb7b5c0c2c873cf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/terrain_utils.py",
+      "size_bytes": 3439,
+      "sha256": "357f10ee84e850351314730d03295f3e029a28630ffe99f424954b4d46f55b20"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/mdp/velocity_command.py",
+      "size_bytes": 11815,
+      "sha256": "b4c60a2c061946fbfafb324e4c6d3d035411a34d2b3b22a0202ea8ab2d20acaf"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/rl/__init__.py",
+      "size_bytes": 99,
+      "sha256": "998d67bb2c79979ed2999b14c74231e39a6d018f97c5429405b2991c36cdffa5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/rl/runner.py",
+      "size_bytes": 979,
+      "sha256": "fd5ab5b61c60516213724b65954e7eabc1a3ca2d4101019d0c53e33fac1285c4"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/tasks/velocity/velocity_env_cfg.py",
+      "size_bytes": 12250,
+      "sha256": "c8cdc30ab335d51b37ecd28c35a97b8dc5d86ba282f4efdde285394260be321f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/__init__.py",
+      "size_bytes": 2197,
+      "sha256": "76c3c30dcc3027e9f8fc7929d9f473db22022eb2fc6cf68dcda556b74e30389a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/config.py",
+      "size_bytes": 8891,
+      "sha256": "3005acad2ae9420be19c0c3c6a8954a190d70cbf19952e86e51c1ce7ba5d06ab"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/heightfield_terrains.py",
+      "size_bytes": 33350,
+      "sha256": "ca20050a02b650d61f7d32a7ca8fce4268a17693ddead1b29b7789f6f6fa128c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/primitive_terrains.py",
+      "size_bytes": 59115,
+      "sha256": "8c526781a1e757fa7af1e165283d9b03f059298fc6704f4f147fdafaf60fd4b7"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/README.md",
+      "size_bytes": 176,
+      "sha256": "2cf265575a9b76418306a1b4a3c053c3a4c04e181a6b37130b610efa22113021"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/terrain_entity.py",
+      "size_bytes": 13397,
+      "sha256": "272a6e1c39f4221ded391f75792982c31f6ede8f44393f8a705d6acf83be9ca1"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/terrain_generator.py",
+      "size_bytes": 14188,
+      "sha256": "ed794f29227d135b0fa02d4e425bd63316f5ae4b47bf3922e1b1c544ae653d8c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/terrains/utils.py",
+      "size_bytes": 6406,
+      "sha256": "dab53f1a277ef3a3249a358e4db44ec402eece9ff56de1929215337abeb7f357"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/actuator.py",
+      "size_bytes": 2398,
+      "sha256": "064435b65ac6f6c117c351882652ebe00a9cb36523d82f94a6aa9502276b1fbd"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/buffers/__init__.py",
+      "size_bytes": 178,
+      "sha256": "bfe46ad1bdc8c29555f2f6d675e703d91b4698d1cc735d90ffb86d23b120a929"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/buffers/circular_buffer.py",
+      "size_bytes": 7965,
+      "sha256": "ac4d895d1974d371a762d6d3d37d740cf1714033323e5a5ac21ff4be36b9a6bc"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/buffers/delay_buffer.py",
+      "size_bytes": 10201,
+      "sha256": "845e68da9e681adee1e93f90b4b1937c282a27f82a147f1fe3c19d83204049b5"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/color.py",
+      "size_bytes": 5493,
+      "sha256": "ac8c048df0c21ba48558f048d31a4298595105d02fefa1940b226d86f2188ef9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/gpu.py",
+      "size_bytes": 2377,
+      "sha256": "73995a8a2f38323463101e2db2621173682709d4347d610a94f62cdccf3c6e7a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/lab_api/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/lab_api/math.py",
+      "size_bytes": 72997,
+      "sha256": "b81948d420cf67a354c007a19ce6047c6e88ccbcaed5b445c2f8443b6c959b44"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/lab_api/string.py",
+      "size_bytes": 15126,
+      "sha256": "d0edaedbb1c0a6fed7dd4a72e1b0d8e7f2aa149bbc1ebc52547405e6f669371d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/lab_api/tasks/importer.py",
+      "size_bytes": 2666,
+      "sha256": "350f36e86224bcbec60bf427cb53c5fa1de111b34e3c489f3ab67ba766c7839d"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/logging.py",
+      "size_bytes": 583,
+      "sha256": "cbd7d5dceb22b84edc27a782925d080a0df2ee776df69d9df3d30c99af1a2200"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/mujoco.py",
+      "size_bytes": 3071,
+      "sha256": "879b8109e03c4a32143899be4648ef02aa57125a40b36658d1fb361dd74216de"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/nan_guard.py",
+      "size_bytes": 7384,
+      "sha256": "6427af88eb05662805bdd00a6c369debacad1aaf31dd4a1826fc29b56b15a255"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/noise/__init__.py",
+      "size_bytes": 644,
+      "sha256": "cd43d801881ad37bc9d34c5263cf1f0c4aaad12355b1a565dfba5d2a722fd958"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/noise/noise_cfg.py",
+      "size_bytes": 4227,
+      "sha256": "1132aa0bc88f498e5641504e9d79a26545513b123a526c91f61d5823693d54c8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/noise/noise_model.py",
+      "size_bytes": 2884,
+      "sha256": "57b706914f33ecd425c947420bb9629b1df8fa703e72fce998e577e48ac9c4eb"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/os.py",
+      "size_bytes": 3308,
+      "sha256": "8364587683fd9c062e85a40302ed792b8ace389f64b6e0ebd5ec4dde1a9f6241"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/random.py",
+      "size_bytes": 707,
+      "sha256": "5ba445435efa5f064aac4b572d035c6a6e98ca3ce459faf1f00dc6f73cbabbc8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/spaces.py",
+      "size_bytes": 2152,
+      "sha256": "42eb28b6a48b06886df1c6b385243d340b14f89e71c0e407fda54e0907a53a60"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/spec.py",
+      "size_bytes": 16951,
+      "sha256": "3f7c2685fa05840b62bded190847cc4feaf8eec3086ec7de145ebeecfb6f434b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/spec_config.py",
+      "size_bytes": 13254,
+      "sha256": "f18af4689534ede7578dc03f913c7d62ec5137a7a4bb446b1acf1f3e1e0fcc7f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/string.py",
+      "size_bytes": 1034,
+      "sha256": "702c5ee5bc6b9a3fc5b27a1419daa0653301494bda9f7e5981eda898a601f8bc"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/torch.py",
+      "size_bytes": 1676,
+      "sha256": "87e0673c850ae6cd5306c9533c928ddb570396323b904f7bbbab589990bc44b1"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/wandb.py",
+      "size_bytes": 1017,
+      "sha256": "5b427044cfc561255d184973f7f3b548147234a54ccbde708966b1c7c3b76d75"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/wrappers/__init__.py",
+      "size_bytes": 118,
+      "sha256": "bd180f557c3fff4267fab0a7cc838c792a274b4f5d5e6590a3b694d2cad55fe6"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/wrappers/video_recorder.py",
+      "size_bytes": 7350,
+      "sha256": "7a7c9922c8a625d69fe31efeb503c1941a0bfaa24dc5c740058a0effa231aa9a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/utils/xml.py",
+      "size_bytes": 3339,
+      "sha256": "5976ce00b501a39b42ac5605c2ed9bd05ea4feb5fbf1a2d778a1656ec0caaa3b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/__init__.py",
+      "size_bytes": 580,
+      "sha256": "6215875f50dd7fd1459682b707ce82da953f70dbcaedf0d363d55a49679b7d1f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/base.py",
+      "size_bytes": 14139,
+      "sha256": "7adae70e7a029d5acfe03bf66e2a75e7d4d558cd1b7394fa529eaf5cd7ab853b"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/debug_visualizer.py",
+      "size_bytes": 6953,
+      "sha256": "d96616c4d9f0ace6921350da19fb6d2d011675e67cba32d42510a6b4ba4d1b3a"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/model_sync.py",
+      "size_bytes": 2898,
+      "sha256": "c279788af49186f2ed83521286d7e0442973ddb9abd612799bb7f3457cdd0ad7"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/native/__init__.py",
+      "size_bytes": 233,
+      "sha256": "1cc4c390f38e36f2f708330fb39695a789d6ff5557503e5af64862ab2c29f928"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/native/keys.py",
+      "size_bytes": 1614,
+      "sha256": "30cf4d7872f7af74d9c8238289d22c6ffca82a56767debe54f4074ec41db9cf9"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/native/viewer.py",
+      "size_bytes": 26179,
+      "sha256": "95149f0266a546f9a9ba11215a6f13dcdafbe8324f38d07bbca49234d96a928c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/native/visualizer.py",
+      "size_bytes": 7590,
+      "sha256": "e1228a7c71f5a62460f7e12f2a45669d43c8a26454e3dffa48e023abb37ec616"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/offscreen_renderer.py",
+      "size_bytes": 8833,
+      "sha256": "8e9635c1634cef683d86865ec458c9d1f474cee3a429f141af83e4eb2375c097"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viewer_config.py",
+      "size_bytes": 1059,
+      "sha256": "d0de6393bc7b7313269292ef3e4301845ef27a27dbb3e0e3f9a7009eed01cde8"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/__init__.py",
+      "size_bytes": 1234,
+      "sha256": "ea76203023f96327501a320fe3012632d0bee61174152beb98fe3cb556ed71c0"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/camera_viewer.py",
+      "size_bytes": 6695,
+      "sha256": "b60f0ed335e40f018847f172ce7e0f70c8ba152d61e2f25eda7092ac1e7fbca4"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/overlays.py",
+      "size_bytes": 6728,
+      "sha256": "a424ee8af242465ebf292b03a3ef996bfd64620cb78f725476ede1db6668dd5f"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/reward_bar_panel.py",
+      "size_bytes": 4342,
+      "sha256": "f6b88c9aa09cfa423a64bd017303b3cff188c636c08dd171f32e7c80e981c3ce"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/scene.py",
+      "size_bytes": 42877,
+      "sha256": "a28ac0d4f628b9ae9afce6678c4e5304cef0da60e113d45075266bef05aacd1e"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/term_plotter.py",
+      "size_bytes": 6881,
+      "sha256": "a25c3ad0c1e83f086035870456bd72c854ce26a6b4bfbb4e9ddebc0421c8c31c"
+    },
+    {
+      "path": "vendor/mjlab/src/mjlab/viewer/viser/viewer.py",
+      "size_bytes": 19609,
+      "sha256": "e5d5474a1befd87d3c6dd89f5602aaebd50e8109592ffed114a3eb4c921486d3"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.venv/
+.cache/
+logs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+# These are historical delivery records, not disposable runtime logs.
+!results/
+!results/**

@@ -1,0 +1,3 @@
+# Asset/source byte identities are part of the frozen robot contract.
+# Do not change line endings on clone/checkout.
+* -text

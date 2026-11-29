@@ -1,0 +1,257 @@
+F:\RC2027\16DOF-WheelLeg-RL\mjlab\src\mjlab\scene\scene.py:79: UserWarning: Entity 'robot' has non-default <option> fields (integrator) that will not be propagated by MjSpec.attach(). Use MujocoCfg instead.
+  self._add_entities()
+Setting seed: 42
+Warp 1.12.1 initialized:
+   CUDA Toolkit 12.9, Driver 12.8
+   Devices:
+     "cpu"      : "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+     "cuda:0"   : "NVIDIA GeForce RTX 5060 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     F:\RC2027\16DOF-WheelLeg-RL\.cache\warp
+Module mujoco_warp._src.smooth 95a0b8b load on device 'cuda:0' took 1.79 ms  (cached)
+Module mujoco_warp._src.collision_driver 88f7770 load on device 'cuda:0' took 0.81 ms  (cached)
+Module _nxn_broadphase__locals__kernel_e73b1315 e73b131 load on device 'cuda:0' took 0.86 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_7dc3cd6c 7dc3cd6 load on device 'cuda:0' took 1.25 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_747a13d4 747a13d load on device 'cuda:0' took 1.38 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_60df8c26 60df8c2 load on device 'cuda:0' took 0.98 ms  (cached)
+Module mujoco_warp._src.constraint 27c5750 load on device 'cuda:0' took 1.23 ms  (cached)
+Module _efc_contact_init__locals__kernel_44dddee3 44dddee load on device 'cuda:0' took 0.93 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_eaa5cabd 0f2465f load on device 'cuda:0' took 1.19 ms  (cached)
+Module _efc_contact_update__locals__kernel_7732fa5c 7732fa5 load on device 'cuda:0' took 0.89 ms  (cached)
+Module mujoco_warp._src.forward f60f76d load on device 'cuda:0' took 1.06 ms  (cached)
+Module mujoco_warp._src.passive 1a5e55c load on device 'cuda:0' took 1.04 ms  (cached)
+Module mujoco_warp._src.forward 8ebfcb1 load on device 'cuda:0' took 0.99 ms  (cached)
+Module mujoco_warp._src.support dd3f924 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _tile_cholesky_factorize_solve__locals__cholesky_factorize_solve_4a72b9a4 9d0d7e0 load on device 'cuda:0' took 82.59 ms  (cached)
+Module mujoco_warp._src.solver b116efb load on device 'cuda:0' took 1.21 ms  (cached)
+Module solve_init_jaref__locals__kernel_c9e08260 c9e0826 load on device 'cuda:0' took 0.92 ms  (cached)
+Module mul_m_dense__locals___mul_m_dense_24b76be2 24b76be load on device 'cuda:0' took 0.83 ms  (cached)
+Module update_constraint_efc__locals__kernel_32935e9d 32935e9 load on device 'cuda:0' took 0.75 ms  (cached)
+Module update_constraint_gauss_cost__locals__kernel_4504592c 4504592 load on device 'cuda:0' took 0.75 ms  (cached)
+Module update_gradient_JTDAJ_dense_tiled__locals__kernel_dbdcefe7 1f44835 load on device 'cuda:0' took 1.48 ms  (cached)
+Module update_gradient_cholesky__locals__kernel_b03150eb 3e8ae68 load on device 'cuda:0' took 85.38 ms  (cached)
+Module linesearch_jv_fused__locals__kernel_9a5aa184 9a5aa18 load on device 'cuda:0' took 0.93 ms  (cached)
+Module linesearch_prepare_gauss__locals__kernel_9b6f4372 9b6f437 load on device 'cuda:0' took 0.80 ms  (cached)
+Module mujoco_warp._src.sensor 7fc0378 load on device 'cuda:0' took 1.11 ms  (cached)
+Module _contact_sort__locals__contact_sort_53bebbc3 2b12f7b load on device 'cuda:0' took 0.91 ms  (cached)
+Module mujoco_warp._src.derivative d0e2fd7 load on device 'cuda:0' took 0.96 ms  (cached)
+Module reset_data__locals__reset_xfrc_applied_e7898c5c e7898c5 load on device 'cuda:0' took 0.90 ms  (cached)
+Module reset_data__locals__reset_qM_10d3c793 10d3c79 load on device 'cuda:0' took 0.76 ms  (cached)
+Module reset_data__locals__reset_mocap_ff71f630 ff71f63 load on device 'cuda:0' took 0.77 ms  (cached)
+Module reset_data__locals__reset_contact_df686d47 df686d4 load on device 'cuda:0' took 0.75 ms  (cached)
+Module reset_data__locals__reset_nworld_6e0d904e 6e0d904 load on device 'cuda:0' took 1.00 ms  (cached)
+
++---------------------------------+
+|         Base Environment        |
++------------------------+--------+
+| Property               | Value  |
++------------------------+--------+
+| Number of environments | 1      |
+| Environment device     | cuda:0 |
+| Environment seed       | 42     |
+| Physics step-size      | 0.005  |
+| Environment step-size  | 0.02   |
++------------------------+--------+
+
+[INFO] <EventManager> contains 1 active terms.
++-------------------------------------+
+| Active Event Terms in Mode: 'reset' |
++------------+------------------------+
+|   Index    | Name                   |
++------------+------------------------+
+|     0      | reset_scene            |
+|     1      | reset_base             |
++------------+------------------------+
+
+[INFO] <CommandManager> contains 1 active terms.
++---------------------------------------------+
+|             Active Command Terms            |
++-------+-------+-----------------------------+
+| Index | Name  |             Type            |
++-------+-------+-----------------------------+
+|   0   | twist | StraightTurnVelocityCommand |
++-------+-------+-----------------------------+
+
+[INFO] <ActionManager> contains 2 active terms.
++-------------------------------------+
+|   Active Action Terms (shape: 16)   |
++-------+-----------------+-----------+
+| Index | Name            | Dimension |
++-------+-----------------+-----------+
+|   0   | leg_joint_pos   |        12 |
+|   1   | wheel_joint_vel |         4 |
++-------+-----------------+-----------+
+
+[INFO] <ObservationManager> contains 2 groups.
++-----------------------------------------------------------+
+| Active Observation Terms in Group: 'actor' (shape: (53,)) |
++-----------+----------------------------------+------------+
+|   Index   | Name                             |   Shape    |
++-----------+----------------------------------+------------+
+|     0     | base_ang_vel                     |    (3,)    |
+|     1     | projected_gravity                |    (3,)    |
+|     2     | command                          |    (3,)    |
+|     3     | joint_pos                        |   (12,)    |
+|     4     | joint_vel                        |   (12,)    |
+|     5     | wheel_vel                        |    (4,)    |
+|     6     | actions                          |   (16,)    |
++-----------+----------------------------------+------------+
++------------------------------------------------------------+
+| Active Observation Terms in Group: 'critic' (shape: (60,)) |
++-----------+----------------------------------+-------------+
+|   Index   | Name                             |    Shape    |
++-----------+----------------------------------+-------------+
+|     0     | base_ang_vel                     |     (3,)    |
+|     1     | projected_gravity                |     (3,)    |
+|     2     | command                          |     (3,)    |
+|     3     | joint_pos                        |    (12,)    |
+|     4     | joint_vel                        |    (12,)    |
+|     5     | wheel_vel                        |     (4,)    |
+|     6     | actions                          |    (16,)    |
+|     7     | base_lin_vel                     |     (3,)    |
+|     8     | foot_contact                     |     (4,)    |
++-----------+----------------------------------+-------------+
+
+[INFO] <TerminationManager> contains 4 active terms.
++----------------------------------------+
+|        Active Termination Terms        |
++-------+---------------------+----------+
+| Index | Name                | Time Out |
++-------+---------------------+----------+
+|   0   | time_out            |   True   |
+|   1   | bad_orientation     |  False   |
+|   2   | base_ground_contact |  False   |
+|   3   | nan_detection       |  False   |
++-------+---------------------+----------+
+
+[INFO] <RewardManager> contains 18 active terms.
++----------------------------------------+
+|          Active Reward Terms           |
++-------+---------------------+----------+
+| Index | Name                |   Weight |
++-------+---------------------+----------+
+|   0   | upright             |      1.0 |
+|   1   | flat_orientation    |     -0.5 |
+|   2   | lin_vel_z           |     -0.1 |
+|   3   | body_ang_vel        |     -0.1 |
+|   4   | joint_torques       |  -0.0002 |
+|   5   | joint_acc           | -2.5e-07 |
+|   6   | action_rate         |    -0.01 |
+|   7   | joint_pos_limits    |    -10.0 |
+|   8   | body_collision      |     -1.0 |
+|   9   | is_terminated       |   -200.0 |
+|   10  | track_lin_vel_x     |      1.0 |
+|   11  | track_lin_vel_y     |      0.4 |
+|   12  | track_ang_vel_z     |      1.0 |
+|   13  | base_height_l2      |    -20.0 |
+|   14  | wheel_roll_tracking |      0.3 |
+|   15  | wheel_contact       |      0.3 |
+|   16  | feet_air_time       |      0.8 |
+|   17  | joint_pos_penalty   |     -0.2 |
++-------+---------------------+----------+
+
+[INFO] <NullCurriculumManager> (inactive)
+[INFO] <MetricsManager> contains 1 active terms.
++-----------------------------+
+|     Active Metrics Terms    |
++-------+---------------------+
+| Index | Name                |
++-------+---------------------+
+|   0   | mean_leg_action_acc |
++-------+---------------------+
+
+[INFO] <NullRecorderManager> (inactive)
+Setting seed: 42
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ('actor',)
+	 critic :  ('critic',)
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=53, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=16, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=60, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ('actor',)
+	 critic :  ('critic',)
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=53, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=16, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=60, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+--------------------------------------------------------------------------------
+Resolved observation sets: 
+	 actor :  ('actor',)
+	 critic :  ('critic',)
+--------------------------------------------------------------------------------
+Actor Model: MLPModel(
+  (obs_normalizer): Identity()
+  (distribution): GaussianDistribution()
+  (mlp): MLP(
+    (0): Linear(in_features=53, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=16, bias=True)
+  )
+)
+Critic Model: MLPModel(
+  (obs_normalizer): Identity()
+  (mlp): MLP(
+    (0): Linear(in_features=60, out_features=512, bias=True)
+    (1): ELU(alpha=1.0)
+    (2): Linear(in_features=512, out_features=256, bias=True)
+    (3): ELU(alpha=1.0)
+    (4): Linear(in_features=256, out_features=128, bias=True)
+    (5): ELU(alpha=1.0)
+    (6): Linear(in_features=128, out_features=1, bias=True)
+  )
+)
+LIVE: W/S speed, A/D turn, X stop, T auto; B pushes, F 20/40/60N, U duration, G push now.
+STRAIGHT  vx=0.4 wz=+0.0 | push ON 40N 0.20s active=40N | falls=0
+TURN  vx=0.0 wz=+0.8 | push ON 40N 0.20s active=0N | falls=0
