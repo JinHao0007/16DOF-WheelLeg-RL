@@ -1,0 +1,22 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "dependencies": {
+    "torch": "2.11.0+cu128",
+    "mujoco": "3.8.1",
+    "mujoco-warp": "3.8.0.2",
+    "warp-lang": "1.12.1",
+    "rsl-rl-lib": "5.4.0",
+    "numpy": "2.4.4",
+    "tensordict": "0.12.2",
+    "matplotlib": "3.10.9"
+  },
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "standalone_import_origins": {
+    "mjlab": "vendor/mjlab/src/mjlab/__init__.py",
+    "wheelleg_unified": "src/wheelleg_unified/__init__.py",
+    "wheelleg_motor_load_v2": "src/wheelleg_motor_load_v2/__init__.py"
+  },
+  "setup_env_download_retested": false,
+  "note": "Validated with existing compatible interpreter; package modules and mjlab imported from delivery."
+}

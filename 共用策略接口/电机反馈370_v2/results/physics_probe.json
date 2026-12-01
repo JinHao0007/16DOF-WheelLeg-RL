@@ -1,0 +1,28 @@
+{
+  "policy_training": false,
+  "learned_lift": false,
+  "scenes": [
+    {
+      "scene": "flat",
+      "height_m": 0.0,
+      "blocked_frames": 0,
+      "near_wall_contact_proxy_frames": 0,
+      "overlap_frames": 0,
+      "max_penetration_rad": 0.0,
+      "terminals": [],
+      "steps_executed": 400
+    },
+    {
+      "scene": "wall12cm",
+      "height_m": 0.12,
+      "blocked_frames": 3875,
+      "near_wall_contact_proxy_frames": 2007,
+      "overlap_frames": 1979,
+      "max_penetration_rad": 0.0,
+      "terminals": [],
+      "steps_executed": 400
+    }
+  ],
+  "purpose": "Reference legs + fixed wheel target. Probe detector signal, not obstacle capability.",
+  "contact_proxy": "Near wall and horizontal wheel-terrain force >10N; diagnostic proxy only, not wall identity."
+}

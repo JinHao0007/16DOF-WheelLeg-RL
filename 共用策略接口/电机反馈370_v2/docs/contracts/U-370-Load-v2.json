@@ -1,0 +1,466 @@
+{
+  "OBS_SPEC_ID": "U-370-Load-v2",
+  "actor_dim": 370,
+  "critic_dim": 373,
+  "action_dim": 16,
+  "control_hz": 50,
+  "legacy_prefix": {
+    "OBS_SPEC_ID": "U-346-v1",
+    "implementation": "wheelleg-unified-1",
+    "actor_dim": 346,
+    "critic_dim": 349,
+    "control_hz": 50,
+    "fields": [
+      {
+        "name": "base_ang_vel",
+        "slice": [
+          0,
+          3
+        ],
+        "dim": 3
+      },
+      {
+        "name": "projected_gravity",
+        "slice": [
+          3,
+          6
+        ],
+        "dim": 3
+      },
+      {
+        "name": "command",
+        "slice": [
+          6,
+          9
+        ],
+        "dim": 3
+      },
+      {
+        "name": "joint_pos",
+        "slice": [
+          9,
+          21
+        ],
+        "dim": 12
+      },
+      {
+        "name": "joint_vel",
+        "slice": [
+          21,
+          33
+        ],
+        "dim": 12
+      },
+      {
+        "name": "wheel_vel",
+        "slice": [
+          33,
+          37
+        ],
+        "dim": 4
+      },
+      {
+        "name": "actions",
+        "slice": [
+          37,
+          53
+        ],
+        "dim": 16
+      },
+      {
+        "name": "height_scan",
+        "slice": [
+          53,
+          326
+        ],
+        "dim": 273
+      },
+      {
+        "name": "wheel_contact",
+        "slice": [
+          326,
+          330
+        ],
+        "dim": 4
+      },
+      {
+        "name": "wheel_obstacle_geom",
+        "slice": [
+          330,
+          342
+        ],
+        "dim": 12
+      },
+      {
+        "name": "overhead_clearance",
+        "slice": [
+          342,
+          346
+        ],
+        "dim": 4
+      }
+    ],
+    "critic_extra": {
+      "name": "base_lin_vel",
+      "slice": [
+        346,
+        349
+      ],
+      "scale": 2.0,
+      "frame": "body"
+    },
+    "joint_order": [
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint"
+    ],
+    "wheel_order": [
+      "FR_wheel_joint",
+      "FL_wheel_joint",
+      "RL_wheel_joint",
+      "RR_wheel_joint"
+    ],
+    "proprio": {
+      "omega_scale": 0.25,
+      "gravity": "body-frame unit gravity",
+      "command_units": [
+        "m/s",
+        "m/s",
+        "rad/s"
+      ],
+      "joint_pos": "model angle minus reference, rad",
+      "joint_velocity_scale": 0.05,
+      "wheel_velocity_scale": 0.05,
+      "actions": "previous submitted raw 16D policy action before per-term clipping, delay and filter",
+      "reference_rad": [
+        0.0,
+        0.7853981633974483,
+        -1.5707963267948966,
+        0.0,
+        0.7853981633974483,
+        -1.5707963267948966,
+        0.0,
+        -0.7853981633974483,
+        1.5707963267948966,
+        0.0,
+        -0.7853981633974483,
+        1.5707963267948966
+      ],
+      "actor_raw_noise_uniform": {
+        "base_ang_vel": 0.2,
+        "projected_gravity": 0.05,
+        "joint_pos": 0.01,
+        "joint_vel": 1.5,
+        "wheel_vel": 1.0
+      },
+      "critic_proprio_noise": false
+    },
+    "height": {
+      "rows": 13,
+      "cols": 21,
+      "resolution_m": 0.08,
+      "x_min": -0.8,
+      "y_min": -0.5,
+      "flatten": "row(y) then col(x); x contiguous",
+      "yaw_aligned": true,
+      "units": "base_z - hit_z, m",
+      "clip": [
+        -1.0,
+        1.0
+      ],
+      "miss": 1.0,
+      "max_ray_m": 5.0,
+      "period_s": 0.1,
+      "train_uniform_noise_m": 0.03,
+      "noise_shared_actor_critic": true
+    },
+    "contact": {
+      "frame": "world, force ON wheel; negate native primary-to-secondary sensor wrench",
+      "positive_up_force_threshold_n": 10.0,
+      "comparison": ">",
+      "hz": 50
+    },
+    "obstacle": {
+      "source": "unclipped noisy height and valid mask at acquisition time",
+      "search_dx_m": [
+        0.0,
+        0.8
+      ],
+      "search_abs_dy_m": 0.12,
+      "min_jump_m": 0.08,
+      "adjacency": "x-adjacent cells; location at their midpoint",
+      "dh": "left height-minus-ground minus right height-minus-ground; positive rise in ground",
+      "tie_break": "minimum dx, then abs(dy), then row-major index",
+      "normalizers_m": [
+        0.8,
+        0.5,
+        0.5
+      ],
+      "clip": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "miss": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "overhead": {
+      "origin": "wheel center + world z * (radius + .02m)",
+      "direction": "world +z",
+      "max_m": 1.0,
+      "miss": 1.0,
+      "period_s": 0.1,
+      "exclude": "all robot visual/collision geoms; include terrain group0"
+    },
+    "external": {
+      "max_age_s": 0.3,
+      "invalid_frame": "raise before policy step; status side channel"
+    },
+    "compatibility": "No unverified legacy330 equivalence claim; fixed layout alone does not identify semantics.",
+    "hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a"
+  },
+  "fields": [
+    {
+      "name": "base_ang_vel",
+      "slice": [
+        0,
+        3
+      ],
+      "dim": 3
+    },
+    {
+      "name": "projected_gravity",
+      "slice": [
+        3,
+        6
+      ],
+      "dim": 3
+    },
+    {
+      "name": "command",
+      "slice": [
+        6,
+        9
+      ],
+      "dim": 3
+    },
+    {
+      "name": "joint_pos",
+      "slice": [
+        9,
+        21
+      ],
+      "dim": 12
+    },
+    {
+      "name": "joint_vel",
+      "slice": [
+        21,
+        33
+      ],
+      "dim": 12
+    },
+    {
+      "name": "wheel_vel",
+      "slice": [
+        33,
+        37
+      ],
+      "dim": 4
+    },
+    {
+      "name": "actions",
+      "slice": [
+        37,
+        53
+      ],
+      "dim": 16
+    },
+    {
+      "name": "height_scan",
+      "slice": [
+        53,
+        326
+      ],
+      "dim": 273
+    },
+    {
+      "name": "wheel_contact",
+      "slice": [
+        326,
+        330
+      ],
+      "dim": 4
+    },
+    {
+      "name": "wheel_obstacle_geom",
+      "slice": [
+        330,
+        342
+      ],
+      "dim": 12
+    },
+    {
+      "name": "overhead_clearance",
+      "slice": [
+        342,
+        346
+      ],
+      "dim": 4
+    },
+    {
+      "name": "motor_torque",
+      "slice": [
+        346,
+        362
+      ],
+      "dim": 16
+    },
+    {
+      "name": "wheel_speed_target",
+      "slice": [
+        362,
+        366
+      ],
+      "dim": 4
+    },
+    {
+      "name": "wheel_blockage",
+      "slice": [
+        366,
+        370
+      ],
+      "dim": 4
+    }
+  ],
+  "critic_extra": {
+    "name": "base_lin_vel",
+    "slice": [
+      370,
+      373
+    ],
+    "scale": 2.0,
+    "frame": "body"
+  },
+  "motor_torque": {
+    "order": [
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint",
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint",
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint",
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint",
+      "FR_wheel_joint",
+      "FL_wheel_joint",
+      "RL_wheel_joint",
+      "RR_wheel_joint"
+    ],
+    "units": "joint-side signed Nm",
+    "normalizers_nm": [
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      19.0,
+      19.0,
+      19.0,
+      19.0
+    ],
+    "clip": [
+      -1.0,
+      1.0
+    ],
+    "filter": "recursive low-pass 8Hz at 50Hz; alpha=1-exp(-2*pi*fc/50)",
+    "source": "qfrc_actuator, motor output, NOT independently measured contact force",
+    "noise": "none added in v2; hardware fidelity unvalidated"
+  },
+  "wheel_speed_target": {
+    "order": [
+      "FR_wheel_joint",
+      "FL_wheel_joint",
+      "RL_wheel_joint",
+      "RR_wheel_joint"
+    ],
+    "units": "rad/s",
+    "normalizer": 20.0,
+    "source": "previous applied control interval, after delay/FIR/clip"
+  },
+  "wheel_blockage": {
+    "order": [
+      "FR_wheel_joint",
+      "FL_wheel_joint",
+      "RL_wheel_joint",
+      "RR_wheel_joint"
+    ],
+    "encoding": "0/1 suspected sustained obstruction",
+    "config": {
+      "control_dt": 0.02,
+      "torque_filter_hz": 8.0,
+      "min_wheel_target": 1.0,
+      "torque_on_nm": 1.5,
+      "torque_off_nm": 0.9,
+      "lag_on_fraction": 0.5,
+      "lag_off_fraction": 0.3,
+      "confirm_s": 0.08,
+      "release_s": 0.04,
+      "command_settle_s": 0.12,
+      "target_change_rad_s": 0.5,
+      "command_threshold": 0.1,
+      "max_feedback_age_s": 0.1
+    },
+    "threshold_provenance": "engineering defaults, not hardware-calibrated",
+    "sources": [
+      "filtered signed torque",
+      "applied wheel target",
+      "wheel speed",
+      "motion command"
+    ],
+    "limitations": [
+      "slope/braking may trigger",
+      "spinning contact may not trigger",
+      "rear wheels may stall when the front is blocked",
+      "ideal velocity-servo torque largely follows speed error"
+    ]
+  },
+  "timing": "one snapshot per control step; repeated reads stable; per-environment reset isolation",
+  "reset": "additional 24 values zero until first post-reset control interval",
+  "external": "50Hz acquisition; duplicate timestamps cached; gap resets evidence; age>0.10s raises",
+  "policy": "detector never overrides actions; terrain/contact truth excluded from added actor fields",
+  "compatibility": "strict v2 metadata and network-shape checks; no automatic legacy migration",
+  "hash": "bd46d5678a0f0240e8ea8ed3f5da864f9a4587f773d674763db6a8ec91aa4864"
+}

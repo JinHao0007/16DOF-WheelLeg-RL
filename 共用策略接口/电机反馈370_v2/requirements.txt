@@ -1,0 +1,26 @@
+# Runtime validated with Python 3.12 and bundled mjlab source (PYTHONPATH).
+# Install torch CUDA 12.8 first using setup_env.ps1.
+torch==2.11.0
+mujoco==3.8.1
+mujoco-warp==3.8.0.2
+warp-lang==1.12.1
+rsl-rl-lib==5.4.0
+numpy==2.4.4
+prettytable==3.17.0
+tqdm==4.67.3
+tyro==1.0.13
+torchrunx==0.3.4
+trimesh==4.12.1
+scipy==1.17.1
+viser==1.0.29
+mjviser==0.0.14
+mediapy==1.2.6
+imageio-ffmpeg==0.6.0
+tensordict==0.12.2
+tensorboard==2.20.0
+onnxscript==0.7.0
+wandb==0.26.1
+matplotlib==3.10.9
+imageio==2.37.3
+pillow==12.2.0
+pynput==1.8.2

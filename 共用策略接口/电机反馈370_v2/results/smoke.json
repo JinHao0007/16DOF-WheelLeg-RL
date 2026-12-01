@@ -1,0 +1,55 @@
+{
+  "trained_lift_policy": false,
+  "examples": [
+    {
+      "task": "flat",
+      "contract": {
+        "OBS_SPEC_ID": "U-370-Load-v2",
+        "actor_dim": 370,
+        "critic_dim": 373,
+        "action_dim": 16,
+        "obs_contract_hash": "bd46d5678a0f0240e8ea8ed3f5da864f9a4587f773d674763db6a8ec91aa4864"
+      },
+      "zero_action_steps": 40,
+      "ppo_updates": 2,
+      "strict_roundtrip": true,
+      "repeated_reads": true,
+      "local_reset_isolation": true,
+      "previous_action_and_applied_target_timing": true,
+      "reset_additional_features_zero": true,
+      "only_interface_check": true,
+      "max_penetration_rad": 0.0,
+      "seconds": 6.968999999999141
+    },
+    {
+      "task": "wall3cm",
+      "contract": {
+        "OBS_SPEC_ID": "U-370-Load-v2",
+        "actor_dim": 370,
+        "critic_dim": 373,
+        "action_dim": 16,
+        "obs_contract_hash": "bd46d5678a0f0240e8ea8ed3f5da864f9a4587f773d674763db6a8ec91aa4864"
+      },
+      "zero_action_steps": 40,
+      "ppo_updates": 2,
+      "strict_roundtrip": true,
+      "repeated_reads": true,
+      "local_reset_isolation": true,
+      "previous_action_and_applied_target_timing": true,
+      "reset_additional_features_zero": true,
+      "only_interface_check": true,
+      "max_penetration_rad": 0.0,
+      "seconds": 5.20299999999952
+    }
+  ],
+  "old_obs_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+  "legacy346": {
+    "actor_shape": [
+      2,
+      346
+    ],
+    "original_obs_hash": "32e8deb3b065c8a3328746d8842bc66a88c457b5d45bd1ddd8dab9523953083a",
+    "unchanged": true
+  },
+  "passed": true
+}

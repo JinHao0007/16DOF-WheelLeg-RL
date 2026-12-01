@@ -1,0 +1,22 @@
+{
+  "contract": {
+    "OBS_SPEC_ID": "U-370-Load-v2",
+    "ACTION_SPEC_ID": "A-16-v2",
+    "ROBOT_SPEC_ID": "MXZ-60-19-v1",
+    "actor_dim": 370,
+    "critic_dim": 373,
+    "action_dim": 16,
+    "obs_contract_hash": "bd46d5678a0f0240e8ea8ed3f5da864f9a4587f773d674763db6a8ec91aa4864",
+    "action_contract_hash": "69dcab54148fef9ebe71c152e9f84ac02c9506e6fc5e78ca7dc5645cd2bfd559",
+    "robot_config_hash": "ac557e703160630a6172c5027a80570ae57c6a9fb4a8462dd6ab945779669d92"
+  },
+  "trained_lift_policy": false,
+  "network_hidden_dims": [
+    512,
+    256,
+    128
+  ],
+  "unit_tests": 34,
+  "source_state": "published files identified by MANIFEST.json SHA256",
+  "historical_base_commit": "ecac0309908c914e7fc90e057d2d01ffdc398fb8"
+}

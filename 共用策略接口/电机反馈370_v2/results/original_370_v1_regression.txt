@@ -1,0 +1,17 @@
+test_acceleration_transient_reverse_and_no_motion_do_not_lift_by_rule (test_motor_load.LoadTests.test_acceleration_transient_reverse_and_no_motion_do_not_lift_by_rule) ... ok
+test_blocked_lift_reward_only_real_progress_once_no_flat_farming (test_motor_load.LoadTests.test_blocked_lift_reward_only_real_progress_once_no_flat_farming) ... ok
+test_configuration_is_idempotent_and_legacy_isolated (test_motor_load.LoadTests.test_configuration_is_idempotent_and_legacy_isolated) ... ok
+test_cpu_gpu_load_encoding_agrees (test_motor_load.LoadTests.test_cpu_gpu_load_encoding_agrees) ... ok
+test_default_thresholds_are_explicit_and_versioned (test_motor_load.LoadTests.test_default_thresholds_are_explicit_and_versioned) ... ok
+test_hardware_repeated_sample_age_gap_and_missing_feedback (test_motor_load.LoadTests.test_hardware_repeated_sample_age_gap_and_missing_feedback) ... ok
+test_hysteresis_release_repeat_read_and_local_reset (test_motor_load.LoadTests.test_hysteresis_release_repeat_read_and_local_reset) ... ok
+test_invalid_data_does_not_update_detector (test_motor_load.LoadTests.test_invalid_data_does_not_update_detector) ... ok
+test_nonfinite_or_negative_configuration_rejected (test_motor_load.LoadTests.test_nonfinite_or_negative_configuration_rejected) ... ok
+test_old_checkpoints_and_mislabeled_shapes_rejected (test_motor_load.LoadTests.test_old_checkpoints_and_mislabeled_shapes_rejected) ... ok
+test_persistent_stall_and_normalized_motor_meaning (test_motor_load.LoadTests.test_persistent_stall_and_normalized_motor_meaning) ... ok
+test_spinning_wheel_or_instant_load_is_not_persistent_stall (test_motor_load.LoadTests.test_spinning_wheel_or_instant_load_is_not_persistent_stall) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.514s
+
+OK

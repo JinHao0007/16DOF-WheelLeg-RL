@@ -1,0 +1,39 @@
+test_acceleration_transient_reverse_and_no_motion_do_not_lift_by_rule (test_motor_load_v2.LoadTests.test_acceleration_transient_reverse_and_no_motion_do_not_lift_by_rule) ... ok
+test_cpu_gpu_load_encoding_agrees (test_motor_load_v2.LoadTests.test_cpu_gpu_load_encoding_agrees) ... ok
+test_default_thresholds_are_explicit_and_versioned (test_motor_load_v2.LoadTests.test_default_thresholds_are_explicit_and_versioned) ... ok
+test_hardware_repeated_sample_age_gap_and_missing_feedback (test_motor_load_v2.LoadTests.test_hardware_repeated_sample_age_gap_and_missing_feedback) ... ok
+test_hysteresis_release_repeat_read_and_local_reset (test_motor_load_v2.LoadTests.test_hysteresis_release_repeat_read_and_local_reset) ... ok
+test_invalid_data_does_not_update_detector (test_motor_load_v2.LoadTests.test_invalid_data_does_not_update_detector) ... ok
+test_nonfinite_or_negative_configuration_rejected (test_motor_load_v2.LoadTests.test_nonfinite_or_negative_configuration_rejected) ... ok
+test_old_checkpoints_and_mislabeled_shapes_rejected (test_motor_load_v2.LoadTests.test_old_checkpoints_and_mislabeled_shapes_rejected) ... ok
+test_persistent_stall_and_normalized_motor_meaning (test_motor_load_v2.LoadTests.test_persistent_stall_and_normalized_motor_meaning) ... ok
+test_spinning_wheel_or_instant_load_is_not_persistent_stall (test_motor_load_v2.LoadTests.test_spinning_wheel_or_instant_load_is_not_persistent_stall) ... ok
+test_v2_config_is_idempotent_and_diagnostic_rewards_do_not_teach_world_height (test_motor_load_v2.LoadTests.test_v2_config_is_idempotent_and_diagnostic_rewards_do_not_teach_world_height) ... ok
+test_v2_profile_normalizes_all_motors_without_mutating_legacy (test_motor_load_v2.LoadTests.test_v2_profile_normalizes_all_motors_without_mutating_legacy) ... ok
+test_invalid_action_cannot_mutate_processor (test_unified_contract.ActionTests.test_invalid_action_cannot_mutate_processor) ... ok
+test_named_joint_impulse_affects_only_one_target (test_unified_contract.ActionTests.test_named_joint_impulse_affects_only_one_target) ... ok
+test_separate_delays_and_partial_reset (test_unified_contract.ActionTests.test_separate_delays_and_partial_reset) ... ok
+test_two_tap_not_recursive_iir (test_unified_contract.ActionTests.test_two_tap_not_recursive_iir) ... ok
+test_zero_target_and_full_physical_range (test_unified_contract.ActionTests.test_zero_target_and_full_physical_range) ... ok
+test_hash_change_and_legacy_are_rejected (test_unified_contract.CheckpointTests.test_hash_change_and_legacy_are_rejected) ... ok
+test_tags_alone_do_not_hide_wrong_shapes (test_unified_contract.CheckpointTests.test_tags_alone_do_not_hide_wrong_shapes) ... ok
+test_contact_threshold_upward_range_and_read_is_pure (test_unified_contract.ExternalTests.test_contact_threshold_upward_range_and_read_is_pure) ... ok
+test_contact_updates_at_control_rate_without_new_map (test_unified_contract.ExternalTests.test_contact_updates_at_control_rate_without_new_map) ... ok
+test_future_and_out_of_order_measurements_are_rejected (test_unified_contract.ExternalTests.test_future_and_out_of_order_measurements_are_rejected) ... ok
+test_no_data_stale_and_all_invalid_stop_before_policy (test_unified_contract.ExternalTests.test_no_data_stale_and_all_invalid_stop_before_policy) ... ok
+test_flat_is_no_obstacle (test_unified_contract.GeometryTests.test_flat_is_no_obstacle) ... ok
+test_height_exactly_matches_existing_numpy_reference (test_unified_contract.GeometryTests.test_height_exactly_matches_existing_numpy_reference) ... ok
+test_invalid_or_behind_wheel_edges_do_not_count (test_unified_contract.GeometryTests.test_invalid_or_behind_wheel_edges_do_not_count) ... ok
+test_nearest_lateral_candidate_breaks_ties (test_unified_contract.GeometryTests.test_nearest_lateral_candidate_breaks_ties) ... ok
+test_step_and_pit_have_opposite_height_sign (test_unified_contract.GeometryTests.test_step_and_pit_have_opposite_height_sign) ... ok
+test_torch_matches_numpy_batched (test_unified_contract.GeometryTests.test_torch_matches_numpy_batched) ... ok
+test_config_application_is_idempotent_and_registration_binds_runner (test_unified_contract.LayoutTests.test_config_application_is_idempotent_and_registration_binds_runner) ... ok
+test_measured_units_reference_and_scaling (test_unified_contract.LayoutTests.test_measured_units_reference_and_scaling) ... ok
+test_spec_returns_copy_and_contains_fixed_identity (test_unified_contract.LayoutTests.test_spec_returns_copy_and_contains_fixed_identity) ... ok
+test_unique_exact_layout_and_critic_velocity (test_unified_contract.LayoutTests.test_unique_exact_layout_and_critic_velocity) ... ok
+test_wrong_dimensions_or_nonfinite_are_rejected (test_unified_contract.LayoutTests.test_wrong_dimensions_or_nonfinite_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.311s
+
+OK

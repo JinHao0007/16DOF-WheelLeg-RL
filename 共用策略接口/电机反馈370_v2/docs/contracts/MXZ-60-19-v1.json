@@ -1,0 +1,131 @@
+{
+  "model": "MXZ-60-19-v1",
+  "zero": "zero-45-90-v1",
+  "limits": "calf-1.21-2.7-v1",
+  "mass_kg": 25.1,
+  "joint_order": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "FR_wheel_joint",
+    "FL_wheel_joint",
+    "RL_wheel_joint",
+    "RR_wheel_joint"
+  ],
+  "reference_rad": [
+    0.0,
+    0.7853981633974483,
+    -1.5707963267948966,
+    0.0,
+    0.7853981633974483,
+    -1.5707963267948966,
+    0.0,
+    -0.7853981633974483,
+    1.5707963267948966,
+    0.0,
+    -0.7853981633974483,
+    1.5707963267948966
+  ],
+  "joint_bounds_rad": [
+    [
+      -0.9,
+      0.7
+    ],
+    [
+      -1.2,
+      1.5
+    ],
+    [
+      -2.7,
+      -1.21
+    ],
+    [
+      -0.7,
+      0.9
+    ],
+    [
+      -1.2,
+      1.5
+    ],
+    [
+      -2.7,
+      -1.21
+    ],
+    [
+      -0.7,
+      0.9
+    ],
+    [
+      -1.5,
+      1.2
+    ],
+    [
+      1.21,
+      2.7
+    ],
+    [
+      -0.9,
+      0.7
+    ],
+    [
+      -1.5,
+      1.2
+    ],
+    [
+      1.21,
+      2.7
+    ]
+  ],
+  "wheel_radius_m": 0.0839,
+  "torque_nm": {
+    "hip_thigh": 60.0,
+    "calf": 60.0,
+    "wheel": 19.0
+  },
+  "pd": {
+    "hip_thigh": [
+      80.0,
+      3.5
+    ],
+    "calf": [
+      150.0,
+      3.5
+    ],
+    "wheel_velocity_gain": 1.0
+  },
+  "assembly": "source actuators/floor removed; base collision halfwidth .125m; thigh outward .035m",
+  "assembly_source_sha256": "7f3cde7b4d934d618460481fcd7adb99ac162223b45c2fc735d5e8fe9cfdb0ff",
+  "initial_base_height_m": 0.3362,
+  "assets_sha256": "a4b97d52f9a9a156fcf82c0c6a621fe459f73db6ba33b1750736749b546a44ab",
+  "source_model": "MXZ-16DOF-7f97d153",
+  "torque_limits_nm": [
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    60.0,
+    19.0,
+    19.0,
+    19.0,
+    19.0
+  ],
+  "torque_basis": "user-confirmed maximum joint-side output torque; continuous rating not established",
+  "profile_implementation": "wheelleg_motor_load_v2.actions-v1",
+  "hash": "ac557e703160630a6172c5027a80570ae57c6a9fb4a8462dd6ab945779669d92"
+}
