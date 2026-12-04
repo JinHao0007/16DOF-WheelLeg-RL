@@ -1,0 +1,83 @@
+{
+  "source_commit": "7f97d153240c22f796c80421e77bf0a86dc0e6f2",
+  "source": "\u7ad9\u7acb\u884c\u8d70\u8f6c\u5f2f/mxz",
+  "files": [
+    {
+      "path": "16DOF-URDF/mujoco/16DOF-URDF-training.xml",
+      "sha256": "ce7eaf4b41067348e3f2f852297ea7f6bae31fce6b78b947fe2002d9ba89510c"
+    },
+    {
+      "path": "16DOF-URDF/mujoco/split/base_link_0.STL",
+      "sha256": "bd942e52eaf9bfdb714ba5300c3ed12f35d39a967ad78fba364f19cb94f2b92e"
+    },
+    {
+      "path": "16DOF-URDF/mujoco/split/base_link_1.STL",
+      "sha256": "9563037c67ef8f92c0e7cbc9939678dfccec83cd57efbd123140218bba12da01"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FR_hip_Link.STL",
+      "sha256": "e941da04fd7ee920946320b71259f77adc24335027ad526016d68a1e511d2e87"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FR_thigh_Link.STL",
+      "sha256": "edcb813fc74baac089bba686658ae3fe8b534db116696cac4a26b68462f15b16"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FR_calf_Link.STL",
+      "sha256": "a1a96ee14922f261905e5be9f536647757cd93c4f0a390dc0a406bef914ccbf7"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FR_wheel_Link.STL",
+      "sha256": "933bf579419e834738f8ac973f79f90e72ff82c36ceec999ec014f6a8240aaa2"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FL_hip_Link.STL",
+      "sha256": "b60792b17749ee58b058274ad434cef2d8ef80f0316a5dc893900332d72089ba"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FL_thigh_Link.STL",
+      "sha256": "503472ce3f19386e57cd5c7e3505b59dd27dcfa7475521488f4d390303207fa2"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FL_calf_Link.STL",
+      "sha256": "ad397cf6242871f2da4618dc891256a1dcbaf29826f24f2642c52c82319e572f"
+    },
+    {
+      "path": "16DOF-URDF/meshes/FL_wheel_Link.STL",
+      "sha256": "759de45ba43384dc84a1b58b43b2fece634726930a9cb0f2bb6c7f5b633d5c36"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RL_hip_Link.STL",
+      "sha256": "172e768622760e26af9326ef91628f3c1274715b6bad41d53a41c271bebd92f2"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RL_thigh_Link.STL",
+      "sha256": "f90d5af735b32eab579b36b6e95ad75ed3d28349ebff642d18053a2fb4faa175"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RL_calf_Link.STL",
+      "sha256": "777ac9c778b30a9da9ef615b3bf45136ffcf084cb2a1a69c1f6457ff1d7051e5"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RL_wheel_Link.STL",
+      "sha256": "8776049c4bf29a862e16db12457ff67f78738a57f6b99db17683ca91ec388ec0"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RR_hip_Link.STL",
+      "sha256": "141226e1e9b0b63c340350d085d0ddbc63aae80936df6cbbf899d9af1d0bd5ff"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RR_thigh_Link.STL",
+      "sha256": "16d38acabaa51754081d42a61da3c8df74ae29f9382c020d5bf060dec7314510"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RR_calf_Link.STL",
+      "sha256": "e35be7cd6f0bf99fe9307dab45e9c3bb62f8190a712e554b485c82002b3938f9"
+    },
+    {
+      "path": "16DOF-URDF/meshes/RR_wheel_Link.STL",
+      "sha256": "18653b9bbcdb73b30c187656c2e2bc7283d06297ca371ecb28b4746f3b3428a4"
+    }
+  ],
+  "assembly_change": "project-local asset path; legacy registration disabled; physical/control profile configured by unified adapter"
+}
