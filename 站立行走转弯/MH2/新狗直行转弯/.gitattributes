@@ -1,0 +1,5 @@
+*.STL binary
+*.mp4 binary
+*.npz binary
+*.pt binary
+*.gz binary

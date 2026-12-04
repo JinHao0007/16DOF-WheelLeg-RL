@@ -1,0 +1,24 @@
+{
+  "update": 200,
+  "best": "model_0200",
+  "accepted": true,
+  "phase": "finished",
+  "elapsed_s": 353.83,
+  "stage": 1,
+  "physics": {
+    "max_penetration_rad": 0.0,
+    "peak_leg_wheel_torque_nm": [
+      48.56886672973633,
+      8.359155654907227
+    ],
+    "leg_wheel_saturation_fraction": [
+      0.0,
+      0.0
+    ],
+    "physics_substeps": 48000
+  },
+  "mode_switches": [
+    4096,
+    3456
+  ]
+}

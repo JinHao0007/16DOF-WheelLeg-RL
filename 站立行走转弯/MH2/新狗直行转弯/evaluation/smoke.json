@@ -1,0 +1,16 @@
+{
+  "updates": 2,
+  "reload_exact": true,
+  "physics": {
+    "max_penetration_rad": 0.0,
+    "peak_leg_wheel_torque_nm": [
+      35.34421920776367,
+      4.099225997924805
+    ],
+    "leg_wheel_saturation_fraction": [
+      0.0,
+      0.0
+    ],
+    "physics_substeps": 480
+  }
+}

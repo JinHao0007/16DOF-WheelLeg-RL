@@ -1,0 +1,144 @@
+{
+  "reference_commit": "7f97d153240c22f796c80421e77bf0a86dc0e6f2",
+  "reference_sha256": "e4bdaa2653842d700a9b03594ba30fd7e01736254071cf19d4339fb7d2f2c9c5",
+  "model_sha256": "a151f5b04d589ded6b134fb67b02d04e3aa13c37e0f02eed415d4257c34e9e93",
+  "control_hz": 50,
+  "physics_dt": 0.002,
+  "n": 512,
+  "steps": 24,
+  "learning_rate": 0.0001,
+  "new_optimizer": true,
+  "action_scales": [
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    0.125,
+    0.25,
+    0.25,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "filter_alpha": 0.4665119089088967,
+  "training_delay_steps": [
+    0,
+    2
+  ],
+  "eval_delay_steps": 0,
+  "leg_target_margin_rad": 0.07,
+  "update_budget": 800,
+  "seconds_budget": 7200,
+  "reserve_seconds": 600,
+  "baseline_494_sha256": "a880fb685fbb55b5820bc679dc69a0740e558c1ea62c79da456e02a29de4c30f",
+  "model": {
+    "stand_height_m": 0.29418641351002156,
+    "total_mass_kg": 24.5,
+    "base_body": "base",
+    "joint_index_old": {
+      "FR_hip_joint": 7,
+      "FR_thigh_joint": 8,
+      "FR_calf_joint": 9,
+      "FL_hip_joint": 11,
+      "FL_thigh_joint": 12,
+      "FL_calf_joint": 13,
+      "RR_hip_joint": 15,
+      "RR_thigh_joint": 16,
+      "RR_calf_joint": 17,
+      "RL_hip_joint": 19,
+      "RL_thigh_joint": 20,
+      "RL_calf_joint": 21,
+      "FR_wheel_joint": 10,
+      "FL_wheel_joint": 14,
+      "RR_wheel_joint": 18,
+      "RL_wheel_joint": 22
+    },
+    "joint_index_new": {
+      "FR_hip_joint": 7,
+      "FR_thigh_joint": 8,
+      "FR_calf_joint": 9,
+      "FL_hip_joint": 11,
+      "FL_thigh_joint": 12,
+      "FL_calf_joint": 13,
+      "RR_hip_joint": 19,
+      "RR_thigh_joint": 20,
+      "RR_calf_joint": 21,
+      "RL_hip_joint": 15,
+      "RL_thigh_joint": 16,
+      "RL_calf_joint": 17,
+      "FR_wheel_joint": 10,
+      "FL_wheel_joint": 14,
+      "RR_wheel_joint": 22,
+      "RL_wheel_joint": 18
+    },
+    "leg_joint_limits_rad": {
+      "FR_hip_joint": [
+        -0.7,
+        0.6
+      ],
+      "FR_thigh_joint": [
+        -2.6,
+        2.3
+      ],
+      "FR_calf_joint": [
+        -2.75,
+        2.75
+      ],
+      "FL_hip_joint": [
+        -0.6,
+        0.7
+      ],
+      "FL_thigh_joint": [
+        -2.6,
+        2.3
+      ],
+      "FL_calf_joint": [
+        -2.75,
+        2.75
+      ],
+      "RR_hip_joint": [
+        -0.7,
+        0.6
+      ],
+      "RR_thigh_joint": [
+        -2.3,
+        2.6
+      ],
+      "RR_calf_joint": [
+        -2.75,
+        2.75
+      ],
+      "RL_hip_joint": [
+        -0.6,
+        0.7
+      ],
+      "RL_thigh_joint": [
+        -2.3,
+        2.6
+      ],
+      "RL_calf_joint": [
+        -2.75,
+        2.75
+      ]
+    }
+  },
+  "seed": 5201,
+  "checkpoints": [
+    0,
+    200,
+    400,
+    600,
+    800
+  ],
+  "eval_seeds": [
+    7521,
+    7522
+  ],
+  "trials_per_seed": 16
+}
