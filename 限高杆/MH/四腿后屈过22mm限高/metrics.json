@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "frame_x_range_m": [
+    1.0,
+    1.8
+  ],
+  "frame_inner_width_m": 0.8,
+  "frame_inner_height_m": 0.22,
+  "frame_entered": true,
+  "frame_exited": true,
+  "frame_contacts": [],
+  "frame_max_robot_z_m": 0.20460749438597592,
+  "frame_max_robot_z_geom": "FR_thigh_Link_collision",
+  "frame_top_clearance_cm": 1.5392505614024081,
+  "frame_max_abs_y_m": 0.38383929203000133,
+  "frame_max_abs_y_geom": "RL_wheel_Link_collision",
+  "frame_side_clearance_cm": 1.6160707969998689,
+  "frame_min_non_wheel_z_m": 0.0041359811208403555,
+  "frame_min_non_wheel_geom": "RL_calf_Link_collision",
+  "frame_max_width_m": 0.7120798123460708,
+  "max_base_abs_y_in_frame_m": 0.036437130204855867,
+  "max_penetration_rad": 0.0,
+  "non_wheel_floor_contacts": [],
+  "self_collisions": [],
+  "peak_leg_torque_nm": 44.56811036323097,
+  "peak_wheel_torque_nm": 2.495737340256114,
+  "max_x_reached_m": 3.4880239159718576,
+  "max_abs_y_m": 0.07146820015964556,
+  "max_roll_deg": 0.9396493934406375,
+  "max_pitch_deg": 4.758058855895716,
+  "final_base_z_m": 0.3930441462574245,
+  "final_stand_leg_err_deg": 1.9413962782669885,
+  "drive_speed_mps": 0.7,
+  "low_pose_deg": {
+    "FR": [
+      -33.0,
+      72.0,
+      -141.0
+    ],
+    "FL": [
+      33.0,
+      72.0,
+      -141.0
+    ],
+    "RR": [
+      -31.0,
+      71.0,
+      -137.0
+    ],
+    "RL": [
+      31.0,
+      71.0,
+      -137.0
+    ]
+  },
+  "low_pose_rad": [
+    -0.5759586531581288,
+    1.2566370614359172,
+    -2.4609142453120048,
+    0.5759586531581288,
+    1.2566370614359172,
+    -2.4609142453120048,
+    -0.5410520681182421,
+    1.239183768915974,
+    -2.3911010752322315,
+    0.5410520681182421,
+    1.239183768915974,
+    -2.3911010752322315
+  ],
+  "stand_pose_deg": [
+    0.0,
+    40.0,
+    -62.0
+  ],
+  "elapsed_s": 16.07288960000733
+}
