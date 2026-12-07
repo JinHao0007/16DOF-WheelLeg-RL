@@ -1,4 +1,5 @@
-"""mjlab asset and action configuration for the URDF-DOG standing pose."""
+"""mjlab asset and action configuration for the 16DOG-URDF-2 (0 / +40 / -62 deg) standing pose."""
+from __future__ import annotations
 
 import mujoco
 from mjlab.actuator import XmlActuatorCfg
@@ -29,7 +30,7 @@ def make_robot_cfg() -> EntityCfg:
     spec = load_stand_spec()
     qpos = tuple(spec.key(STAND_KEY).qpos)
     joint_pos = {
-        joint.name: position
+        joint.name: float(position)
         for joint, position in zip(spec.joints[1:], qpos[7:], strict=True)
     }
     return EntityCfg(
