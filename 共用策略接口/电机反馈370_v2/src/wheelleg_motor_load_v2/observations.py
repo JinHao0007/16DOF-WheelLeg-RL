@@ -15,8 +15,8 @@ class MotorLoadObservationState:
         self.encoder=MotorLoadEncoder(env.num_envs,env.device,env.cfg.motor_load_config)
         self.ids=self.asset.find_joints(JOINTS+WHEELS,preserve_order=True)[0]
         self.wheels=self.asset.find_joints(WHEELS,preserve_order=True)[0]
-        self.actor=torch.zeros(env.num_envs,370,device=env.device)
-        self.critic=torch.zeros(env.num_envs,373,device=env.device)
+        self.actor=torch.zeros(env.num_envs,346,device=env.device)
+        self.critic=torch.zeros(env.num_envs,349,device=env.device)
         self.last=torch.full((env.num_envs,),-1,device=env.device,dtype=torch.long)
 
     def reset(self,env_ids=None):
@@ -34,9 +34,9 @@ class MotorLoadObservationState:
         #Never observe pre-reset motor load as a fresh post-reset measurement.
         fresh=env.episode_length_buf==0
         extra[fresh]=0.;self.encoder.reset(fresh.nonzero(as_tuple=False).flatten())
-        self.actor[due,:346]=self.base.actor[due];self.actor[due,346:]=extra[due]
-        self.critic[due,:346]=self.base.critic[due,:346];self.critic[due,346:370]=extra[due]
-        self.critic[due,370:373]=self.base.critic[due,346:349]
+        self.actor[due,:326]=self.base.actor[due];self.actor[due,326:]=extra[due]
+        self.critic[due,:326]=self.base.critic[due,:326];self.critic[due,326:346]=extra[due]
+        self.critic[due,346:349]=self.base.critic[due,326:329]
         if not torch.isfinite(self.actor[due]).all() or not torch.isfinite(self.critic[due]).all():
             raise ValueError('Nonfinite motor-load observation')
         self.last[due]=step
@@ -64,11 +64,11 @@ def apply_motor_load_obs(cfg,config=None):
     return cfg
 
 def validate_motor_load_contract(env):
-    if abs(env.step_dt-.02)>1e-9:raise ValueError('U-370-Load-v2 requires50Hz')
+    if abs(env.step_dt-.02)>1e-9:raise ValueError('U-346-Load-v3 requires50Hz')
     spec=get_motor_load_obs_spec(env.cfg.motor_load_config)
     if env.cfg.motor_load_obs_spec['hash']!=spec['hash']:raise ValueError('Load contract hash')
     obs=env.get_observations();state=env._motor_load_observation_state
-    for name,width in (('actor',370),('critic',373)):
+    for name,width in (('actor',346),('critic',349)):
         fields=[field for field,_ in (*FIELDS,*EXTRA_FIELDS)]+(['base_lin_vel'] if name=='critic' else [])
         if env.observation_manager.active_terms[name]!=fields:raise ValueError('Motor-load field order')
         if obs[name].shape!=(env.num_envs,width) or not torch.isfinite(obs[name]).all():raise ValueError('Motor-load shape/finite')
@@ -78,8 +78,8 @@ def validate_motor_load_contract(env):
                 raise ValueError('Motor-load implementation mismatch')
             if term.scale is not None or term.clip is not None or term.noise is not None or term.history_length or term.delay_max_lag:
                 raise ValueError('Per-task observation transformations forbidden')
-    torch.testing.assert_close(obs['actor'][:,:346],state.base.actor,atol=0,rtol=0)
-    torch.testing.assert_close(obs['critic'][:,:346],state.base.critic[:,:346],atol=0,rtol=0)
-    torch.testing.assert_close(obs['critic'][:,370:],state.base.critic[:,346:],atol=0,rtol=0)
+    torch.testing.assert_close(obs['actor'][:,:326],state.base.actor,atol=0,rtol=0)
+    torch.testing.assert_close(obs['critic'][:,:326],state.base.critic[:,:326],atol=0,rtol=0)
+    torch.testing.assert_close(obs['critic'][:,346:],state.base.critic[:,326:],atol=0,rtol=0)
     validate_action_contract(env)
-    return {'OBS_SPEC_ID':spec['OBS_SPEC_ID'],'actor_dim':370,'critic_dim':373,'action_dim':16,'obs_contract_hash':spec['hash']}
+    return {'OBS_SPEC_ID':spec['OBS_SPEC_ID'],'actor_dim':346,'critic_dim':349,'action_dim':16,'obs_contract_hash':spec['hash']}

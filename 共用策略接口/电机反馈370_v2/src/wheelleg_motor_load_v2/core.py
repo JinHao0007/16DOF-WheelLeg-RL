@@ -49,7 +49,7 @@ class MotorLoadEncoder:
         self.on_timer=torch.zeros(n,4,device=device);self.off_timer=torch.zeros_like(self.on_timer)
         self.blocked=torch.zeros(n,4,device=device,dtype=torch.bool)
         self.last=torch.full((n,),-1,device=device,dtype=torch.long)
-        self.features=torch.zeros(n,24,device=device)
+        self.features=torch.zeros(n,20,device=device)
         self.alpha=1-math.exp(-2*math.pi*self.config.torque_filter_hz*self.config.control_dt)
 
     def reset(self,env_ids=None):
@@ -93,7 +93,6 @@ class MotorLoadEncoder:
         self.blocked[ids]=blocked;self.torque[ids]=filtered;self.previous_target[ids]=target
         self.features[ids,:16]=(filtered/self.limits).clamp(-1,1)
         self.features[ids,16:20]=target/20.
-        self.features[ids,20:24]=blocked.float()
         self.last[ids]=step
         return self.features
 

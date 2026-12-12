@@ -10,7 +10,7 @@ def validate_checkpoint(data):
     extras=data.get('extras',{})
     for name,value in expected.items():
         if extras.get(name)!=value: raise ValueError(f'Checkpoint {name} mismatch; legacy models require their original entrypoint')
-    for key,input_dim,output_dim in [('actor_state_dict',346,16),('critic_state_dict',349,1)]:
+    for key,input_dim,output_dim in [('actor_state_dict',326,16),('critic_state_dict',329,1)]:
         state=data.get(key,{})
         weights=[v for k,v in state.items() if k.startswith('mlp.') and k.endswith('.weight') and v.ndim==2]
         if not weights or weights[0].shape[1]!=input_dim or weights[-1].shape[0]!=output_dim:

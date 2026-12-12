@@ -17,15 +17,18 @@ XML = ROOT/'assets/unified_mxz/16DOF-URDF/mujoco/16DOF-URDF-training.xml'
 _joints = {j.attrib['name']: j for j in ET.parse(XML).iter('joint')}
 BOUNDS = tuple(tuple(map(float, _joints[n].attrib['range'].split())) for n in JOINTS)
 SCALES = (.125, .25, .25)*4
+# 2026-12-13 维度精简：wheel_contact(4) / wheel_obstacle_geom(12) /
+# overhead_clearance(4) 已从观测删除——真机上拿不到或可推算（详见
+# docs/维度精简说明-370到346-1213.md）。奖励函数仍直接读 env 传感器，不受影响。
 FIELDS = [('base_ang_vel',3), ('projected_gravity',3), ('command',3),
           ('joint_pos',12), ('joint_vel',12), ('wheel_vel',4), ('actions',16),
-          ('height_scan',273), ('wheel_contact',4), ('wheel_obstacle_geom',12), ('overhead_clearance',4)]
+          ('height_scan',273)]
 SLICES = {}
 _cursor = 0
 for _name, _width in FIELDS:
     SLICES[_name] = (_cursor, _cursor+_width)
     _cursor += _width
-assert _cursor == 346
+assert _cursor == 326
 
 
 def digest(value):
@@ -53,10 +56,10 @@ def get_robot_spec():
 
 
 def get_obs_spec():
-    spec = {'OBS_SPEC_ID':'U-346-v1', 'implementation':'wheelleg-unified-1',
-            'actor_dim':346, 'critic_dim':349, 'control_hz':50,
+    spec = {'OBS_SPEC_ID':'U-326-v1', 'implementation':'wheelleg-unified-1',
+            'actor_dim':326, 'critic_dim':329, 'control_hz':50,
             'fields':[{'name':n,'slice':list(SLICES[n]),'dim':d} for n,d in FIELDS],
-            'critic_extra':{'name':'base_lin_vel','slice':[346,349],'scale':2.,'frame':'body'},
+            'critic_extra':{'name':'base_lin_vel','slice':[326,329],'scale':2.,'frame':'body'},
             'joint_order':list(JOINTS), 'wheel_order':list(WHEELS),
             'proprio':{'omega_scale':.25, 'gravity':'body-frame unit gravity',
                 'command_units':['m/s','m/s','rad/s'], 'joint_pos':'model angle minus reference, rad',
@@ -98,6 +101,6 @@ def get_action_spec():
 
 
 def checkpoint_metadata():
-    return {'OBS_SPEC_ID':'U-346-v1','ACTION_SPEC_ID':'A-16-v1','actor_dim':346,'critic_dim':349,
+    return {'OBS_SPEC_ID':'U-326-v1','ACTION_SPEC_ID':'A-16-v1','actor_dim':326,'critic_dim':329,
             'action_dim':16,'obs_contract_hash':get_obs_spec()['hash'],
             'action_contract_hash':get_action_spec()['hash'],'robot_config_hash':digest(get_robot_spec())}

@@ -1,4 +1,4 @@
-"""Explicit strict370/373 checkpoint identity; no relabeling legacy weights."""
+"""Explicit strict346/349 checkpoint identity; no relabeling legacy weights."""
 from pathlib import Path
 import torch
 from mjlab.rl import MjlabOnPolicyRunner
@@ -9,7 +9,7 @@ from .observations import validate_motor_load_contract
 def validate_checkpoint(data,config=None):
     for name,value in checkpoint_metadata(config).items():
         if data.get('extras',{}).get(name)!=value:raise ValueError(f'Motor-load checkpoint{name} mismatch')
-    for key,input_width,output_width in (('actor_state_dict',370,16),('critic_state_dict',373,1)):
+    for key,input_width,output_width in (('actor_state_dict',346,16),('critic_state_dict',349,1)):
         state=data.get(key,{})
         ordered=sorted(((int(k.split('.')[1]),v) for k,v in state.items()
                         if k.startswith('mlp.') and k.endswith('.weight') and v.ndim==2),key=lambda p:p[0])
