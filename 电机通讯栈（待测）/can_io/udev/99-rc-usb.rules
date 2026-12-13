@@ -1,0 +1,24 @@
+# /etc/udev/rules.d/99-rc-usb.rules
+#
+# 目的：两只 USB-CAN + 一只接收机 USB-TTL 往往是同一颗芯片（CH340/CP210x），
+#       Linux 下 ttyUSB0/1/2 的编号会随插拔顺序变化；这里按"物理 USB 口"
+#       把它们固定成 /dev/rc_can_left、/dev/rc_can_right、/dev/rc_rc_rx。
+#
+# 使用：
+#   1. 插好全部设备，执行  ls -l /dev/serial/by-path/
+#   2. 把每个物理口（如 pci-0000:00:14.0-usb-0:2.1:1.0-port0）填进下面 3 条规则
+#   3. sudo cp 99-rc-usb.rules /etc/udev/rules.d/
+#      sudo udevadm control --reload && sudo udevadm trigger
+#   4. 校验：ls -l /dev/rc_can_* ；再跑 tools/check_ports.py
+#
+# 注意：用 ID_PATH（物理口）而不是 ID_SERIAL——CH340 没有唯一序列号，
+#       by-id 在多只同芯片时不可靠。
+
+# can1：前腿 8 台
+SUBSYSTEM=="tty", ENV{ID_PATH}=="<填：左总线物理口>", SYMLINK+="rc_can_front"
+
+# can2：后腿 8 台
+SUBSYSTEM=="tty", ENV{ID_PATH}=="<填：右总线物理口>", SYMLINK+="rc_can_rear"
+
+# 遥控接收机（USB-TTL）——驱动侧尚未实现，先占位
+SUBSYSTEM=="tty", ENV{ID_PATH}=="<填：接收机物理口>", SYMLINK+="rc_rc_rx"

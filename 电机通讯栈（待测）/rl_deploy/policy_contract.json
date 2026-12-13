@@ -1,0 +1,83 @@
+{
+  "_comment": [
+    "策略输入输出契约（U-346-Load-v3）。部署端与训练端唯一的接口约定，改这里=改两侧。",
+    "actor 346 = 本体 53 + height_scan 273 + 电机负载 20（16 力矩 + 4 轮速目标）；critic 349 = actor 346 + base_lin_vel 3。",
+    "height_scan 固定网格 13×21 @0.08m、顺序 row(y) 后 col(x)、值 = base_z - hit_z（m）、clip ±1、miss=1.0；",
+    "2026-12-13 删掉了 370 版里的 wheel_contact / wheel_obstacle_geom / overhead_clearance / wheel_blockage 共 24 维，",
+    "后 20 维位置因此从 346 起算。height_scan 的切片 [53,326) 一位没变。",
+    "perception_dim 设 0、tail 置空即为纯本体 53 维策略。"
+  ],
+  "version": "U-346-Load-v3",
+  "critic_dim": 349,
+  "imu_required": true,
+  "policy_hz": 50.0,
+  "perception_dim": 273,
+  "clip_obs": 100.0,
+  "segments": [
+    {"name": "base_ang_vel",       "offset": 0,  "size": 3,  "scale": 0.25},
+    {"name": "projected_gravity",  "offset": 3,  "size": 3,  "scale": 1.0},
+    {"name": "command",            "offset": 6,  "size": 3,  "scale": 1.0},
+    {"name": "joint_pos_rel",      "offset": 9,  "size": 12, "scale": 1.0},
+    {"name": "joint_vel",          "offset": 21, "size": 12, "scale": 0.05},
+    {"name": "wheel_vel",          "offset": 33, "size": 4,  "scale": 0.05},
+    {"name": "last_action",        "offset": 37, "size": 16, "scale": 1.0}
+  ],
+  "tail": [
+    {"name": "motor_torque_leg",   "offset": 326, "size": 12, "scale": 0.0166667, "clip": 1.0},
+    {"name": "motor_torque_wheel", "offset": 338, "size": 4,  "scale": 0.0526316, "clip": 1.0},
+    {"name": "wheel_speed_target", "offset": 342, "size": 4,  "scale": 0.05,      "clip": 1.0}
+  ],
+  "torque_lpf_hz": 8.0,
+  "perception_fill": 0.0,
+  "height_scan": {
+    "rows": 13,
+    "cols": 21,
+    "resolution_m": 0.08,
+    "slice": [53, 326],
+    "flatten": "row(y) then col(x)",
+    "value": "base_z - hit_z, m",
+    "clip": [-1.0, 1.0],
+    "miss": 1.0
+  },
+  "joint_order": ["FR", "FL", "RR", "RL"],
+  "leg_joint_names": ["hip", "thigh", "calf"],
+  "default_dof_pos": [
+    0.0,  0.6981317, -1.0821041,
+    0.0,  0.6981317, -1.0821041,
+    0.0, -0.6981317,  1.0821041,
+    0.0, -0.6981317,  1.0821041,
+    0.0, 0.0, 0.0, 0.0
+  ],
+  "action_scale": [
+    0.125, 0.25, 0.25,
+    0.125, 0.25, 0.25,
+    0.125, 0.25, 0.25,
+    0.125, 0.25, 0.25,
+    10.0, 10.0, 10.0, 10.0
+  ],
+  "leg_kp": 50.0,
+  "leg_kd": 1.5,
+  "wheel_kd": 1.0,
+  "command_limit": [0.9, 0.5, 0.85],
+  "safety": {
+    "max_tilt_z": -0.3,
+    "imu_age_stop_ms": 500.0,
+    "max_target_offset": 2.4,
+    "max_wheel_vel": 9.0,
+    "motor_timeout_steps": 25,
+    "min_bus_voltage": 17.0,
+    "max_temperature": 100.0,
+    "no_effect_torque_nm": 8.0
+  },
+  "startup": {
+    "hold_s": 0.4,
+    "ramp_s": 1.5,
+    "kp_scale_start": 0.125,
+    "hold_kd": 2.0
+  },
+  "model": {
+    "path": "",
+    "normalized_inside_graph": true,
+    "action_scale_inside_graph": false
+  }
+}

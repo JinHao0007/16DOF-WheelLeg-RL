@@ -1,0 +1,6 @@
+﻿# rc_mjlab 运行依赖（部署壳）
+# 安装：python -m pip install -r requirements.txt
+PyYAML>=6.0
+onnxruntime>=1.17     # 真机推理（CPU/TensorRT EP 按机器自带版本）
+onnx>=1.16            # 只在导出/对拍 .pt ↔ .onnx 时需要
+numpy>=1.24

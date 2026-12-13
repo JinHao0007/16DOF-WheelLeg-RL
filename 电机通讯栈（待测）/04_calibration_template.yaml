@@ -1,0 +1,344 @@
+# =============================================================================
+# 04 标定模板 / 机器人档案  calibration.yaml
+# -----------------------------------------------------------------------------
+# 一份文件描述一台机器人。字段与 02 文档里的 RobotProfile 一一对应。
+#
+# 使用约定：
+#   1. 所有"还没实测"的值，先填理想默认值，并把同级 verified 置 false。
+#   2. 代码永远读"值"；启动门禁读"verified"。两者分离，空置不等于假装正确。
+#   3. 标定完一项就把对应 verified 改 true，并写进 notes。
+#   4. meta.verified 是总开关：只有它为 true 才允许进入 enable 模式。
+#
+# 状态三级：
+#   🟢 已验证   🟡 待验证（可空置，警告）   🔴 待验证（不可空置，拒绝 enable）
+# =============================================================================
+
+schema_version: 1
+# 说明：带 verified 的开关参与"能不能使能"的门禁（见 rl_deploy/calibration.py:blockers）。
+# 另有少量键当前只作记录/预留（control.motor_hz/status_hz/lpf_*、obs.gyro_scale 等、
+# safety.max_ang_vel/imu_age_warn_ms、can.host_id/bitrate/auto_report、robot.mass_kg 等），
+# 填了不会改变行为；改动前先 grep 代码确认有没有消费者。
+
+meta:
+  name: "16dof-wheelleg-rs03"
+  robot: "16DOF 串联轮足（新构型：内屈 0° / +40° / −62°）"
+  created: "2026-12-08"
+  # draft -> bench -> deployment
+  #   draft       : 全部理想值，只用于 dry_run / 训练
+  #   bench       : 正在台架标定，部分 verified 已置 true
+  #   deployment  : 全部必测项已验证，可上真机使能
+  profile_status: draft
+  verified: false          # 🔴 总开关，见文件头说明
+  motor_model: "mixed-12xrs03-4xrs02"   # 12 腿 RS03 + 4 轮 RS02
+  firmware_assumption: ">=0.3.0.5"   # 决定位置量程 12.57 还是 12.5
+  notes: |
+    初版：基于旧狗 sim2real_ros2_v3 的契约（53 维观测 / 16 维动作 / 两路 CAN /
+    200 Hz），换装 RS03 并改用新构型。所有方向、零位、ID 均为理想值，未实测。
+
+# -----------------------------------------------------------------------------
+# 机器人物理参数（A 类假设，来源 URDF / 构型 README）
+# -----------------------------------------------------------------------------
+robot:
+  dof: 16
+  leg_count: 12
+  wheel_count: 4
+  mass_kg: 24.500                # A1 URDF inertial 求和
+  wheel_radius_m: 0.08394        # A8 wheel STL 包围盒 167.84 mm / 2
+  wheel_separation_m: 0.45389    # A7 内屈 40/62 轮心距
+  thigh_m: 0.20                  # A9
+  calf_m: 0.25                   # A9
+  hip_z_m: 0.073                 # 髋轴相对 base 的高度
+  stand_height_m: 0.458          # A11 几何估算；以模型 keyframe 为准复核
+  stand_height_tol_m: 0.03
+
+  # 站姿角（模型坐标系；前腿与后腿符号相反）
+  stand_pose_model:
+    FL: [0.0,  0.698132, -1.082104]   # (hip, thigh, calf) = 0°, +40°, −62°
+    FR: [0.0,  0.698132, -1.082104]
+    RL: [0.0, -0.698132,  1.082104]   # 后腿镜像
+    RR: [0.0, -0.698132,  1.082104]
+  stand_pose_source: "内屈 40/62 构型合同（contract.json）"
+  stand_pose_verified: false
+
+  # 关节行程（A6，来自 URDF joint limits，单位 rad）
+  # 注意：这是机械限位，软件会在此基础上再留余量
+  # 注意分组不一致：hip 是"右(FR,RR)/左(FL,RL)"；thigh/calf 是"前(FR,FL)/后(RL,RR)"。
+  # 所以逐关节显式写死，代码不做任何整组推导。
+  joint_limits:
+    FR.hip:   [-1.30,  0.69]
+    FR.thigh: [-2.30,  2.60]
+    FR.calf:  [-2.73,  2.62]
+    FL.hip:   [-0.69,  1.30]
+    FL.thigh: [-2.30,  2.60]
+    FL.calf:  [-2.73,  2.62]
+    RL.hip:   [-0.69,  1.30]
+    RL.thigh: [-2.60,  2.30]
+    RL.calf:  [-2.62,  2.73]
+    RR.hip:   [-1.30,  0.69]
+    RR.thigh: [-2.60,  2.30]
+    RR.calf:  [-2.62,  2.73]
+
+# -----------------------------------------------------------------------------
+# IMU（占位段：代码当前用 hardware.ImuSource 子类，run_demo 里是 StaticImu，
+#      还没有任何代码读这一段；填了只作为标定记录，见 05_pending_values.md 2.4）
+#   axes : projected_gravity 三个分量对应 IMU 本体系的哪个轴
+#   signs: 每个轴的符号（+1 / -1），决定仰俯的符号
+# -----------------------------------------------------------------------------
+imu:
+  model: ""                      # 例如 "Odin" / "ICM42688"
+  mount: ""                      # 例如 "base_link 中心，x 朝前，z 朝上"
+  axes:  ["x", "y", "z"]
+  signs: [+1, +1, +1]
+  verified: false
+
+# -----------------------------------------------------------------------------
+# USB 设备固定映射（见 24_usb_device_binding.md）
+#   两只 USB-CAN + 一只接收机 USB-TTL 常是同一颗 CH340：Linux 下 ttyUSB 编号会随
+#   插拔顺序变化，Windows 下 COM 号也可能换。这里写"稳定路径"，代码只认路径。
+#   Linux 用 can_io/udev/99-rc-usb.rules 建别名；Windows 固定物理口后填 COM 号。
+#   自检：python tools\check_ports.py --calib 04_calibration_template.yaml
+# -----------------------------------------------------------------------------
+devices:
+  can_front: "dm:/dev/rc_can_front"     # can1：前腿 8 台（Windows 例：dm:COM5 达妙 / at:COM3@921600 灵足）
+  can_rear:  "dm:/dev/rc_can_rear"      # can2：后腿 8 台（Windows 例：dm:COM6 达妙 / at:COM4@921600 灵足）
+  rc_rx:     "serial:/dev/rc_rc_rx"     # 遥控接收机 USB-TTL（速度指令驱动未实现，先占位）
+
+# -----------------------------------------------------------------------------
+# CAN 总线（B 类假设，来源 RS03 协议手册）
+# -----------------------------------------------------------------------------
+can:
+  bitrate: 1000000
+  host_id: 0xFD
+  # 双总线：can1=前腿、can2=后腿（与 motors.bus 一致）；MotorBus 自 v0.9.0 支持整机双总线运行。
+  # 台架单线标定时可临时改成 ["can1"] 或 ["can2"]，只标定该线 8 台。
+  buses: ["can1", "can2"]
+  can_timeout_ms: 0          # 写 0x7028 = 0 表示"禁用超时"：仅台架/loopback 合法；真机必须 > 0（如 500）
+  auto_report: false         # B7 主动上报关闭，命令-应答模式
+  expected_bus_load: 0.42    # B8 估算：8 台 × 200 Hz × 2 帧
+  expected_bus_load_verified: false
+
+# -----------------------------------------------------------------------------
+# 16 台电机（策略顺序：12 腿 + 4 轮）
+#   bus  : can1 / can2（can1=前腿，can2=后腿）
+#   id   : 电机 CAN ID
+#   dir  : 方向符号（+1 / -1）        🔴 必须实测
+#          电机约定（2026-12-10 确认）：输出轴朝上时，正指令 = 俯视顺时针
+#          = 右手定则绕"轴指向电机内部"的方向
+#          判定：dir = -sign(关节轴单位向量 · 电机轴朝外方向)
+#                两者同向 → -1，反向 → +1；最后用 +0.05 rad 命令复核
+#   model      : rs-03 / rs-02（决定 MIT 五量程：转矩 60/17、速度 20/44、Kd 100/5）
+#   zero_offset : 零位偏移（rad）      🔴 必须实测
+#   verified    : 该关节是否已标定
+# -----------------------------------------------------------------------------
+motors:
+  # 实测 ID 表（2026-12-12）：can1 = 前腿，can2 = 后腿，各 1~8。
+  # 关节名沿用老狗：hip_abduction / hip_pitch / knee / wheel（normalize_joint 归一到 FL.hip 等）。
+  - { joint: fl_hip_abduction , bus: "can1", id: 1, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fl_hip_pitch     , bus: "can1", id: 2, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fl_knee          , bus: "can1", id: 3, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fl_wheel         , bus: "can1", id: 4, dir: +1, zero_offset: 0.0, is_wheel: true , model: "rs-02", verified: false }
+  - { joint: fr_hip_abduction , bus: "can1", id: 5, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fr_hip_pitch     , bus: "can1", id: 6, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fr_knee          , bus: "can1", id: 7, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fr_wheel         , bus: "can1", id: 8, dir: +1, zero_offset: 0.0, is_wheel: true , model: "rs-02", verified: false }
+  - { joint: rl_hip_abduction , bus: "can2", id: 1, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: rl_hip_pitch     , bus: "can2", id: 2, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: rl_knee          , bus: "can2", id: 3, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: rl_wheel         , bus: "can2", id: 4, dir: +1, zero_offset: 0.0, is_wheel: true , model: "rs-02", verified: false }
+  - { joint: rr_hip_abduction , bus: "can2", id: 5, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: rr_hip_pitch     , bus: "can2", id: 6, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: rr_knee          , bus: "can2", id: 7, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: rr_wheel         , bus: "can2", id: 8, dir: +1, zero_offset: 0.0, is_wheel: true , model: "rs-02", verified: false }
+motors_verified: false       # 🔴 16 个关节是否全部标定完
+
+# -----------------------------------------------------------------------------
+# 量程：分两类，不要混
+#   encoding  : MIT 五张量程 —— 决定"数值怎么变成 16 位"，错了电机行为就全错
+#   protection: 写进电机的内部保护 —— 决定"超过多少就报警/限流"
+# -----------------------------------------------------------------------------
+limits:
+  # 混装（motors 里出现两种 model）时本段被忽略：运行期按各电机自己的 RS02/RS03 表取值，
+  # 仅单型号表且 encoding_verified=true 时生效。
+  encoding:                  # B1~B5 来自 RS03 协议手册
+    pos:    12.57            # ±12.57 rad（固件 >= 0.3.0.5 新标准）
+    vel:    20.0             # ±20 rad/s
+    torque: 60.0             # ±60 N·m
+    kp:     5000.0           # 0 ~ 5000
+    kd:     100.0            # 0 ~ 100
+  encoding_verified: false   # 🔴 五项错一个，整台机器行为就错
+  # 注意：这一项在 limits 顶层，不在 limits.protection 里（曾经缩进错位，门禁永远 false）
+  protection_verified: false # 🔴 电机侧限幅是否已在真机写入并回读确认
+
+  protection:
+    torque_nm: 20.0          # C5 额定 20（产品页 21，峰值 60），保守取 20
+    wheel_torque_nm: 15.0    # 轮 RS02（额定 17，留 2 N·m 余量）；腿仍用 torque_nm
+    speed_rads: 12.0         # 驱动保护值 ≈1.0 m/s（12 × 0.08394）；C6 运行上限 9.0 ≈0.755
+
+# -----------------------------------------------------------------------------
+# 控制参数
+# -----------------------------------------------------------------------------
+control:
+  # 控制增益/频率以契约为准（rl_deploy/policy_contract.json），这里不再重复给值：
+  # 旧表里的 policy_hz=50 / leg_kp=50 / leg_kd=3.5 / wheel_kd=1.0 只会制造两套真相。
+  motor_hz: 200            # 未消费：控制节拍以契约 policy_hz=50 为准
+  status_hz: 10.0
+  # target_timeout_ms 已统一在 safety 段；增益/软起动比例一律以契约为准
+  # （leg_kp=50.0 / leg_kd=1.5 / wheel_kd=1.0；hold_s=0.4 + ramp_s=1.5，kp_scale_start=0.125）。
+  lpf_leg_hz: 5.0
+  lpf_wheel_hz: 15.0
+
+# -----------------------------------------------------------------------------
+# 动作契约（16 维）
+#   target[i] = action[i] * scale[i] + default[i]
+# -----------------------------------------------------------------------------
+action:
+  scale:                     # 逐腿交错（含轮），与 motors 顺序一致
+    - 0.125                  # fl_hip
+    - 0.25                   # fl_thigh
+    - 0.25                   # fl_calf
+    - 10.0                   # fl_wheel (rad/s，v3 接口)
+    - 0.125                  # fr_hip
+    - 0.25                   # fr_thigh
+    - 0.25                   # fr_calf
+    - 10.0                   # fr_wheel (rad/s，v3 接口)
+    - 0.125                  # rl_hip
+    - 0.25                   # rl_thigh
+    - 0.25                   # rl_calf
+    - 10.0                   # rl_wheel (rad/s，v3 接口)
+    - 0.125                  # rr_hip
+    - 0.25                   # rr_thigh
+    - 0.25                   # rr_calf
+    - 10.0                   # rr_wheel (rad/s，v3 接口)
+
+  # 关节系下的默认姿态（不是电机系）：填训练用的关节角，不乘 dir、不加 zero。
+  # dir/零位由 rl_deploy\hardware.py 的 MotorBus 在编解码边界统一映射。
+  default_dof_pos:
+    - 0.0                  # fl_hip
+    - 0.698132                  # fl_thigh
+    - -1.082104                 # fl_calf
+    - 0.0                    # fl_wheel
+    - 0.0                  # fr_hip
+    - 0.698132                  # fr_thigh
+    - -1.082104                 # fr_calf
+    - 0.0                    # fr_wheel
+    - 0.0                  # rl_hip
+    - -0.698132                  # rl_thigh
+    - 1.082104                 # rl_calf
+    - 0.0                    # rl_wheel
+    - 0.0                  # rr_hip
+    - -0.698132                  # rr_thigh
+    - 1.082104                 # rr_calf
+    - 0.0                    # rr_wheel
+  default_dof_pos_verified: false   # 🔴 依赖方向/零位标定
+
+# -----------------------------------------------------------------------------
+# 观测契约（U-346-Load-v3，actor 346 / critic 349）
+#   ⚠ 唯一真值是 rl_deploy/policy_contract.json，本段只做记录与对账；
+#   改观测布局必须两边一起改，否则 run_demo 会按契约加载（这里改了也不生效）。
+# -----------------------------------------------------------------------------
+obs:
+  gyro_scale: 0.25
+  joint_vel_scale: 0.05
+  wheel_vel_scale: 0.05
+  clip: 100.0
+  # 观测布局（顺序不可改，改了等于换模型）
+  layout:
+    - { name: gyro,              dim: 3,   scale: 0.25 }
+    - { name: projected_grav,    dim: 3,   scale: 1.0  }
+    - { name: command,           dim: 3,   scale: 1.0  }
+    - { name: joint_pos_rel,     dim: 12,  scale: 1.0  }
+    - { name: joint_vel,         dim: 12,  scale: 0.05 }
+    - { name: wheel_vel,         dim: 4,   scale: 0.05 }
+    - { name: last_actions,      dim: 16,  scale: 1.0  }
+    - { name: height_scan,       dim: 273, scale: 1.0,  note: "13×21@8cm，缺 ODIN 时按 perception_fill 填" }
+    - { name: motor_torque,      dim: 16,  scale: 1.0,  note: "腿÷60、轮÷19、±1、8 Hz 低通" }
+    - { name: wheel_speed_target, dim: 4,  scale: 1.0,  note: "上一拍实际下发轮速目标，÷20、±1" }
+
+# -----------------------------------------------------------------------------
+# 安全
+# -----------------------------------------------------------------------------
+# 供电：两块 6S 电池（标称 22.4 V），8+8 分两组给电机供电。
+#   - 两组 GND 必须连通，否则 CAN 共模参考不同（通信丢帧/烧收发器）
+#   - 22.4 V 低于 RS03 额定 48 V：低速扭矩不变，最高转速/功率约为额定的 47%
+#   - RS03 允许电压范围 15~60 V，能正常工作
+safety:
+  max_target_offset: 2.4     # 单关节目标与默认姿态的最大偏离（rad）
+  max_wheel_vel: 9.0         # rad/s（契约同名键；上限来自 22.4 V 电池下的物理轮速）
+                             # 22.4 V 供电下 RS03 空载转速只有 48 V 时的 47%：
+                             # 195 rpm → ~91 rpm = ~9.5 rad/s，留余量取 9.0
+                             # （额定转速 100 rpm → ~47 rpm = ~4.9 rad/s）
+  motor_timeout_steps: 25    # 反馈超时阈值：25 步 @50 Hz = 500 ms
+  max_tilt_z: -0.3           # projected_gravity.z 上限：gz 大于此值判倾倒（-0.3≈72.5°；越小越敏感）
+  imu_age_warn_ms: 60
+  imu_age_stop_ms: 500       # 未实现：当前只告警不停止；IMU 停机留到 v0.8
+  target_timeout_ms: 150.0
+  no_effect_torque_nm: 8.0   # C7 静态 ~4.86 / 峰值 ~5.66，取 1.4~1.6 倍
+  no_effect_check_enabled: false   # 台架阶段先关，避免误停
+  min_bus_voltage: 17.0      # 6S 锂电：满 25.2 / 标称 22.4 / 截止 ~18
+                             # 带载跌落留 1 V 余量；原先 18.0 会在重载时误触发
+  max_temperature: 100.0    # ℃，反馈温度超过即锁存（契约同名键；与 policy_contract.json 一致）
+  imu_age_warn_verified: true
+  min_bus_voltage_verified: false
+
+# -----------------------------------------------------------------------------
+# 运行时后端
+# -----------------------------------------------------------------------------
+runtime:
+  prefer_tensorrt: true
+  use_cuda: true
+  policy_model: "policies/model_xxxx.onnx"
+  policy_engine: "policies/model_xxxx_fp16.engine"
+  dry_run: false
+
+# -----------------------------------------------------------------------------
+# 待办：按 03 文档的验证顺序，做完一项把对应 verified 改 true
+# -----------------------------------------------------------------------------
+pending:
+  - id: B1
+    item: "确认固件版本（P 量程 12.57 还是 12.5）"
+    do: "用 Type 4 + 0xC4 读固件版本判定新标准"
+    blocks_enable: false
+  - id: B2-B5
+    item: "确认 MIT 四量程 vel=20 / torque=60 / kp=5000 / kd=100"
+    do: "上位机写一个已知值再读回，核对量化误差"
+    blocks_enable: true
+  - id: C1
+    item: "确认 16 台电机的总线+ID 分配"
+    do: "逐台扫描应答"
+    blocks_enable: true
+  - id: A4
+    item: "确认关节零位与装配一致"
+    do: "机械零位标记对齐后回读 mechPos"
+    blocks_enable: true
+  - id: A5
+    item: "确认每个关节的运动方向"
+    do: "kp=10 给 +0.05 rad，看反馈符号"
+    blocks_enable: true
+  - id: C2
+    item: "标定 16 个 zero_offset"
+    do: "回读位置 − 期望零位，写回本文件"
+    blocks_enable: true
+  - id: C3
+    item: "确认 zero_sta 范围（−π~π 或 0~2π）"
+    do: "读 0x7029"
+    blocks_enable: false
+  - id: C4
+    item: "确认电池串数与母线电压范围"
+    do: "万用表测满电 / 带载"
+    blocks_enable: false
+  - id: C7
+    item: "确认堵转/无效果力矩阈值"
+    do: "静置 10 s 记录 16 台力矩均值与峰值"
+    blocks_enable: false
+  - id: C8
+    item: "确认 IMU 安装位置与朝向（+x 前 / +y 左 / +z 上）"
+    do: "静置读四元数；手抬一侧看投影重力符号"
+    blocks_enable: true
+  - id: A7-A8
+    item: "复核轴距与轮半径"
+    do: "卷尺量轮心距、轮径"
+    blocks_enable: false
+  - id: TRAIN
+    item: "按新构型重训策略（用户已确认）"
+    do: "训练侧完成后回填 action.default_dof_pos 与 runtime 模型路径"
+    blocks_enable: true

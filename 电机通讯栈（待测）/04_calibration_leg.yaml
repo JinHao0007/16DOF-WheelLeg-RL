@@ -1,0 +1,94 @@
+# =============================================================================
+# 04L 单腿台架标定表  calibration_leg.yaml
+# -----------------------------------------------------------------------------
+# 用途：只有一条腿（3×RS03 + 1×RS02 轮）时使用，配合 tools/leg_bench.py。
+#       这是"机器人档案"的单腿子集，字段与 04_calibration_template.yaml 同源。
+#
+# 约定：
+#   * 04_calibration_template.yaml 仍然是整机 16 关节的唯一真值，本文件不参与
+#     rl_deploy 的 16 关节契约（calibration.py 会因电机数 != 16 拒绝加载，属预期）。
+#   * 本表只描述一条腿：前左 FL，can1，id 1~4（ing 实测 ID 表）。
+#   * 标定完一项就把对应 verified 改 true，并把实测值写回 04_calibration_template.yaml。
+#   * 台架建议：腿用支架固定、轮子悬空；上电前先跑 scan，确认 4 台都在。
+# =============================================================================
+
+schema_version: 1
+
+meta:
+  name: "single-leg-fl-rs03-rs02"
+  robot: "16DOF 轮足的单腿台架（FL：3×RS03 + 1×RS02）"
+  created: "2026-12-12"
+  profile_status: bench        # draft / bench / deployment
+  verified: false              # 单腿台架总开关（不参与整机门禁）
+  motor_model: "3xrs03-1xrs02"
+  firmware_assumption: ">=0.3.0.5"
+  notes: |
+    单腿台架：FL 腿 hip/abduction + thigh/hip_pitch + calf/knee + wheel。
+    方向、零位、ID 均为理想值，未实测；用 leg_bench 的 scan/direction/zero 逐步回填。
+
+robot:
+  dof: 4                       # 本表只覆盖一条腿的 4 个关节
+  leg_count: 3
+  wheel_count: 1
+  mass_kg: 6.125               # 24.5 / 4，仅记录
+  wheel_radius_m: 0.08394
+  thigh_m: 0.20
+  calf_m: 0.25
+  hip_z_m: 0.073
+  stand_height_m: 0.3961       # 整机站高（单腿只作参考）
+  stand_height_tol_m: 0.03
+
+  stand_pose_model:
+    FL: [0.0,  0.698132, -1.082104]   # (hip, thigh, calf) = 0°, +40°, −62°
+  stand_pose_verified: false
+
+  joint_limits:
+    FL.hip:   [-0.69,  1.30]
+    FL.thigh: [-2.30,  2.60]
+    FL.calf:  [-2.73,  2.62]
+
+imu:
+  model: ""
+  mount: ""
+  axes:  ["x", "y", "z"]
+  signs: [+1, +1, +1]
+  verified: false
+
+devices:
+  can_front: "dm:/dev/rc_can_front"     # Windows 例：at:COM5@921600（灵足 USB-CAN）或 dm:COM5（达妙）；Nano HAT：socketcan:can1
+
+can:
+  bitrate: 1000000
+  host_id: 0xFD
+  buses: ["can1"]
+  can_timeout_ms: 0            # 台架可以 0；上整机前 04 里必须 > 0
+  auto_report: false
+  expected_bus_load: 0.10      # 4 台 × 200 Hz × 2 帧，约 18 kB/s
+  expected_bus_load_verified: false
+
+# -----------------------------------------------------------------------------
+# 4 台电机（FL 腿）
+#   dir        : 方向符号（+1 / -1），🔴 必须实测（leg_bench scan / step 复核）
+#   zero_offset: 零位偏移（rad），🔴 必须实测（leg_bench zero）
+#   model      : rs-03 决定五量程（12.57/20/60/5000/100）；rs-02 轮（12.57/44/17/5000/5）
+# -----------------------------------------------------------------------------
+motors:
+  - { joint: fl_hip_abduction , bus: "can1", id: 1, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fl_hip_pitch     , bus: "can1", id: 2, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fl_knee          , bus: "can1", id: 3, dir: +1, zero_offset: 0.0, is_wheel: false, model: "rs-03", verified: false }
+  - { joint: fl_wheel         , bus: "can1", id: 4, dir: +1, zero_offset: 0.0, is_wheel: true , model: "rs-02", verified: false }
+motors_verified: false
+
+limits:
+  encoding:
+    pos:    12.57
+    vel:    20.0
+    torque: 60.0
+    kp:     5000.0
+    kd:     100.0
+  encoding_verified: false
+  protection_verified: false
+  protection:
+    torque_nm: 20.0
+    wheel_torque_nm: 15.0
+    speed_rads: 12.0
