@@ -1,0 +1,66 @@
+# =============================================================================
+# rc_web 配置：16DOF 轮足狗电机监控 + 遥控器 Web 页面
+# 网页端独立目录（仓库根/rc_web）；电机通讯栈在 仓库根/电机通讯栈（待测），
+# 网页端只调用它的模块，不改它。
+# calibration / contract 相对「电机通讯栈（待测）」根目录解析。
+# =============================================================================
+
+server:
+  host: "0.0.0.0"     # 局域网可访问；只想本机看就改 127.0.0.1
+  port: 8080
+
+robot:
+  # 电机通讯栈目录；留空 = 自动找（与 rc_web 同级的「电机通讯栈（待测）」/
+  # rc_motor_stack，或环境变量 RC_MOTOR_STACK）。
+  stack_dir: ""
+  # 仓库一的标定表（16 台电机的 bus / id / dir / zero_offset 全在这里）
+  calibration: "04_calibration_template.yaml"
+  # 仓库一的策略契约（动作顺序、默认姿态、增益、轮速上限）
+  contract: "rl_deploy/policy_contract.json"
+  # 两条总线：can1 = 前腿 1~8，can2 = 后腿 1~8（与标定表 bus 字段一致）
+  # 达妙 USB-CAN：dm:/dev/rc_can_front（udev 别名）或 dm:/dev/ttyACM0
+  # Linux SocketCAN：socketcan:can1 / socketcan:can2
+  # 没有硬件调试页面：两条都写 loopback
+  buses:
+    can1: "dm:/dev/rc_can_front"
+    can2: "dm:/dev/rc_can_rear"
+
+remote:
+  enabled: true
+  # 遥控接收机（SBUS）串口。
+  # 实测：Horco CMSIS-DAP 调试器的虚拟串口（R9DS 的 SBUS 接 DAP 的 RX）。
+  # 用 by-id 路径，插拔/换口都不会变；如果换了别的 USB 设备，改成实际设备名。
+  port: "/dev/serial/by-id/usb-Horco_Horco_CMSIS-DAP_031305620064-if02"
+  baudrate: 100000          # SBUS 固定 100000，8E2
+  timeout_s: 0.02
+  poll_hz: 50
+  deadzone: 50              # 摇杆死区（归一化单位）
+  active_threshold: 50      # 超过这个值才算"有输入"
+  full_scale: 660.0         # 满杆归一化值
+  max_vx: 0.8               # 前后最大速度 m/s
+  max_vy: 0.3               # 横移最大速度 m/s（当前未接入腿部横移）
+  max_yaw_rate: 0.5         # 转向最大角速度 rad/s
+  invert_vx: true           # 前后方向反转（和仓库二默认一致）
+  invert_vy: false
+  invert_yaw: true
+  # 急停：CH10 通道值高位触发（注意：遥控器物理高位和通道值是反的，这里按通道值写）
+  # 0 = 不用遥控器急停
+  estop_channel: 10
+  estop_level: "high"
+  estop_debounce: 3         # 连续 3 帧才认
+  estop_latch: false        # 不锁存：CH10 拨回低位自动恢复（网页急停仍需手动解除）
+
+  # 模式拨杆（D 拨杆 = CH7）：通道值高位 = 手动控制，另一档 = RL 接管
+  # 注意：遥控器物理拨杆位置与通道值相反，这里按通道值写
+  mode_switch_channel: 7
+  mode_switch_manual_level: "high"
+  mode_switch_debounce: 3
+
+drive:
+  loop_hz: 50               # 控制循环频率
+  ramp_s: 1.0               # 使能后 kp 爬坡时长
+  leg_kp: 50.0              # 腿关节位置增益（与契约一致）
+  leg_kd: 1.5
+  wheel_kd: 1.0
+  max_step_rad: 0.02        # 每个控制周期目标最多变化多少 rad（≈1 rad/s）
+  max_wheel_rads: 9.0       # 轮速上限（22.4V 供电下物理上限）

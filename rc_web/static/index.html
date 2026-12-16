@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16DOF 轮足狗 · 电机监控与遥控</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- 整页科技风边框（纯 SVG/CSS 矢量，不用图片） -->
+<div class="frame" aria-hidden="true">
+  <!-- 边框外的遮罩：边框以外的内容一律盖住不显示 -->
+  <span class="mask m-t"></span>
+  <span class="mask m-b"></span>
+  <span class="mask m-l"></span>
+  <span class="mask m-r"></span>
+  <span class="fc fc-tl">
+    <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M1 30 L30 1" stroke="#39e09a" stroke-width="2" opacity="0.95"/>
+      <path d="M1 44 L44 1" stroke="#39e09a" stroke-width="1" opacity="0.28"/>
+      <circle cx="13" cy="13" r="2.6" fill="#39e09a" opacity="0.85"/>
+      <circle cx="13" cy="13" r="5.2" stroke="#39e09a" stroke-width="0.8" opacity="0.35"/>
+      <path d="M44 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M6 44 V68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M52 6 H56 M60 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.25"/>
+    </svg>
+  </span>
+  <span class="fc fc-tr">
+    <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M1 30 L30 1" stroke="#39e09a" stroke-width="2" opacity="0.95"/>
+      <path d="M1 44 L44 1" stroke="#39e09a" stroke-width="1" opacity="0.28"/>
+      <circle cx="13" cy="13" r="2.6" fill="#39e09a" opacity="0.85"/>
+      <circle cx="13" cy="13" r="5.2" stroke="#39e09a" stroke-width="0.8" opacity="0.35"/>
+      <path d="M44 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M6 44 V68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M52 6 H56 M60 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.25"/>
+    </svg>
+  </span>
+  <span class="fc fc-bl">
+    <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M1 30 L30 1" stroke="#39e09a" stroke-width="2" opacity="0.95"/>
+      <path d="M1 44 L44 1" stroke="#39e09a" stroke-width="1" opacity="0.28"/>
+      <circle cx="13" cy="13" r="2.6" fill="#39e09a" opacity="0.85"/>
+      <circle cx="13" cy="13" r="5.2" stroke="#39e09a" stroke-width="0.8" opacity="0.35"/>
+      <path d="M44 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M6 44 V68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M52 6 H56 M60 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.25"/>
+    </svg>
+  </span>
+  <span class="fc fc-br">
+    <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M1 30 L30 1" stroke="#39e09a" stroke-width="2" opacity="0.95"/>
+      <path d="M1 44 L44 1" stroke="#39e09a" stroke-width="1" opacity="0.28"/>
+      <circle cx="13" cy="13" r="2.6" fill="#39e09a" opacity="0.85"/>
+      <circle cx="13" cy="13" r="5.2" stroke="#39e09a" stroke-width="0.8" opacity="0.35"/>
+      <path d="M44 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M6 44 V68" stroke="#39e09a" stroke-width="1" opacity="0.35"/>
+      <path d="M52 6 H56 M60 6 H68" stroke="#39e09a" stroke-width="1" opacity="0.25"/>
+    </svg>
+  </span>
+  <span class="ft ft-top">
+    <svg viewBox="0 0 240 24" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect x="20" y="3" width="200" height="7" rx="3.5" stroke="#39e09a" stroke-width="1" opacity="0.3"/>
+      <g fill="#39e09a" opacity="0.85">
+        <rect x="58" y="5.5" width="6" height="2" rx="1"/><rect x="68" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="78" y="5.5" width="6" height="2" rx="1"/><rect x="88" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="98" y="5.5" width="6" height="2" rx="1"/><rect x="108" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="118" y="5.5" width="6" height="2" rx="1"/><rect x="128" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="138" y="5.5" width="6" height="2" rx="1"/><rect x="148" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="158" y="5.5" width="6" height="2" rx="1"/><rect x="168" y="5.5" width="6" height="2" rx="1"/>
+      </g>
+    </svg>
+  </span>
+  <span class="ft ft-bot">
+    <svg viewBox="0 0 240 24" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <rect x="20" y="3" width="200" height="7" rx="3.5" stroke="#39e09a" stroke-width="1" opacity="0.3"/>
+      <g fill="#39e09a" opacity="0.85">
+        <rect x="58" y="5.5" width="6" height="2" rx="1"/><rect x="68" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="78" y="5.5" width="6" height="2" rx="1"/><rect x="88" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="98" y="5.5" width="6" height="2" rx="1"/><rect x="108" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="118" y="5.5" width="6" height="2" rx="1"/><rect x="128" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="138" y="5.5" width="6" height="2" rx="1"/><rect x="148" y="5.5" width="6" height="2" rx="1"/>
+        <rect x="158" y="5.5" width="6" height="2" rx="1"/><rect x="168" y="5.5" width="6" height="2" rx="1"/>
+      </g>
+    </svg>
+  </span>
+</div>
+
+<div class="page">
+
+  <header class="head">
+    <div class="title">
+      <h1>16DOF 轮足狗 · 电机监控与遥控</h1>
+      <p class="sub" id="subline">正在读取状态…</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn" id="btnScan">重新扫描</button>
+      <button class="btn danger" id="btnEstop">急停（全部失能）</button>
+      <button class="btn" id="btnReset">解除急停</button>
+    </div>
+  </header>
+
+  <section class="statusbar">
+    <div class="chip" id="chipBuses">总线：—</div>
+    <div class="chip" id="chipCalib">标定表：—</div>
+    <button class="btn small" id="btnRL">RL 接管</button>
+    <button class="btn small" id="btnManual">手动控制</button>
+  </section>
+
+  <main class="main">
+    <section class="hero" aria-label="狗当前状态">
+      <div class="hero-head">
+        <div class="hero-title">DOG-16 · 状态分析</div>
+        <div class="hero-badge" id="heroBadge">RL 接管</div>
+      </div>
+      <div class="hero-dog">
+        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="16DOF 轮足狗 线框图">
+          <!-- 地面刻度 -->
+          <g stroke="#1b4a38" stroke-width="1" fill="none">
+            <line x1="30" y1="286" x2="530" y2="286"/>
+            <line x1="30" y1="278" x2="30" y2="294"/>
+            <line x1="130" y1="278" x2="130" y2="294"/>
+            <line x1="230" y1="278" x2="230" y2="294"/>
+            <line x1="330" y1="278" x2="330" y2="294"/>
+            <line x1="430" y1="278" x2="430" y2="294"/>
+            <line x1="530" y1="278" x2="530" y2="294"/>
+          </g>
+          <!-- 四角标 -->
+          <g stroke="#39e09a" stroke-width="1.4" fill="none" opacity="0.55">
+            <path d="M16 30 V16 H30"/>
+            <path d="M530 16 H544 V30"/>
+            <path d="M16 270 V284 H30"/>
+            <path d="M530 284 H544 V270"/>
+          </g>
+          <!-- 远侧腿（暗） -->
+          <g stroke="#1f6a4e" stroke-width="1.6" fill="none" opacity="0.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M328 128 L350 186 L336 232"/>
+            <circle cx="336" cy="240" r="20"/>
+            <path d="M218 128 L240 186 L226 232"/>
+            <circle cx="226" cy="240" r="20"/>
+          </g>
+          <!-- 身体 + 头 -->
+          <g fill="none" stroke="#39e09a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="170" y="78" width="220" height="54" rx="16"/>
+            <path d="M170 96 L150 82"/>
+            <path d="M390 96 L426 100 L426 118 L390 120"/>
+            <circle cx="412" cy="107" r="4"/>
+            <circle cx="260" cy="105" r="6"/>
+            <path d="M244 105 H276 M260 89 V121"/>
+          </g>
+          <!-- 近侧腿（亮） -->
+          <g fill="none" stroke="#39e09a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M340 132 L366 196 L350 246"/>
+            <path d="M206 132 L232 196 L216 246"/>
+            <circle cx="350" cy="254" r="26"/>
+            <circle cx="206" cy="254" r="26"/>
+            <circle cx="350" cy="254" r="10"/>
+            <circle cx="206" cy="254" r="10"/>
+          </g>
+          <!-- 关节圆点 -->
+          <g fill="#39e09a">
+            <circle cx="340" cy="132" r="4"/>
+            <circle cx="366" cy="196" r="4"/>
+            <circle cx="206" cy="132" r="4"/>
+            <circle cx="232" cy="196" r="4"/>
+          </g>
+          <!-- 小标注 -->
+          <g fill="#2c8a66" font-size="10" font-family="monospace">
+            <text x="40" y="40">DOG-16 / ONLINE</text>
+            <text x="430" y="272">WHEEL-LEG</text>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span>电机在线</span><b id="heroOnline">—</b></div>
+        <div class="stat"><span>控制模式</span><b id="heroMode">—</b></div>
+        <div class="stat"><span>模式来源</span><b id="heroSource">—</b></div>
+        <div class="stat"><span>遥控器</span><b id="heroRemote">—</b></div>
+        <div class="stat"><span>急停</span><b id="heroEstop">—</b></div>
+        <div class="stat"><span>母线电压</span><b id="heroVoltage">—</b></div>
+      </div>
+    </section>
+
+    <section class="terminal" aria-label="终端">
+      <div class="hero-head">
+        <div class="hero-title">TERMINAL</div>
+      </div>
+      <div class="terminal-body" id="terminalBody"></div>
+    </section>
+
+    <section class="motors">
+      <div class="row-label">前腿（can1）</div>
+      <div class="motor-row" id="rowFront"></div>
+      <div class="row-label">后腿（can2）</div>
+      <div class="motor-row" id="rowRear"></div>
+      <p class="hint">点击任意电机卡片查看详情、温度、报错，并可调整角度。</p>
+    </section>
+
+    <aside class="remote">
+      <div class="panel-title">遥控器</div>
+
+      <div class="rc-status" id="rcStatus">
+        <span class="dot" id="rcDot"></span>
+        <span id="rcText">正在检测…</span>
+      </div>
+      <div class="rc-error" id="rcError"></div>
+
+      <div class="rc-body">
+        <div class="rc-left">
+          <div class="kv"><span>串口</span><b id="rcPort">—</b></div>
+          <div class="kv"><span>帧数</span><b id="rcFrames">—</b></div>
+          <div class="kv"><span>最后一帧</span><b id="rcAge">—</b></div>
+        </div>
+        <div class="rc-right">
+          <div class="cmd-line"><span>前后 vx</span><b id="cmdVx">0.00</b></div>
+          <div class="cmd-line"><span>横移 vy</span><b id="cmdVy">0.00</b></div>
+          <div class="cmd-line"><span>转向 yaw</span><b id="cmdYaw">0.00</b></div>
+          <div class="cmd-line"><span>急停</span><b id="cmdEstop">否</b></div>
+        </div>
+      </div>
+
+      <div class="panel-sub">实时通道（原始值）</div>
+      <div class="channels" id="channels"></div>
+      <div class="panel-sub">开关 CH5–CH10</div>
+      <div class="switches" id="switches"></div>
+    </aside>
+  </main>
+</div>
+
+<!-- 电机详情卡片 -->
+<div class="modal-mask" id="mask">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="mTitle">—</h2>
+        <p class="m-joint" id="mJoint">—</p>
+      </div>
+      <button class="btn ghost" id="mClose">关闭</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="m-status" id="mStatus"></div>
+
+      <dl class="m-grid">
+        <div><dt>总线 / CAN ID</dt><dd id="mBusId">—</dd></div>
+        <div><dt>型号</dt><dd id="mModel">—</dd></div>
+        <div><dt>方向 / 零位</dt><dd id="mDir">—</dd></div>
+        <div><dt>限位</dt><dd id="mLimit">—</dd></div>
+        <div><dt>当前角度</dt><dd id="mPos">—</dd></div>
+        <div><dt>温度</dt><dd id="mTemp">—</dd></div>
+        <div><dt>力矩</dt><dd id="mTorque">—</dd></div>
+        <div><dt>故障码</dt><dd id="mFault">—</dd></div>
+        <div><dt>反馈新鲜度</dt><dd id="mAge">—</dd></div>
+        <div><dt>使能状态</dt><dd id="mEnable">—</dd></div>
+      </dl>
+
+      <div class="m-error" id="mError"></div>
+
+      <div class="m-controls">
+        <button class="btn" id="mEnableBtn">使能该电机</button>
+        <button class="btn ghost" id="mDisableBtn">失能</button>
+      </div>
+
+      <div class="m-jog">
+        <label for="mInput" id="mInputLabel">目标角度（度）</label>
+        <input id="mInput" type="number" step="0.5" value="0">
+        <button class="btn primary" id="mApply">确定</button>
+      </div>
+      <p class="m-tip" id="mTip">调整前请确认该电机已使能；下发后目标会平滑趋近，不会瞬跳。</p>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

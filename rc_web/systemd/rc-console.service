@@ -1,0 +1,20 @@
+[Unit]
+Description=16DOF 轮足狗 电机监控与遥控 Web 控制台
+Documentation=file:///home/nvidia/rc_web/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nvidia
+Group=nvidia
+WorkingDirectory=/home/nvidia/rc_web
+ExecStart=/usr/bin/python3 /home/nvidia/rc_web/server.py --config /home/nvidia/rc_web/config.yaml
+Environment=PYTHONUNBUFFERED=1
+Environment=RC_MOTOR_STACK=/home/nvidia/rc_motor_stack
+SupplementaryGroups=dialout
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
