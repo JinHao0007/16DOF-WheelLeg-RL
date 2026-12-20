@@ -5,16 +5,38 @@
     status_hz: 10.0
     target_timeout_ms: 150.0
     event_log_dir: "logs_v2_web"
-    model_engine_path: policies/model_6800_fp16.engine
+    # U-346-Load-v3 (346-dim actor) ONNX / TensorRT models
+    # Put your newly trained 346-dim ONNX models here (legacy 53-dim model_6800.onnx / model_84.onnx will be rejected)
+    model_engine_path: policies/model_u346_rough_fp16.engine
     prefer_tensorrt: true
-    model_path: policies/model_6800.onnx
-    rough_model_engine_path: policies/model_6800_fp16.engine
+    model_path: policies/model_u346_rough.onnx
+    rough_model_engine_path: policies/model_u346_rough_fp16.engine
     crawl_model_path: policies/model_crawl.onnx  # unused while crawl_backend is "ik"
     crawl_model_engine_path: ""
-    wall_model_path: policies/model_84.onnx
-    wall_model_engine_path: policies/model_84_fp16.engine
-    rough_default_dof_pos: [0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.0, 0.0, 0.0]
-    wall_default_dof_pos: [0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.0, 0.0, 0.0]
+    wall_model_path: policies/model_u346_wall.onnx
+    wall_model_engine_path: policies/model_u346_wall_fp16.engine
+    # Default standing pose in HARDWARE order [FL, FR, RL, RR, FL_w, FR_w, RL_w, RR_w]
+    # Preset A (default): A-16-v2 / MXZ-16DOF symmetric inward stance (0 / +-45 deg / -+90 deg)
+    rough_default_dof_pos: [0.0, 0.7854, -1.5708, 0.0, 0.7854, -1.5708, 0.0, -0.7854, 1.5708, 0.0, -0.7854, 1.5708, 0.0, 0.0, 0.0, 0.0]
+    wall_default_dof_pos: [0.0, 0.7854, -1.5708, 0.0, 0.7854, -1.5708, 0.0, -0.7854, 1.5708, 0.0, -0.7854, 1.5708, 0.0, 0.0, 0.0, 0.0]
+    # Preset B (optional, uncomment if using 16DOG-URDF-2-1206 0/40/-62 deg stance):
+    # rough_default_dof_pos: [0.0, 0.6981, -1.0821, 0.0, 0.6981, -1.0821, 0.0, -0.6981, 1.0821, 0.0, -0.6981, 1.0821, 0.0, 0.0, 0.0, 0.0]
+    # Preset C (optional, legacy all-rearward stance 0/0.55/-1.125):
+    # rough_default_dof_pos: [0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.0, 0.0, 0.0]
+
+    # U-346-Load-v3 observation & A-16-v2 action contract parameters
+    policy_joint_order: "fr_fl_rl_rr"  # A-16-v2 order (auto-swaps FR<->FL at policy boundary; CAN wiring untouched)
+    use_a16_action_processor: true     # Two-tap FIR (5Hz leg / 15Hz wheel) + physical-equivalent raw clip
+    apply_a16_leg_bounds: true
+    enable_motor_torque_obs: true      # Set false to zero [326, 342) if motor torque fidelity is disabled
+    action_scale: [0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 10.0, 10.0, 10.0, 10.0]
+    action_leg_cutoff_hz: 5.0
+    action_wheel_cutoff_hz: 15.0
+    motor_torque_filter_hz: 8.0
+    # Torque normalizers in policy order (MXZ-60-19-v1 default: 60 Nm legs, 19 Nm wheels)
+    # For 16DOG-URDF-2-1206 (45/45/65 Nm legs, 15 Nm wheels), change to:
+    # motor_torque_normalizers: [45.0, 45.0, 65.0, 45.0, 45.0, 65.0, 45.0, 45.0, 65.0, 45.0, 45.0, 65.0, 15.0, 15.0, 15.0, 15.0]
+    motor_torque_normalizers: [60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 19.0, 19.0, 19.0, 19.0]
     crawl_backend: "ik"
     crawl_default_dof_pos: [0.2, 1.697, -2.650, -0.2, 1.697, -2.650, 0.2, 1.697, -2.650, -0.2, 1.697, -2.650, 0.0, 0.0, 0.0, 0.0]
     crawl_ik_wheel_linear_gain: 12.5
@@ -70,8 +92,23 @@
     wheel_motor_current_peak_arms: 14.0
     wheel_motor_torque_warn_nm: 13.0
     wheel_motor_torque_peak_nm: 17.0
-    imu_topic: "/odin1/imu"
+    # Livox Mid-360 / Mid-360S IMU & PointCloud2 -> 273-dim height_scan configuration
+    # (If reverting to Odin1, set imu_topic: "/odin1/imu" and imu_accel_in_g: false)
+    imu_topic: "/livox/imu"
+    imu_accel_in_g: true               # livox_ros_driver2 publishes linear_acceleration in g (multiplies by 9.80665)
+    imu_extrinsic_rpy_deg: [0.0, 0.0, 0.0]  # Sensor-to-base_link mounting rotation [roll, pitch, yaw] in degrees
     odom_topic: "/odom"
+    lidar_topic: "/livox/lidar"        # Standard PointCloud2 (or FAST-LIO2 /cloud_registered_body)
+    lidar_extrinsic_xyz: [0.0, 0.0, 0.15]   # Mid-360 origin in base_link [x, y, z] meters
+    lidar_extrinsic_rpy_deg: [0.0, 0.0, 0.0] # Update pitch if Mid-360 is mounted tilted forward
+    accumulation_window_s: 0.30        # Sliding window for Mid-360 non-repetitive scan coverage
+    height_scan_topic: "/perception/height_scan"
+    height_scan_timeout_ms: 300.0
+    height_scan_fallback_flat: true    # Safe flat-ground fallback when Mid-360 is not connected / bench testing
+    height_scan_flat_ground_m: 0.3362  # MXZ-16DOF: 0.3362 m | 16DOG-URDF-2-1206: 0.3293 m
+    nominal_base_height_m: 0.3362
+    use_flat_fallback_for_empty: true
+    hole_fill_passes: 1
     
     # Remote UART / SBUS parameters, aligned with the first-generation Python deployment
     remote_enabled: false # true

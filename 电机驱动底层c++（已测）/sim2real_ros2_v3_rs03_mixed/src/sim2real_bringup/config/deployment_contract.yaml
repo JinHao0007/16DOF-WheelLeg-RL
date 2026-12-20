@@ -10,25 +10,48 @@
 # =============================================================================
 
 model:
-  path: "policies/model_rough.onnx"
-  source_pt: "policies/model_rough.pt"
+  obs_spec_id: "U-346-Load-v3"
+  action_spec_id: "A-16-v2"
+  height_layout_id: "hscan13x21x0.08+yaw+clip1+v1"
+  path: "policies/model_u346_rough.onnx"
+  source_pt: "policies/model_u346_rough.pt"
   backend: "onnxruntime"
-  obs_dim: 53
+  obs_dim: 346
   action_dim: 16
   clip_obs: 100.0
 
 observation:
   terms:
-    - {name: base_ang_vel, dim: 3, scale: 0.25}
-    - {name: projected_gravity, dim: 3}
-    - {name: command, dim: 3}
-    - {name: joint_pos_rel, dim: 12}
-    - {name: joint_vel_rel, dim: 12, scale: 0.05}
-    - {name: wheel_vel, dim: 4, scale: 0.05}
-    - {name: last_actions, dim: 16}
+    - {name: base_ang_vel,       slice: [0, 3],     dim: 3,   scale: 0.25, source: "Mid-360 /livox/imu"}
+    - {name: projected_gravity,  slice: [3, 6],     dim: 3,   scale: 1.0,  source: "MahonyFilter(Mid-360 IMU)"}
+    - {name: command,            slice: [6, 9],     dim: 3,   scale: 1.0,  source: "cmd_vel (vx, vy, wz)"}
+    - {name: joint_pos_rel,      slice: [9, 21],    dim: 12,  scale: 1.0,  source: "RS03 encoders (policy order FR/FL/RL/RR)"}
+    - {name: joint_vel_rel,      slice: [21, 33],   dim: 12,  scale: 0.05, source: "RS03 encoders (policy order FR/FL/RL/RR)"}
+    - {name: wheel_vel,          slice: [33, 37],   dim: 4,   scale: 0.05, source: "RS02 encoders (policy order FR/FL/RL/RR)"}
+    - {name: last_actions,       slice: [37, 53],   dim: 16,  scale: 1.0,  source: "previous raw 16D policy action"}
+    - {name: height_scan,        slice: [53, 326],  dim: 273, clip: [-1.0, 1.0], grid: "13x21 @ 8cm, x in [-0.80,0.80], y in [-0.50,0.46]", source: "/perception/height_scan (Mid-360)"}
+    - {name: motor_torque,       slice: [326, 342], dim: 16,  filter_hz: 8.0, clip: [-1.0, 1.0], source: "RS03/RS02 torque / normalizer"}
+    - {name: wheel_speed_target, slice: [342, 346], dim: 4,   normalizer: 20.0, source: "previous applied wheel target"}
 
 action:
-  joint_order:
+  policy_joint_order:
+    - fr_hip_abduction
+    - fr_hip_pitch
+    - fr_knee
+    - fl_hip_abduction
+    - fl_hip_pitch
+    - fl_knee
+    - rl_hip_abduction
+    - rl_hip_pitch
+    - rl_knee
+    - rr_hip_abduction
+    - rr_hip_pitch
+    - rr_knee
+    - fr_wheel
+    - fl_wheel
+    - rl_wheel
+    - rr_wheel
+  hardware_joint_order:
     - fl_hip_abduction
     - fl_hip_pitch
     - fl_knee
@@ -46,8 +69,8 @@ action:
     - rl_wheel
     - rr_wheel
   wheel_indices: [12, 13, 14, 15]
-  scale: [0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 5.0, 5.0, 5.0, 5.0]
-  default_dof_pos: [0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.550, -1.125, 0.0, 0.0, 0.0, 0.0]
+  scale: [0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 0.125, 0.25, 0.25, 10.0, 10.0, 10.0, 10.0]
+  default_dof_pos: [0.0, 0.7854, -1.5708, 0.0, 0.7854, -1.5708, 0.0, -0.7854, 1.5708, 0.0, -0.7854, 1.5708, 0.0, 0.0, 0.0, 0.0]
 
 motor_mapping:
   motor_model_map:

@@ -275,6 +275,76 @@ PolicyRuntimeNode::PolicyRuntimeNode()
   zero_cmd_use_yaw_rate_ = declare_parameter<bool>("zero_cmd_use_yaw_rate", true);
   runtime_released_ = !require_active_command_to_release_;
 
+  // U-346-Load-v3 height scan & A-16-v2 policy contract parameters
+  height_scan_topic_ = declare_parameter<std::string>("height_scan_topic", "/perception/height_scan");
+  height_scan_timeout_ms_ = declare_parameter<double>("height_scan_timeout_ms", 300.0);
+  height_scan_fallback_flat_ = declare_parameter<bool>("height_scan_fallback_flat", true);
+  height_scan_flat_ground_m_ = static_cast<float>(
+    declare_parameter<double>("height_scan_flat_ground_m", 0.3362));
+  latest_height_scan_.fill(std::clamp(
+    height_scan_flat_ground_m_, sim2real_common::kHeightClipMin, sim2real_common::kHeightClipMax));
+
+  const std::string policy_joint_order = toLowerCopy(
+    declare_parameter<std::string>("policy_joint_order", "fr_fl_rl_rr"));
+  policy_fr_first_ = (policy_joint_order != "fl_fr_rl_rr");
+  policy_to_hw_index_ = policy_fr_first_
+    ? sim2real_common::kPolicyToHwIndexFrFirst
+    : sim2real_common::kPolicyToHwIndexFlFirst;
+
+  use_a16_action_processor_ = declare_parameter<bool>("use_a16_action_processor", true);
+  apply_a16_leg_bounds_ = declare_parameter<bool>("apply_a16_leg_bounds", true);
+  enable_motor_torque_obs_ = declare_parameter<bool>("enable_motor_torque_obs", true);
+
+  const std::vector<double> default_action_scale(
+    sim2real_common::kA16DefaultScalePolicy.begin(),
+    sim2real_common::kA16DefaultScalePolicy.end());
+  const std::vector<double> configured_action_scale = declare_parameter<std::vector<double>>(
+    "action_scale", default_action_scale);
+  if (configured_action_scale.size() == action_scale_policy_.size()) {
+    for (std::size_t i = 0; i < action_scale_policy_.size(); ++i) {
+      action_scale_policy_[i] = static_cast<float>(configured_action_scale[i]);
+    }
+  } else {
+    action_scale_policy_ = sim2real_common::kA16DefaultScalePolicy;
+  }
+
+  const std::vector<double> default_torque_norm(
+    sim2real_common::kDefaultTorqueNormalizersPolicy.begin(),
+    sim2real_common::kDefaultTorqueNormalizersPolicy.end());
+  const std::vector<double> configured_torque_norm = declare_parameter<std::vector<double>>(
+    "motor_torque_normalizers", default_torque_norm);
+  if (configured_torque_norm.size() == torque_normalizers_policy_.size()) {
+    for (std::size_t i = 0; i < torque_normalizers_policy_.size(); ++i) {
+      torque_normalizers_policy_[i] = static_cast<float>(configured_torque_norm[i]);
+    }
+  } else {
+    torque_normalizers_policy_ = sim2real_common::kDefaultTorqueNormalizersPolicy;
+  }
+
+  const float action_leg_cutoff_hz = static_cast<float>(
+    declare_parameter<double>("action_leg_cutoff_hz", sim2real_common::kActionLegCutoffHz));
+  const float action_wheel_cutoff_hz = static_cast<float>(
+    declare_parameter<double>("action_wheel_cutoff_hz", sim2real_common::kActionWheelCutoffHz));
+  const float motor_torque_filter_hz = static_cast<float>(
+    declare_parameter<double>("motor_torque_filter_hz", sim2real_common::kMotorTorqueFilterHz));
+
+  std::array<float, 16> init_ref_policy{};
+  for (std::size_t p = 0; p < 16; ++p) {
+    init_ref_policy[p] = active_default_dof_pos_[policy_to_hw_index_[p]];
+  }
+  a16_processor_.configure(
+    init_ref_policy,
+    action_scale_policy_,
+    sim2real_common::kA16BoundsLoPolicy,
+    sim2real_common::kA16BoundsHiPolicy,
+    action_leg_cutoff_hz,
+    action_wheel_cutoff_hz,
+    kPolicyDt,
+    apply_a16_leg_bounds_);
+  torque_load_filter_.configure(torque_normalizers_policy_, motor_torque_filter_hz, kPolicyDt);
+  last_applied_wheel_targets_policy_.fill(0.0f);
+  policy_step_initialized_ = false;
+
   if (rough_model_engine_path_.empty()) {
     rough_model_engine_path_ = deriveTensorRtEnginePath(rough_model_path_);
   }
@@ -355,6 +425,9 @@ PolicyRuntimeNode::PolicyRuntimeNode()
   state_sub_ = create_subscription<sim2real_interfaces::msg::RuntimeState>(
     "runtime/state", 10,
     std::bind(&PolicyRuntimeNode::onState, this, std::placeholders::_1));
+  height_scan_sub_ = create_subscription<std_msgs::msg::Float32MultiArray>(
+    height_scan_topic_, 10,
+    std::bind(&PolicyRuntimeNode::onHeightScan, this, std::placeholders::_1));
   cmd_sub_ = create_subscription<geometry_msgs::msg::Twist>(
     "cmd_vel", 10,
     std::bind(&PolicyRuntimeNode::onCmdVel, this, std::placeholders::_1));
@@ -614,17 +687,19 @@ bool PolicyRuntimeNode::initTensorRt()
     return false;
   }
 
-  if (input_dims.d[1] != 53 || output_dims.d[1] != static_cast<int>(sim2real_common::DeploymentContract::kActionDim)) {
+  constexpr int kExpectedObsDim = static_cast<int>(sim2real_common::DeploymentContract::kObsDim);
+  if (input_dims.d[1] != kExpectedObsDim || output_dims.d[1] != static_cast<int>(sim2real_common::DeploymentContract::kActionDim)) {
       RCLCPP_WARN(
         get_logger(),
-        "TensorRT engine shape mismatch. input second dim=%ld output second dim=%ld",
+        "TensorRT engine shape mismatch. input second dim=%ld (expected %d) output second dim=%ld",
         static_cast<long>(input_dims.d[1]),
+        kExpectedObsDim,
         static_cast<long>(output_dims.d[1]));
     shutdownTensorRt();
     return false;
   }
 
-  input_shape_ = {1, 53};
+  input_shape_ = {1, static_cast<std::int64_t>(sim2real_common::DeploymentContract::kObsDim)};
   output_shape_ = {1, static_cast<std::int64_t>(sim2real_common::DeploymentContract::kActionDim)};
 
   if (cudaStreamCreate(&trt_stream_) != cudaSuccess) {
@@ -633,7 +708,7 @@ bool PolicyRuntimeNode::initTensorRt()
     return false;
   }
 
-  const std::size_t input_bytes = sizeof(float) * 53;
+  const std::size_t input_bytes = sizeof(float) * sim2real_common::DeploymentContract::kObsDim;
   const std::size_t output_bytes = sizeof(float) * sim2real_common::DeploymentContract::kActionDim;
   if (cudaMalloc(&trt_input_buffer_, input_bytes) != cudaSuccess ||
       cudaMalloc(&trt_output_buffer_, output_bytes) != cudaSuccess) {
@@ -642,7 +717,7 @@ bool PolicyRuntimeNode::initTensorRt()
     return false;
   }
 
-  if (!trt_context_->setInputShape(trt_input_name_.c_str(), nvinfer1::Dims2{1, 53})) {
+  if (!trt_context_->setInputShape(trt_input_name_.c_str(), nvinfer1::Dims2{1, kExpectedObsDim})) {
     RCLCPP_WARN(get_logger(), "Failed to set TensorRT input shape.");
     shutdownTensorRt();
     return false;
@@ -657,9 +732,10 @@ bool PolicyRuntimeNode::initTensorRt()
 
   RCLCPP_INFO(
     get_logger(),
-    "TensorRT engine loaded successfully from %s. Input=%s[1x53], Output=%s[1x%ld]",
+    "TensorRT engine loaded successfully from %s. Input=%s[1x%d], Output=%s[1x%ld]",
     model_engine_path_.c_str(),
     trt_input_name_.c_str(),
+    kExpectedObsDim,
     trt_output_name_.c_str(),
     static_cast<long>(sim2real_common::DeploymentContract::kActionDim));
   return true;
@@ -765,6 +841,15 @@ bool PolicyRuntimeNode::initOnnxRuntime()
       output_shape_[0] = 1;
     }
 
+    if (input_shape_.size() < 2 ||
+        input_shape_[1] != static_cast<std::int64_t>(sim2real_common::DeploymentContract::kObsDim))
+    {
+      throw std::runtime_error(
+        "ONNX model input shape mismatch: got " +
+        std::to_string(input_shape_.size() >= 2 ? input_shape_[1] : -1) +
+        ", expected " + std::to_string(sim2real_common::DeploymentContract::kObsDim) +
+        " (" + std::string(sim2real_common::kObsSpecId) + ")");
+    }
     if (output_shape_.size() < 2 || output_shape_[1] != static_cast<std::int64_t>(sim2real_common::DeploymentContract::kActionDim)) {
       throw std::runtime_error("ONNX model output shape mismatch");
     }
@@ -1022,37 +1107,121 @@ void PolicyRuntimeNode::onEstop(const std_msgs::msg::Bool::SharedPtr msg)
   }
 }
 
-std::array<float, 53> PolicyRuntimeNode::buildObservation(
+void PolicyRuntimeNode::onHeightScan(const std_msgs::msg::Float32MultiArray::SharedPtr msg)
+{
+  if (!msg || msg->data.size() != sim2real_common::kHeightScanDim) {
+    RCLCPP_WARN_THROTTLE(
+      get_logger(), *get_clock(), 2000,
+      "Ignoring height_scan message with unexpected length %zu (expected %zu).",
+      msg ? msg->data.size() : 0u,
+      sim2real_common::kHeightScanDim);
+    return;
+  }
+
+  std::scoped_lock<std::mutex> lock(mutex_);
+  for (std::size_t i = 0; i < sim2real_common::kHeightScanDim; ++i) {
+    const float v = msg->data[i];
+    latest_height_scan_[i] = std::isfinite(v)
+      ? std::clamp(v, sim2real_common::kHeightClipMin, sim2real_common::kHeightClipMax)
+      : sim2real_common::kHeightClipMax;
+  }
+  has_height_scan_ = true;
+  last_height_scan_recv_time_ = std::chrono::steady_clock::now();
+}
+
+void PolicyRuntimeNode::resetPolicyProcessors()
+{
+  std::array<float, 16> ref_policy{};
+  for (std::size_t p = 0; p < 16; ++p) {
+    ref_policy[p] = active_default_dof_pos_[policy_to_hw_index_[p]];
+  }
+  a16_processor_.setReference(ref_policy);
+  a16_processor_.reset();
+  torque_load_filter_.reset();
+  last_applied_wheel_targets_policy_.fill(0.0f);
+  policy_step_initialized_ = false;
+}
+
+std::array<float, sim2real_common::DeploymentContract::kObsDim> PolicyRuntimeNode::buildObservation(
   const sim2real_interfaces::msg::RuntimeState & state,
   const std::array<float, 3> & cmd,
-  const std::array<float, 16> & last_actions) const
+  const std::array<float, 16> & last_actions_policy) const
 {
-  std::array<float, 53> obs{};
+  std::array<float, sim2real_common::DeploymentContract::kObsDim> obs{};
   std::size_t cursor = 0;
 
+  // [0, 3) base_ang_vel * 0.25
   for (int i = 0; i < 3; ++i) {
-    obs[cursor++] = state.imu_gyro[i] * 0.25f;
+    obs[cursor++] = state.imu_gyro[i] * sim2real_common::kObsAngVelScale;
   }
+  // [3, 6) projected_gravity
   for (int i = 0; i < 3; ++i) {
     obs[cursor++] = state.projected_gravity[i];
   }
+  // [6, 9) command (vx, vy, wz)
   for (float v : cmd) {
     obs[cursor++] = v;
   }
-  for (std::size_t i = 0; i < sim2real_common::DeploymentContract::kLegJointCount; ++i) {
-    obs[cursor++] = state.joint_pos[i] - active_default_dof_pos_[i];
+  // [9, 21) joint_pos (12 legs, policy order, angle - reference)
+  for (std::size_t p = 0; p < sim2real_common::DeploymentContract::kLegJointCount; ++p) {
+    const std::size_t hw = policy_to_hw_index_[p];
+    obs[cursor++] = state.joint_pos[hw] - active_default_dof_pos_[hw];
   }
-  for (std::size_t i = 0; i < sim2real_common::DeploymentContract::kLegJointCount; ++i) {
-    obs[cursor++] = state.joint_vel[i] * 0.05f;
+  // [21, 33) joint_vel (12 legs, policy order, * 0.05)
+  for (std::size_t p = 0; p < sim2real_common::DeploymentContract::kLegJointCount; ++p) {
+    const std::size_t hw = policy_to_hw_index_[p];
+    obs[cursor++] = state.joint_vel[hw] * sim2real_common::kObsJointVelScale;
   }
-  for (std::size_t i = 12; i < sim2real_common::DeploymentContract::kActionDim; ++i) {
-    obs[cursor++] = state.joint_vel[i] * 0.05f;
+  // [33, 37) wheel_vel (4 wheels, policy order, * 0.05)
+  for (std::size_t p = 12; p < sim2real_common::DeploymentContract::kActionDim; ++p) {
+    const std::size_t hw = policy_to_hw_index_[p];
+    obs[cursor++] = state.joint_vel[hw] * sim2real_common::kObsWheelVelScale;
   }
-  for (float v : last_actions) {
+  // [37, 53) actions (previous raw 16D policy action, policy order)
+  for (float v : last_actions_policy) {
     obs[cursor++] = v;
   }
 
-  // Clip observations values to ±clip_obs_
+  // [53, 326) height_scan (273 dims, 13x21 @ 8cm, clip [-1, 1])
+  bool height_scan_fresh = false;
+  std::array<float, sim2real_common::kHeightScanDim> hscan{};
+  {
+    std::scoped_lock<std::mutex> lock(const_cast<std::mutex &>(mutex_));
+    if (has_height_scan_) {
+      const double age_ms = std::chrono::duration<double, std::milli>(
+        std::chrono::steady_clock::now() - last_height_scan_recv_time_).count();
+      if (age_ms >= 0.0 && age_ms <= height_scan_timeout_ms_) {
+        height_scan_fresh = true;
+        hscan = latest_height_scan_;
+      }
+    }
+  }
+  if (!height_scan_fresh) {
+    const float fill_val = height_scan_fallback_flat_
+      ? std::clamp(height_scan_flat_ground_m_, sim2real_common::kHeightClipMin, sim2real_common::kHeightClipMax)
+      : sim2real_common::kHeightClipMax;
+    hscan.fill(fill_val);
+  }
+  for (std::size_t i = 0; i < sim2real_common::kHeightScanDim; ++i) {
+    obs[cursor++] = hscan[i];
+  }
+
+  // [326, 342) motor_torque (16 dims, 8Hz LPF normalized, zero on first post-reset step)
+  const auto torque_norm = (enable_motor_torque_obs_ && policy_step_initialized_)
+    ? torque_load_filter_.currentNormalized()
+    : std::array<float, 16>{};
+  for (std::size_t p = 0; p < 16; ++p) {
+    obs[cursor++] = torque_norm[p];
+  }
+
+  // [342, 346) wheel_speed_target (4 dims, previous applied target / 20.0, zero on first post-reset step)
+  for (std::size_t w = 0; w < 4; ++w) {
+    obs[cursor++] = policy_step_initialized_
+      ? (last_applied_wheel_targets_policy_[w] / sim2real_common::kWheelSpeedTargetNormalizer)
+      : 0.0f;
+  }
+
+  // Clip observations values to +-clip_obs_
   if (clip_obs_ > 0.0f) {
     for (float & v : obs) {
       v = std::clamp(v, -clip_obs_, clip_obs_);
@@ -1062,7 +1231,8 @@ std::array<float, 53> PolicyRuntimeNode::buildObservation(
   return obs;
 }
 
-std::array<float, 16> PolicyRuntimeNode::runPolicy(const std::array<float, 53> & obs)
+std::array<float, 16> PolicyRuntimeNode::runPolicy(
+  const std::array<float, sim2real_common::DeploymentContract::kObsDim> & obs)
 {
   std::array<float, 16> action{};
 
@@ -1140,8 +1310,12 @@ std::array<float, 16> PolicyRuntimeNode::runPolicy(const std::array<float, 53> &
       break;
   }
 
-  for (float& v : action) {
-    v = std::clamp(v, -10.0f, 10.0f);
+  for (float & v : action) {
+    if (!std::isfinite(v)) {
+      v = 0.0f;
+    } else if (!use_a16_action_processor_) {
+      v = std::clamp(v, -10.0f, 10.0f);
+    }
   }
 
   return action;
@@ -1907,6 +2081,7 @@ void PolicyRuntimeNode::onPolicyLoop()
       target.raw_action.fill(0.0f);
       target.scaled_action.fill(0.0f);
       last_actions.fill(0.0f);
+      resetPolicyProcessors();
       target.target_source = "runtime_zero_hold";
       target.target = hold_active_model_pose_when_unreleased_ ? active_default_dof_pos_ : target_hold;
       if (!runtime_released_) {
@@ -1930,21 +2105,53 @@ void PolicyRuntimeNode::onPolicyLoop()
         target.raw_action.fill(0.0f);
         target.scaled_action.fill(0.0f);
         last_actions.fill(0.0f);
+        resetPolicyProcessors();
       } else {
-        auto raw = runPolicy(buildObservation(state, cmd, last_actions));
-        for (float & v : raw) {
+        std::array<float, 16> torque_policy{};
+        for (std::size_t p = 0; p < 16; ++p) {
+          torque_policy[p] = state.joint_torque[policy_to_hw_index_[p]];
+        }
+        if (policy_step_initialized_) {
+          torque_load_filter_.update(torque_policy);
+        }
+
+        auto raw_policy = runPolicy(buildObservation(state, cmd, last_actions));
+        for (float & v : raw_policy) {
           v *= release_alpha_;
         }
-        target.raw_action = raw;
+
+        std::array<float, 16> ref_policy{};
+        for (std::size_t p = 0; p < 16; ++p) {
+          ref_policy[p] = active_default_dof_pos_[policy_to_hw_index_[p]];
+        }
+        std::array<float, 16> policy_target_policy{};
+        if (use_a16_action_processor_) {
+          a16_processor_.setReference(ref_policy);
+          a16_processor_.process(raw_policy, policy_target_policy);
+          last_applied_wheel_targets_policy_ = a16_processor_.lastWheelTargets();
+        } else {
+          for (std::size_t p = 0; p < 16; ++p) {
+            policy_target_policy[p] = raw_policy[p] * action_scale_policy_[p] + ref_policy[p];
+          }
+          for (std::size_t w = 0; w < 4; ++w) {
+            last_applied_wheel_targets_policy_[w] = std::clamp(policy_target_policy[12 + w], -20.0f, 20.0f);
+          }
+        }
+
+        if (!policy_step_initialized_) {
+          torque_load_filter_.update(torque_policy);
+          policy_step_initialized_ = true;
+        }
 
         const float blend = std::min(
           1.0f,
           release_alpha_ * (effective_command_release_s / std::max(effective_release_target_blend_s, kPolicyDt)));
-        for (std::size_t i = 0; i < sim2real_common::DeploymentContract::kActionDim; ++i) {
-          target.scaled_action[i] = raw[i] * sim2real_common::DeploymentContract::kActionScale[i];
-          const float policy_target = target.scaled_action[i] + active_default_dof_pos_[i];
-          target.target[i] = (1.0f - blend) * target_hold[i] + blend * policy_target;
-          last_actions[i] = raw[i];
+        for (std::size_t p = 0; p < sim2real_common::DeploymentContract::kActionDim; ++p) {
+          const std::size_t hw = policy_to_hw_index_[p];
+          target.raw_action[hw] = raw_policy[p];
+          target.scaled_action[hw] = policy_target_policy[p] - active_default_dof_pos_[hw];
+          target.target[hw] = (1.0f - blend) * target_hold[hw] + blend * policy_target_policy[p];
+          last_actions[p] = raw_policy[p];
         }
         target.target_source = blend < 0.999f ? "runtime_blend" : "runtime_policy";
       }

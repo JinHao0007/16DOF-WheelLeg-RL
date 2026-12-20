@@ -33,14 +33,21 @@ done
 
 mkdir -p "${BUILD_DIR}"
 
-echo "=== [1/2] Compiling & running C++ protocol unit test ==="
+echo "=== [1/3] Compiling & running C++ protocol unit test ==="
 g++ -std=c++17 -O2 -Wall -Wextra -I"${INC_DIR}" \
   "${ROOT_DIR}/src/sim2real_hw/test/test_robstride_protocol.cpp" \
   -o "${BUILD_DIR}/test_robstride_protocol"
 "${BUILD_DIR}/test_robstride_protocol"
 
 echo ""
-echo "=== [2/2] Compiling standalone SocketCAN bare-motor bench tester ==="
+echo "=== [2/3] Compiling & running U-346-Load-v3 contract unit test ==="
+g++ -std=c++17 -O2 -Wall -Wextra -I"${INC_DIR}" \
+  "${ROOT_DIR}/src/sim2real_hw/test/test_u346_contract.cpp" \
+  -o "${BUILD_DIR}/test_u346_contract"
+"${BUILD_DIR}/test_u346_contract"
+
+echo ""
+echo "=== [3/3] Compiling standalone SocketCAN bare-motor bench tester ==="
 g++ -std=c++17 -O2 -Wall -Wextra -I"${INC_DIR}" \
   "${ROOT_DIR}/src/sim2real_hw/src/motor_bench_tester.cpp" \
   -o "${BUILD_DIR}/sim2real_motor_tester"

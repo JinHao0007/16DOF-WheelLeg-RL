@@ -47,8 +47,15 @@ def main() -> int:
     contract_yaml = (ROOT / "src/sim2real_bringup/config/deployment_contract.yaml").read_text(encoding="utf-8")
     tester = (ROOT / "src/sim2real_hw/src/motor_bench_tester.cpp").read_text(encoding="utf-8")
     utest = (ROOT / "src/sim2real_hw/test/test_robstride_protocol.cpp").read_text(encoding="utf-8")
+    u346_hpp = (ROOT / "src/sim2real_common/include/sim2real_common/u346_policy_contract.hpp").read_text(encoding="utf-8")
+    u346_test = (ROOT / "src/sim2real_hw/test/test_u346_contract.cpp").read_text(encoding="utf-8")
+    rt_hpp = (ROOT / "src/sim2real_runtime/include/sim2real_runtime/policy_runtime_node.hpp").read_text(encoding="utf-8")
+    rt_cpp = (ROOT / "src/sim2real_runtime/src/policy_runtime_node.cpp").read_text(encoding="utf-8")
+    hscan_py_bytes = (ROOT / "src/sim2real_runtime/src/mid360_height_scan_node.py").read_bytes()
+    hscan_py = hscan_py_bytes.decode("utf-8")
     cmake = (ROOT / "src/sim2real_hw/CMakeLists.txt").read_text(encoding="utf-8")
     sh_bytes = (ROOT / "scripts/build_and_test.sh").read_bytes()
+    sh_text = sh_bytes.decode("utf-8")
 
     # 1. RS03 & RS02 protocol constants
     check("12.57," in proto and "20.0," in proto and "60.0," in proto and "5000.0," in proto and "100.0," in proto and "2.36f," in proto,
@@ -131,8 +138,36 @@ def main() -> int:
     check("sim2real_motor_tester" in cmake and "test_robstride_protocol" in cmake,
           "sim2real_hw/CMakeLists.txt builds sim2real_motor_tester and test_robstride_protocol")
 
-    # 6. LF line endings on shell script
+    # 6. LF line endings on shell script & Mid-360 height_scan node
     check(b"\r" not in sh_bytes, "scripts/build_and_test.sh has pure LF line endings (no CRLF)")
+    check(b"\r" not in hscan_py_bytes, "mid360_height_scan_node.py has pure LF line endings (no CRLF)")
+
+    # 7. U-346-Load-v3 (346-dim) + A-16-v2 + Livox Mid-360 checks
+    check("kU346ObsDim = 346" in u346_hpp and "kSliceHeightScan = 53" in u346_hpp and
+          "kSliceMotorTorque = 326" in u346_hpp and "kSliceWheelSpeedTarget = 342" in u346_hpp,
+          "u346_policy_contract.hpp defines exact U-346-Load-v3 slices (53 / 326 / 342 / 346)")
+    check("kHeightRows = 13" in u346_hpp and "kHeightCols = 21" in u346_hpp and "0.08f" in u346_hpp,
+          "u346_policy_contract.hpp defines 13x21 @ 0.08m height_scan geometry")
+    check("kPolicyToHwIndexFrFirst" in u346_hpp and "A16ActionProcessor" in u346_hpp and "MotorTorqueLoadFilter" in u346_hpp,
+          "u346_policy_contract.hpp defines FR/FL/RL/RR mapping, A16ActionProcessor, MotorTorqueLoadFilter")
+    check("kObsDim = kU346ObsDim" in contract and "kObsDim = 53" not in contract,
+          "deployment_contract.hpp upgrades kObsDim to 346 (no stale 53)")
+    check("obs_dim: 346" in contract_yaml and "U-346-Load-v3" in contract_yaml and "obs_dim: 53" not in contract_yaml,
+          "deployment_contract.yaml declares obs_dim: 346 (U-346-Load-v3)")
+    check("std::array<float, 53>" not in rt_hpp and "std::array<float, 53>" not in rt_cpp and
+          "input_dims.d[1] != 53" not in rt_cpp and "input_shape_ = {1, 53}" not in rt_cpp,
+          "policy_runtime_node has zero hardcoded 53-dim observation assumptions")
+    check("height_scan_topic_" in rt_cpp and "a16_processor_" in rt_cpp and "torque_load_filter_" in rt_cpp,
+          "policy_runtime_node wires /perception/height_scan, A16ActionProcessor, and MotorTorqueLoadFilter")
+    check("imu_accel_in_g" in hw_cpp and "imu_extrinsic_rpy_deg" in hw_cpp,
+          "hardware_bridge_node supports Mid-360 imu_accel_in_g and imu_extrinsic_rpy_deg")
+    for key in ['imu_topic: "/livox/imu"', 'lidar_topic: "/livox/lidar"', 'height_scan_topic: "/perception/height_scan"',
+                'height_scan_fallback_flat:', 'policy_joint_order:', 'motor_torque_normalizers:']:
+        check(key in runtime_yaml, f"runtime.yaml contains {key}")
+    check("ROWS = 13" in hscan_py and "COLS = 21" in hscan_py and "RESOLUTION_M = 0.08" in hscan_py,
+          "mid360_height_scan_node.py implements 13x21 @ 0.08m height_scan")
+    check("test_u346_contract" in cmake and "test_u346_contract" in sh_text and "testA16ActionProcessor" in u346_test,
+          "test_u346_contract.cpp is wired in CMakeLists.txt and build_and_test.sh")
 
     print("")
     if FAILED == 0:

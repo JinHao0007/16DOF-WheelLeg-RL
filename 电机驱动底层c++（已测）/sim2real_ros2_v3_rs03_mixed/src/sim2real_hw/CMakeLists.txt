@@ -40,13 +40,21 @@ ament_target_dependencies(test_robstride_protocol
   sim2real_common
 )
 
+add_executable(test_u346_contract
+  test/test_u346_contract.cpp
+)
+target_compile_features(test_u346_contract PRIVATE cxx_std_17)
+ament_target_dependencies(test_u346_contract
+  sim2real_common
+)
+
 install(
   DIRECTORY include/
   DESTINATION include
 )
 
 install(
-  TARGETS sim2real_hw_node sim2real_motor_tester test_robstride_protocol
+  TARGETS sim2real_hw_node sim2real_motor_tester test_robstride_protocol test_u346_contract
   DESTINATION lib/${PROJECT_NAME}
 )
 

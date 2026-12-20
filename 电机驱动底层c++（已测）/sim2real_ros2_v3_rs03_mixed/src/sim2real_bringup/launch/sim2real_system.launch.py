@@ -21,8 +21,14 @@ def generate_launch_description():
     # Declare launch configurations
     launch_driver_arg = DeclareLaunchArgument(
         'launch_driver',
+        default_value='false',
+        description='Whether to launch legacy odin_ros_driver (disabled by default; Livox Mid-360 is default)'
+    )
+
+    launch_height_scan_arg = DeclareLaunchArgument(
+        'launch_height_scan',
         default_value='true',
-        description='Whether to launch the odin_ros_driver sensor node'
+        description='Whether to launch the Livox Mid-360 PointCloud2 -> 273-dim height_scan node'
     )
     
     launch_nav2_arg = DeclareLaunchArgument(
@@ -103,6 +109,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         launch_driver_arg,
+        launch_height_scan_arg,
         launch_nav2_arg,
         launch_remote_arg,
         launch_web_bridge_arg,
@@ -123,6 +130,14 @@ def generate_launch_description():
             name="sim2real_runtime_node",
             output="screen",
             parameters=[runtime_params, {"event_log_dir": LaunchConfiguration("event_log_dir")}],
+        ),
+        Node(
+            package="sim2real_runtime",
+            executable="mid360_height_scan_node.py",
+            name="sim2real_mid360_height_scan_node",
+            output="screen",
+            parameters=[runtime_params],
+            condition=IfCondition(LaunchConfiguration('launch_height_scan')),
         ),
         Node(
             package="sim2real_runtime",

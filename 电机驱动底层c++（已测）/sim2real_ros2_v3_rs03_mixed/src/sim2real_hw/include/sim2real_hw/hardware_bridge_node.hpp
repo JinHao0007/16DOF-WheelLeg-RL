@@ -238,6 +238,8 @@ private:
 
   // IMU state
   std::mutex imu_mutex_;
+  bool imu_accel_in_g_{false};
+  std::array<float, 9> imu_rot_matrix_{1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f};
   std::array<float, 3> imu_gyro_{};
   std::array<float, 3> imu_accel_{};
   std::array<float, 3> projected_gravity_{0.0f, 0.0f, -1.0f};

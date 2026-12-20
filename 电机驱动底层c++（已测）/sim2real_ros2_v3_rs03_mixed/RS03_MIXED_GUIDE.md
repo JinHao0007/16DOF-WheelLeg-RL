@@ -1,6 +1,24 @@
-# 12×RS03 腿 + 4×RS02 轮 混装版（sim2real_ros2_v3_rs03_mixed）部署与实测指南
+# 12×RS03 腿 + 4×RS02 轮 + U-346-Load-v3 (346维) + Livox Mid-360 部署与实测指南
 
-本目录是从开源 `05_software/real/sim2real_ros2_v3` **独立复制**出来的混装版本，原开源目录未做任何修改。
+本目录已全面升级为 **12×RS03 腿 + 4×RS02 轮** 底层混装驱动，并完整对齐团队仓库 `beifen` 分支的 **`U-346-Load-v3`（346 维观测）+ `A-16-v2`（16 维动作滤波与 `FR/FL/RL/RR` 自动映射）**，传感器默认适配 **Livox Mid-360 / Mid-360S**（独立点云转 273 维高度图节点 + 无雷达平地兜底）。
+
+---
+
+## 零、U-346-Load-v3 (346 维) 与 Livox Mid-360 接入速览
+
+1. **346 维观测切片（`src/sim2real_common/include/sim2real_common/u346_policy_contract.hpp`）**：
+   - `[0, 53)`：本体感知（`base_ang_vel*0.25`、`projected_gravity`、`cmd`、`joint_pos - ref`、`joint_vel*0.05`、`wheel_vel*0.05`、`last_actions`，自动完成硬件 `FL/FR/RL/RR` ↔ 策略 `FR/FL/RL/RR` 映射，**无需改电机 CAN ID**）
+   - `[53, 326)`：`height_scan` 273 维地形高度图（`13×21 @ 8cm`，`x∈[-0.80,0.80]`、`y∈[-0.50,0.46]`，x 连续展开，`height = clamp(z_base - z_ground, -1, 1)`）
+   - `[326, 342)`：`motor_torque` 16 维（8Hz 一阶低通滤波后除以 `motor_torque_normalizers`，钳位 `[-1, 1]`）
+   - `[342, 346)`：`wheel_speed_target` 4 维（上一拍经 `A-16-v2` FIR 与限幅后的轮速目标 ÷ `20.0`）
+2. **Livox Mid-360 / Mid-360S 接线与配置**：
+   - **供电**：DC `9V~27V`（推荐 `12V`，**严禁接 48V 腿电**，RJ-45 严禁接 PoE）。
+   - **网络**：Mid-360 出厂默认 IP `192.168.1.1XX`，Jetson Nano 对应网口设静态 IP `192.168.1.50/24`。
+   - **驱动与话题**：启动官方 `livox_ros_driver2` 发布 `/livox/imu`（200Hz）与 `/livox/lidar`（`PointCloud2`）。
+   - **外参与平地兜底**：在 `src/sim2real_bringup/config/runtime.yaml` 中按实际安装填写 `imu_extrinsic_rpy_deg`、`lidar_extrinsic_xyz`、`lidar_extrinsic_rpy_deg`；若未接雷达（架空/平地测试），保持 `height_scan_fallback_flat: true` 即可自动填充平地高度。
+3. **两套机身参数切换（`runtime.yaml` 一键改，不用重编译）**：
+   - **默认 `MXZ-16DOF`**：`motor_torque_normalizers: [60×12, 19×4]`、`height_scan_flat_ground_m: 0.3362`、`rough_default_dof_pos` 为 `0/±45°/∓90°`。
+   - **切换 `16DOG-URDF-2-1206`**：按 `runtime.yaml` 内注释修改 `motor_torque_normalizers: [45,45,65×4, 15×4]`、`height_scan_flat_ground_m: 0.3293` 及对应站姿与 `leg_kp/leg_kd`。
 
 ---
 

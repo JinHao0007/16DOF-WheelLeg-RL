@@ -4,14 +4,16 @@
 #include <cstddef>
 
 #include "sim2real_common/robstride_protocol.hpp"
+#include "sim2real_common/u346_policy_contract.hpp"
 
 namespace sim2real_common
 {
 
 struct DeploymentContract
 {
-  static constexpr std::size_t kObsDim = 53;
-  static constexpr std::size_t kActionDim = 16;
+  static constexpr std::size_t kObsDim = kU346ObsDim;  // 346 (U-346-Load-v3)
+  static constexpr std::size_t kHeightScanDim = sim2real_common::kHeightScanDim;  // 273 (13x21 @ 8cm)
+  static constexpr std::size_t kActionDim = kU346ActionDim;  // 16 (A-16-v2)
   static constexpr std::size_t kLegJointCount = 12;
   static constexpr std::size_t kWheelCount = 4;
   static constexpr double kPolicyHz = 50.0;
@@ -71,15 +73,16 @@ struct DeploymentContract
     0.125f, 0.25f, 0.25f,
     0.125f, 0.25f, 0.25f,
     0.125f, 0.25f, 0.25f,
-    5.0f, 5.0f, 5.0f, 5.0f
+    10.0f, 10.0f, 10.0f, 10.0f
   };
 
+  // Default standing reference in hardware order (FL, FR, RL, RR; A-16-v2 symmetric 0 / +-45 deg / -+90 deg)
   static constexpr std::array<float, 16> kDefaultDofPos = {
-    0.0f, 0.550f, -1.125f,
-    0.0f, 0.550f, -1.125f,
-    0.0f, 0.550f, -1.125f,
-    0.0f, 0.550f, -1.125f,
-    0.0f, 0.0f, 0.0f, 0.0f
+    0.0f,  0.78539816f, -1.57079633f,
+    0.0f,  0.78539816f, -1.57079633f,
+    0.0f, -0.78539816f,  1.57079633f,
+    0.0f, -0.78539816f,  1.57079633f,
+    0.0f,  0.0f,         0.0f,  0.0f
   };
 };
 

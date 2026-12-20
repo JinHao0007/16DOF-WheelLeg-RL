@@ -12,14 +12,17 @@
 #include "geometry_msgs/msg/twist.hpp"
 #include "geometry_msgs/msg/twist_stamped.hpp"
 #include "std_msgs/msg/bool.hpp"
+#include "std_msgs/msg/float32_multi_array.hpp"
 #include "std_msgs/msg/string.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sim2real_interfaces/msg/runtime_state.hpp"
 #include "sim2real_interfaces/msg/runtime_target.hpp"
+#include "sim2real_common/deployment_contract.hpp"
 #include "sim2real_common/event_logger.hpp"
 #include "sim2real_common/stand_balance_controller.hpp"
 #include "sim2real_common/safety_monitor.hpp"
 #include "sim2real_common/runtime_guard.hpp"
+#include "sim2real_common/u346_policy_contract.hpp"
 
 // ONNXRuntime C++ API
 #include <onnxruntime_cxx_api.h>
@@ -78,6 +81,7 @@ private:
   };
 
   void onState(const sim2real_interfaces::msg::RuntimeState::SharedPtr msg);
+  void onHeightScan(const std_msgs::msg::Float32MultiArray::SharedPtr msg);
   void onCmdVel(const geometry_msgs::msg::Twist::SharedPtr msg);
   void onCmdVelStamped(const geometry_msgs::msg::TwistStamped::SharedPtr msg);
   void onModelSwitchCmd(const std_msgs::msg::String::SharedPtr msg);
@@ -117,12 +121,14 @@ private:
     const sim2real_interfaces::msg::RuntimeState & state,
     const sim2real_interfaces::msg::RuntimeTarget & target);
 
-  std::array<float, 53> buildObservation(
+  std::array<float, sim2real_common::DeploymentContract::kObsDim> buildObservation(
     const sim2real_interfaces::msg::RuntimeState & state,
     const std::array<float, 3> & cmd,
-    const std::array<float, 16> & last_actions) const;
+    const std::array<float, 16> & last_actions_policy) const;
 
-  std::array<float, 16> runPolicy(const std::array<float, 53> & obs);
+  std::array<float, 16> runPolicy(
+    const std::array<float, sim2real_common::DeploymentContract::kObsDim> & obs);
+  void resetPolicyProcessors();
   bool isZeroCommand(const std::array<float, 3> & cmd, const std::array<float, 3> & imu_gyro) const;
   bool isCommandActive(const std::array<float, 3> & cmd) const;
   void startPostureTransition(
@@ -134,6 +140,7 @@ private:
   rclcpp::Publisher<sim2real_interfaces::msg::RuntimeTarget>::SharedPtr target_pub_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr model_status_pub_;
   rclcpp::Subscription<sim2real_interfaces::msg::RuntimeState>::SharedPtr state_sub_;
+  rclcpp::Subscription<std_msgs::msg::Float32MultiArray>::SharedPtr height_scan_sub_;
   rclcpp::Subscription<geometry_msgs::msg::Twist>::SharedPtr cmd_sub_;
   rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr cmd_stamped_sub_;
   rclcpp::Subscription<std_msgs::msg::String>::SharedPtr model_switch_sub_;
@@ -262,6 +269,26 @@ private:
   float zero_cmd_lin_thresh_{0.05f};
   float zero_cmd_yaw_thresh_{0.05f};
   float zero_yaw_rate_thresh_{0.10f};
+
+  // U-346-Load-v3 height scan & A-16-v2 policy contract state
+  std::string height_scan_topic_{"/perception/height_scan"};
+  double height_scan_timeout_ms_{300.0};
+  bool height_scan_fallback_flat_{true};
+  float height_scan_flat_ground_m_{0.3362f};
+  std::array<float, sim2real_common::kHeightScanDim> latest_height_scan_{};
+  bool has_height_scan_{false};
+  std::chrono::steady_clock::time_point last_height_scan_recv_time_{};
+  bool policy_fr_first_{true};
+  bool use_a16_action_processor_{true};
+  bool apply_a16_leg_bounds_{true};
+  bool enable_motor_torque_obs_{true};
+  std::array<std::size_t, 16> policy_to_hw_index_{sim2real_common::kPolicyToHwIndexFrFirst};
+  std::array<float, 16> action_scale_policy_{sim2real_common::kA16DefaultScalePolicy};
+  std::array<float, 16> torque_normalizers_policy_{sim2real_common::kDefaultTorqueNormalizersPolicy};
+  sim2real_common::A16ActionProcessor a16_processor_;
+  sim2real_common::MotorTorqueLoadFilter torque_load_filter_;
+  std::array<float, 4> last_applied_wheel_targets_policy_{};
+  bool policy_step_initialized_{false};
 
   // E-stop and Safety variables
   rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr estop_sub_;

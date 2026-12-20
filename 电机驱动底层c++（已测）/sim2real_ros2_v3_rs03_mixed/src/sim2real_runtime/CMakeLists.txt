@@ -169,6 +169,7 @@ install(
     src/web_udp_bridge_node.py
     src/simple_nav_node.py
     src/pcd_nav_click_tool.py
+    src/mid360_height_scan_node.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

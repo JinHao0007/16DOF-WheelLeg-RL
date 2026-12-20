@@ -18,14 +18,13 @@ Odin IMU / Odom ──> hardware bridge ──> RuntimeState
                               hardware bridge / CAN (200 Hz)
 ```
 
-核心约束：
+核心约束（已升级至 **12×RS03 腿 + 4×RS02 轮 + `U-346-Load-v3` 346 维 + Livox Mid-360**，详细使用指南见 [`RS03_MIXED_GUIDE.md`](RS03_MIXED_GUIDE.md)）：
 
-- 53 维策略观测、16 维动作输出。
-- Rough：`model_6800`，优先 TensorRT，失败时回退 ONNX Runtime。
-- Wall：`model_84`，同样保留 TensorRT 与 ONNX 两种文件。
-- Crawl：比赛配置使用解析 IK，不加载 Crawl RL 权重。
-- 默认站姿：髋俯仰 `0.550`、膝关节 `-1.125`。
-- 默认命令源：`NAV`；默认定位模式：`relocal`。
+- **346 维策略观测（`U-346-Load-v3`）**、**16 维动作输出（`A-16-v2`）**：`53 维本体 + 273 维 height_scan (13×21 @ 8cm) + 16 维 8Hz 滤波力矩 + 4 维轮速目标`。
+- **传感器默认切换为 Livox Mid-360 / Mid-360S**：`/livox/imu`（`imu_accel_in_g: true` + 外参旋转）与 `/livox/lidar` → `mid360_height_scan_node.py` → `/perception/height_scan`（未接雷达时支持 `height_scan_fallback_flat: true` 平地兜底）。
+- Rough / Wall：`policies/model_u346_rough.onnx` / `policies/model_u346_wall.onnx`（优先 TensorRT，失败时回退 ONNX Runtime）。
+- Crawl：默认使用解析 IK，不加载 Crawl RL 权重。
+- 默认站姿与力矩归一化：默认 `A-16-v2` 对称内屈（`0 / ±45° / ∓90°`、`60/19 Nm`），可在 `src/sim2real_bringup/config/runtime.yaml` 中直接切换为 `16DOG-URDF-2-1206` 参数。
 
 ## 目录
 

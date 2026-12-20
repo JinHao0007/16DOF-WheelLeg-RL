@@ -354,7 +354,32 @@ HardwareBridgeNode::HardwareBridgeNode()
     "runtime/model_status", 10,
     std::bind(&HardwareBridgeNode::onModelStatus, this, std::placeholders::_1),
     control_sub_options);
-  std::string imu_topic = declare_parameter<std::string>("imu_topic", "/odin1/imu");
+  std::string imu_topic = declare_parameter<std::string>("imu_topic", "/livox/imu");
+  imu_accel_in_g_ = declare_parameter<bool>("imu_accel_in_g", false);
+  const std::vector<double> imu_rpy_deg = declare_parameter<std::vector<double>>(
+    "imu_extrinsic_rpy_deg", std::vector<double>{0.0, 0.0, 0.0});
+  if (imu_rpy_deg.size() == 3) {
+    constexpr double kDegToRad = 3.14159265358979323846 / 180.0;
+    const double r = imu_rpy_deg[0] * kDegToRad;
+    const double p = imu_rpy_deg[1] * kDegToRad;
+    const double y = imu_rpy_deg[2] * kDegToRad;
+    const double cr = std::cos(r), sr = std::sin(r);
+    const double cp = std::cos(p), sp = std::sin(p);
+    const double cy = std::cos(y), sy = std::sin(y);
+    imu_rot_matrix_ = {
+      static_cast<float>(cy * cp), static_cast<float>(cy * sp * sr - sy * cr), static_cast<float>(cy * sp * cr + sy * sr),
+      static_cast<float>(sy * cp), static_cast<float>(sy * sp * sr + cy * cr), static_cast<float>(sy * sp * cr - cy * sr),
+      static_cast<float>(-sp),     static_cast<float>(cp * sr),                static_cast<float>(cp * cr)
+    };
+  }
+  RCLCPP_INFO(
+    get_logger(),
+    "IMU subscription: topic=%s, accel_in_g=%s, extrinsic_rpy_deg=[%.1f, %.1f, %.1f]",
+    imu_topic.c_str(),
+    imu_accel_in_g_ ? "true" : "false",
+    imu_rpy_deg.size() == 3 ? imu_rpy_deg[0] : 0.0,
+    imu_rpy_deg.size() == 3 ? imu_rpy_deg[1] : 0.0,
+    imu_rpy_deg.size() == 3 ? imu_rpy_deg[2] : 0.0);
   imu_sub_ = create_subscription<sensor_msgs::msg::Imu>(
     imu_topic, 10,
     std::bind(&HardwareBridgeNode::onImu, this, std::placeholders::_1),
@@ -1494,13 +1519,23 @@ void HardwareBridgeNode::onImu(const sensor_msgs::msg::Imu::SharedPtr msg)
 {
   std::scoped_lock<std::mutex> lock(imu_mutex_);
 
-  const float gyro_x = static_cast<float>(msg->angular_velocity.x);
-  const float gyro_y = static_cast<float>(msg->angular_velocity.y);
-  const float gyro_z = static_cast<float>(msg->angular_velocity.z);
+  const float raw_gx = static_cast<float>(msg->angular_velocity.x);
+  const float raw_gy = static_cast<float>(msg->angular_velocity.y);
+  const float raw_gz = static_cast<float>(msg->angular_velocity.z);
 
-  const float accel_x = static_cast<float>(msg->linear_acceleration.x);
-  const float accel_y = static_cast<float>(msg->linear_acceleration.y);
-  const float accel_z = static_cast<float>(msg->linear_acceleration.z);
+  const float accel_scale = imu_accel_in_g_ ? 9.80665f : 1.0f;
+  const float raw_ax = static_cast<float>(msg->linear_acceleration.x) * accel_scale;
+  const float raw_ay = static_cast<float>(msg->linear_acceleration.y) * accel_scale;
+  const float raw_az = static_cast<float>(msg->linear_acceleration.z) * accel_scale;
+
+  const auto & R = imu_rot_matrix_;
+  const float gyro_x = R[0] * raw_gx + R[1] * raw_gy + R[2] * raw_gz;
+  const float gyro_y = R[3] * raw_gx + R[4] * raw_gy + R[5] * raw_gz;
+  const float gyro_z = R[6] * raw_gx + R[7] * raw_gy + R[8] * raw_gz;
+
+  const float accel_x = R[0] * raw_ax + R[1] * raw_ay + R[2] * raw_az;
+  const float accel_y = R[3] * raw_ax + R[4] * raw_ay + R[5] * raw_az;
+  const float accel_z = R[6] * raw_ax + R[7] * raw_ay + R[8] * raw_az;
 
   imu_gyro_ = {gyro_x, gyro_y, gyro_z};
   imu_accel_ = {accel_x, accel_y, accel_z};
